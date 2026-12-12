@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "platform": "android-tv",
-  "versionName": "0.7.18",
-  "versionCode": 130,
+  "versionName": "0.7.19",
+  "versionCode": 131,
   "minSdk": 23,
   "prerelease": false,
-  "notes": "# Marco Movie Android 电视 / 盒子 0.7.18\n\n版本代码 130，Android 6.0 及以上，32 位 ARM，支持覆盖升级并保留本地配置与观影记录。\n\n- **首页海报与透明艺术字极速加载优化**：\n  - 新增 `TvArtworkHttp` 共享 HTTP/2 连接池复用于剧照、海报与 ClearLogo 拉取，并将首页与详情艺术字映射持久化到 `tv_artwork_bundle_v1.json`，冷启动与二次进入命中磁盘缓存后可首帧秒出；\n  - 拆分预热线程池与前台竞速线程池（避免后台预热阻塞当前聚焦条目），将豆瓣官方剧照抓取、Bing 宽屏剧照与透明艺术字探测升级为多路并发竞速，并在后台预热艺术字体与深色 Logo 亮度检测，大幅提升切卡流畅度。\n- **搜索页左侧键盘向右移动与自动收起修复**：\n  - 修复 `tvRightPanel` 在视觉平移布局下焦点查找失效导致遥控器在左侧键盘右边界按「右键」无法进入右侧选片区与收起左侧输入栏的问题；引入同行垂直重叠判断过滤斜向误判，向右边界移动时直达右侧内容区并自动收起键盘。\n- **首页板块胶囊开关与「未完待续」整行自适应**：\n  - 在设置 → 外观与遥控器顶部新增「首页板块显示」胶囊开关卡片，支持自由显示或隐藏「顶部海报推荐 / 未完待续 / 近期热剧 / 热门电影 / 热门动漫 / 热门综艺 / 片源片库」（保留至少 1 个可见板块的兜底保护）；\n  - 当关闭「近期热剧」而保留「未完待续」时，「未完待续」不再局限于 2 张卡片，自动铺满整行并支持横向流畅滚动展示最多 14 条最近观影记录。\n- **全球多品类近期热门推荐与专题板块自动更新**：\n  - 首页顶部沉浸式海报推荐与下方专题板块升级为豆瓣 / B站多平台近期热门榜单（覆盖 **电影、电视剧、动漫、综艺** 四大类别，不限国家与地区），顶部标签同步展示对应平台榜单来源；\n  - 首页新增「热门动漫」「热门综艺」动态专题货架并随 2 小时缓存周期在回到首页时自动刷新，搜索页空态热门推荐同步按四品类轮换展示。\n- 包含 0.7.17 的开屏动画跳过及推荐/续播片源匹配优化。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.18/MarcoMovie-0.7.18-android-tv.apk",
-  "size": 58121126,
-  "sha256": "3335fce0deeae91922c34aaf05899239d3c9e85e4f13c8346240e9c96a85e669",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.18-android-tv.apk",
+  "notes": "# Marco Movie Android 电视 / 盒子 0.7.19\n\n版本代码 131，适用于 Android 6.0 及以上的 32 位 ARM 电视和盒子。可覆盖升级并保留本地配置与观影记录。\n\n- 改版直播频道页和播放内频道抽屉。按分组找台时可同时查看正在播出的节目、进度和可用线路。返回直播页会恢复上次的频道焦点。\n- 遥控器操作更稳定。连续换台会合并起播，数字输入遇到菜单或弹窗会取消。排台时左右键保持频道焦点，上下移动会即时刷新编号。\n- 节目单支持按日期查看，片源提供回看时可从节目单进入。节目单在后台加载，刷新失败时保留可用的缓存。无可用节目单时可用遥控器聚焦「重试节目单」。\n- 改进直播线路故障恢复、缓冲提示和暂停联动。当前线路无法识别时会继续尝试其他可用线路，两次缓冲在 60 秒内发生时才再次弹出横幅。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.19/MarcoMovie-0.7.19-android-tv.apk",
+  "size": 58157990,
+  "sha256": "3ccaa6f121a6b23314482d53b550ffb0fcc8966d0a3991f78c6cd2ebcf80e98a",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.19-android-tv.apk",
   "packages": {
-    "MarcoMovie-0.7.18-android-tv.apk": {
-      "size": 58121126,
-      "sha256": "3335fce0deeae91922c34aaf05899239d3c9e85e4f13c8346240e9c96a85e669",
-      "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.18/MarcoMovie-0.7.18-android-tv.apk"
+    "MarcoMovie-0.7.19-android-tv.apk": {
+      "size": 58157990,
+      "sha256": "3ccaa6f121a6b23314482d53b550ffb0fcc8966d0a3991f78c6cd2ebcf80e98a",
+      "url": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.19/MarcoMovie-0.7.19-android-tv.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.18"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.19"
 }
