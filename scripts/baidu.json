@@ -54,7 +54,8 @@
     "code": "qaw5",
     "file": "MarcoTV-0.26.0.apk",
     "version": "0.26.0",
-    "sha256": "8fff881c4b8f5be2757b026dc78fb5b9e6a2be5d9ad1bbad52a1eca9c3796566"
+    "sha256": "8fff881c4b8f5be2757b026dc78fb5b9e6a2be5d9ad1bbad52a1eca9c3796566",
+    "note_version": "0.26.0"
   },
   "tv-lite": {
     "folder": "/MarcoTV/Lite版",
@@ -62,7 +63,8 @@
     "code": "dftf",
     "file": "MarcoTV-Lite-0.1.2.apk",
     "version": "0.1.2",
-    "sha256": "ea06ef9ca03cfd792ec3be37f85e5d4a356f3120cc7a63ea19e7cde98837d576"
+    "sha256": "ea06ef9ca03cfd792ec3be37f85e5d4a356f3120cc7a63ea19e7cde98837d576",
+    "note_version": "0.1.2"
   },
   "android-tv": {
     "folder": "/MarcoMovie/电视版",
