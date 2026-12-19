@@ -24,6 +24,7 @@ jobs:
           python scripts/test_movie_mirror.py
           python scripts/test_android_update_packages.py
           python scripts/test_platform_packages.py
+          python scripts/test_remote_notice.py
           node scripts/test_movie_proxy.mjs
           node scripts/test_ios_ota_proxy.mjs
       - name: Sync independent published releases

@@ -2,7 +2,22 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=300
 
+/updates/notice.json
+  ! Content-Type
+  ! Cache-Control
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=60
+  X-Content-Type-Options: nosniff
+
 /movie/updates/*
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=60
+  X-Content-Type-Options: nosniff
+
+/movie/updates/notice.json
+  ! Content-Type
+  ! Cache-Control
+  ! X-Content-Type-Options
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=60
   X-Content-Type-Options: nosniff
