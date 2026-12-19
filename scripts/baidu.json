@@ -3,10 +3,10 @@
     "folder": "/MarcoMovie/iOS14",
     "share_url": "https://pan.baidu.com/s/1HqDyU3IJ1nIqNOLYTOFZgQ?pwd=4fe8",
     "code": "4fe8",
-    "file": "MarcoMovie-0.8.18-ios14-unsigned.ipa",
-    "version": "0.8.18",
-    "sha256": "1cf9fc1a5bd3ce51b3af2ddb7f425c8af39721135ed4cac1e27f9bcb7cb0a855",
-    "note_version": "0.8.18"
+    "file": "MarcoMovie-0.8.19-ios14-unsigned.ipa",
+    "version": "0.8.19",
+    "sha256": "16ecc07990b18a8e329ca198afe63a19c2e66d140fc3e724b8e61a3122b4813e",
+    "note_version": "0.8.19"
   },
   "wp-pet-panda": {
     "folder": "/MarcoTV/壁纸-熊猫",
@@ -115,10 +115,10 @@
     "folder": "/MarcoMovie/macOS",
     "share_url": "https://pan.baidu.com/s/1OwxUz2c67PkuddFk0NuXmQ?pwd=8h73",
     "code": "8h73",
-    "file": "MarcoMovie-0.7.4-macos-desktop.zip",
-    "version": "0.7.4",
-    "sha256": "afc58cc70682c69e94160c391ba32b79ec4e5425a2fd05217dd8ace7ffbb4f1c",
-    "note_version": "0.7.4"
+    "file": "MarcoMovie-0.7.5-macos-desktop.zip",
+    "version": "0.7.5",
+    "sha256": "b00d818a736c4669c8141f5ca48cf9d3fed490b4af5e064fa8eee5b4257ea023",
+    "note_version": "0.7.5"
   },
   "appletv": {
     "folder": "/MarcoMovie/AppleTV",
