@@ -366,10 +366,9 @@ def movie_sources(platform=None):
     src = {}
 
     def feed(name, suffix, exclude_substrings=()):
-        if name == "ios":
-            ota = updates / "ios-ota.json"
-            if ota.exists():
-                return feed_asset(ota, suffix, exclude_substrings=exclude_substrings)
+        ota = updates / f"{name}-ota.json"
+        if ota.exists():
+            return feed_asset(ota, suffix, exclude_substrings=exclude_substrings)
         stable = updates / f"{name}.json"
         preview = updates / f"{name}-preview.json"
         path = stable if stable.exists() else preview
@@ -586,11 +585,68 @@ def _latest_apk(glob_pattern, name_re, label):
     return local_asset(best)
 
 
+def _draft_tv_source(releases, current_source):
+    current_key = _version_key(current_source[4])
+    best = None
+    for release in releases:
+        match = re.fullmatch(r"v(\d+\.\d+\.\d+)", release.get("tag_name", ""))
+        if not match or release.get("prerelease"):
+            continue
+        if not release.get("draft") and not release.get("published_at"):
+            continue
+        version = match[1]
+        vkey = _version_key(version)
+        if current_key is not None and vkey <= current_key:
+            continue
+        name = f"MarcoTV-{version}.apk"
+        assets = {a.get("name"): a for a in release.get("assets", [])
+                  if a.get("state", "uploaded") == "uploaded"}
+        if name not in assets or name + ".sha256" not in assets:
+            continue
+        if best is None or vkey > _version_key(best[0]) or (vkey == _version_key(best[0]) and not release.get("draft")):
+            best = (version, release, name, assets)
+    if best is None:
+        return None
+    version, release, name, assets = best
+    info = assets[name]
+    size = info.get("size")
+    digest = info.get("digest") or ""
+    sha256 = digest[7:] if digest.startswith("sha256:") else None
+    if sha256 is not None and not re.fullmatch(r"[0-9a-f]{64}", sha256):
+        sha256 = None
+    if sha256 is None:
+        checksum = github_bytes(
+            "https://api.github.com/repos/Pilipala9919/MarcoTV"
+            f"/releases/assets/{assets[name + '.sha256']['id']}",
+            4096).decode("ascii").split()
+        if len(checksum) != 2 or checksum[1].lstrip("*") != name \
+                or not re.fullmatch(r"[0-9a-f]{64}", checksum[0]):
+            raise BaiduError(f"MarcoTV release checksum is invalid: {name}")
+        sha256 = checksum[0]
+    if type(size) is not int or not 0 < size <= 128 * 1024 * 1024 \
+            or type(info.get("id")) is not int:
+        raise BaiduError(f"MarcoTV asset metadata is invalid: {name}")
+    url = (f"https://api.github.com/repos/Pilipala9919/MarcoTV/releases/assets/{info['id']}"
+           if release.get("draft") else info["browser_download_url"])
+    return (name, url, size, sha256, version)
+
+
 def tv_sources():
-    return {
+    src = {
         "tv": _latest_apk("MarcoTV-*.apk", r"MarcoTV-(\d+)\.(\d+)\.(\d+)\.apk", "MarcoTV"),
         "tv-lite": _latest_apk("MarcoTV-Lite-*.apk", r"MarcoTV-Lite-(\d+)\.(\d+)\.(\d+)\.apk", "MarcoTV Lite"),
     }
+    if os.environ.get("RELEASE_READ_TOKEN"):
+        try:
+            releases = json.loads(github_bytes(
+                "https://api.github.com/repos/Pilipala9919/MarcoTV/releases?per_page=100",
+                4 * 1024 * 1024))
+            newer = _draft_tv_source(releases, src["tv"])
+            if newer is not None:
+                src["tv"] = newer
+        except (BaiduError, OSError, ValueError) as exc:
+            print(f"::warning::MarcoTV remote release lookup failed ({exc}); using local APK")
+    return src
 
 
 def wallpaper_sources():

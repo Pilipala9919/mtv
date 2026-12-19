@@ -619,6 +619,66 @@ class IosDualOtaChannelTests(unittest.TestCase):
             self.assertNotIn('github_asset_id', ota['packages'][main_19])
             self.assertEqual(ota['packages'][main_19]['sha256'], 'e' * 64)
 
+    def test_macos_manual_upgrade_sentinel_and_day0_ota_lifecycle(self):
+        mac_card = (
+            '<div class="dl" data-platform="macos"><h3>macOS</h3>'
+            '<p class="card-meta"><span class="package-version">0.7.4</span> · 80.0 MB</p>'
+            '<a class="btn" href="https://pan.quark.cn/s/macfix">夸克下载</a>'
+            '<a href="https://github.com/Pilipala9919/MarcoMovie/releases/download/macos-v0.7.4/MarcoMovie-0.7.4-macos-desktop.zip.sha256">校验</a>'
+            '<code>SHA-256：' + '0' * 64 + '</code></div>'
+        )
+        (self.out / 'index.html').write_text(
+            self.page.replace('<section class="block"', mac_card + '<section class="block"'),
+            encoding='utf-8',
+        )
+        (self.out / 'updates/macos-ota.json').write_text(
+            json.dumps({'schema': 1, 'platform': 'macos', 'versionName': '0.7.4', 'packages': {}}),
+            encoding='utf-8',
+        )
+        def mac_rel(ver, draft, aid):
+            name = f'MarcoMovie-{ver}-macos-desktop.zip'
+            return {
+                'tag_name': f'macos-v{ver}', 'draft': draft, 'prerelease': False,
+                'created_at': '2026-12-19T00:00:00Z', 'published_at': None if draft else '2026-12-22T00:00:00Z',
+                'body': f'macOS {ver} notes',
+                'assets': [
+                    {'name': name, 'state': 'uploaded', 'id': aid},
+                    {'name': name + '.sha256', 'state': 'uploaded', 'id': aid + 1},
+                ],
+            }
+        def fake_mac_asset(rel, name, out):
+            ver = rel['tag_name'].split('-v', 1)[1]
+            digest = ('a' if ver == '0.7.5' else 'b') * 64
+            return f'https://github.com/{m.REPO}/releases/download/macos-v{ver}/{name}', 84000000, digest, None
+
+        with patch.object(m, 'platform_asset', side_effect=fake_mac_asset), \
+             patch.object(m, 'fetch_stars', return_value=None):
+            # 0.7.5 draft (cutover): legacy macos.json gets /movie/manual-upgrade/ 410 URL, ota waits.
+            self.assertEqual(m.sync(self.out, [mac_rel('0.7.5', True, 7501)]), {'macos': '0.7.5'})
+            legacy = json.loads((self.out / 'updates/macos.json').read_text(encoding='utf-8'))
+            self.assertEqual(legacy['versionName'], '0.7.5')
+            self.assertTrue(legacy['manualDownloadOnly'])
+            self.assertEqual(
+                legacy['packages']['MarcoMovie-0.7.5-macos-desktop.zip']['url'],
+                'https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.5-macos-desktop.zip',
+            )
+            self.assertEqual(json.loads((self.out / 'updates/macos-ota.json').read_text(encoding='utf-8'))['versionName'], '0.7.4')
+
+            # 0.7.5 published -> macos-ota.json advances to 0.7.5.
+            self.assertEqual(m.sync(self.out, [mac_rel('0.7.5', False, 7501)]), {'macos': '0.7.5'})
+            self.assertEqual(json.loads((self.out / 'updates/macos-ota.json').read_text(encoding='utf-8'))['versionName'], '0.7.5')
+
+            # 0.7.6 draft -> macos-ota.json updates IMMEDIATELY on Day 0!
+            self.assertEqual(m.sync(self.out, [mac_rel('0.7.5', False, 7501), mac_rel('0.7.6', True, 7601)]), {'macos': '0.7.6'})
+            ota = json.loads((self.out / 'updates/macos-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.7.6')
+            self.assertTrue(ota['staged'])
+            self.assertEqual(ota['packages']['MarcoMovie-0.7.6-macos-desktop.zip']['github_asset_id'], 7601)
+            self.assertEqual(
+                ota['packages']['MarcoMovie-0.7.6-macos-desktop.zip']['url'],
+                'https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.6-macos-desktop.zip',
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

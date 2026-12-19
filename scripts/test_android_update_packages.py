@@ -173,6 +173,52 @@ class StagedAndroidTests(unittest.TestCase):
             self.release('mobile', '0.5.2', False), draft])
         self.assertEqual(versions['android-mobile'], '0.5.2')
 
+    def test_android_dual_ota_cutover_then_day0_ota_lifecycle(self):
+        (self.out / 'updates').mkdir(exist_ok=True)
+        # Seed baseline 0.7.34 on android-mobile-ota.json
+        (self.out / 'updates/android-mobile-ota.json').write_text(
+            json.dumps({'versionName': '0.7.34', 'versionCode': 134, 'sha256': '0' * 64, 'size': 10, 'platform': 'android-mobile'}),
+            encoding='utf-8',
+        )
+        # 1) 0.7.35 Day 0 (draft): manual cutover -> legacy feed immediately prompts with
+        #    410 legacy filename + non-existent v0.7.35-preview GitHub tag; ota feed waits.
+        r35_draft = self.release('mobile', '0.7.35', True)
+        r35_draft['assets'][0]['id'] = 3501
+        files, versions, cards = self.plan([r35_draft])
+        self.assertEqual(versions['android-mobile'], '0.7.35')
+        legacy = json.loads(files['updates/android-mobile.json'])
+        self.assertEqual(legacy['versionName'], '0.7.35')
+        self.assertTrue(legacy['manualDownloadOnly'])
+        self.assertEqual(legacy['url'], 'https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.35-mobile.apk')
+        self.assertEqual(legacy['githubUrl'], 'https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.35-preview/MarcoMovie-0.7.35-mobile.apk')
+        self.assertNotIn('updates/android-mobile-ota.json', files)
+        self.assertNotIn('MarcoMovie-0.7.35-android-mobile.apk', files)
+
+        # 2) 0.7.35 Day 3 (published): ota feed advances to 0.7.35 (/movie/ota/).
+        r35_pub = self.release('mobile', '0.7.35', False)
+        r35_pub['assets'][0]['id'] = 3501
+        files, _, _ = self.plan([r35_pub])
+        ota35 = json.loads(files['updates/android-mobile-ota.json'])
+        self.assertEqual(ota35['versionName'], '0.7.35')
+        self.assertEqual(ota35['url'], 'https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.35-android-mobile.apk')
+        self.assertNotIn('staged', ota35)
+        (self.out / 'updates/android-mobile-ota.json').write_bytes(files['updates/android-mobile-ota.json'])
+        (self.out / 'updates/android-mobile.json').write_bytes(files['updates/android-mobile.json'])
+
+        # 3) 0.7.36 Day 0 (draft): ota feed updates IMMEDIATELY on Day 0 with github_asset_id!
+        r36_draft = self.release('mobile', '0.7.36', True)
+        r36_draft['assets'][0]['id'] = 3601
+        files, versions, _ = self.plan([r35_pub, r36_draft])
+        self.assertEqual(versions['android-mobile'], '0.7.36')
+        ota36 = json.loads(files['updates/android-mobile-ota.json'])
+        self.assertEqual(ota36['versionName'], '0.7.36')
+        self.assertTrue(ota36['staged'])
+        self.assertEqual(ota36['packages']['MarcoMovie-0.7.36-android-mobile.apk']['github_asset_id'], 3601)
+        self.assertEqual(ota36['url'], 'https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.36-android-mobile.apk')
+        legacy36 = json.loads(files['updates/android-mobile.json'])
+        self.assertEqual(legacy36['versionName'], '0.7.36')
+        self.assertTrue(legacy36['manualDownloadOnly'])
+
 
 if __name__ == '__main__':
     unittest.main()

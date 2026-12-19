@@ -120,6 +120,26 @@ function candidateTargets(version, rest, ext, shaSuffix) {
   ];
 }
 
+function versionTuple(version) {
+  return version.split('.').map((n) => Number.parseInt(n, 10));
+}
+
+function isVersionGreater(version, baseline) {
+  const parts = versionTuple(version);
+  for (let i = 0; i < 3; i++) {
+    if (parts[i] !== baseline[i]) return parts[i] > baseline[i];
+  }
+  return false;
+}
+
+function isLegacyManualOnlyAndroidDownload(version, rest, ext, shaSuffix) {
+  if (shaSuffix) return false;
+  const stem = `${rest}.${ext}`;
+  if (stem === 'mobile.apk') return isVersionGreater(version, [0, 7, 34]);
+  if (stem === 'preview.apk') return isVersionGreater(version, [0, 7, 25]);
+  return false;
+}
+
 export async function onRequest(context) {
   const { request, params, next } = context;
   const file = typeof params.file === 'string' ? params.file : '';
@@ -129,6 +149,23 @@ export async function onRequest(context) {
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('Method Not Allowed', { status: 405 });
+  }
+  const [, version, rest, ext, shaPart] = match;
+  const shaSuffix = shaPart || '';
+  if (isLegacyManualOnlyAndroidDownload(version, rest, ext, shaSuffix)) {
+    return new Response(
+      request.method === 'HEAD'
+        ? null
+        : '本次更新已切换至全新更新通道，请前往官网 https://marcotv.wlj9919.top/movie/ 手动下载覆盖安装。\n',
+      {
+        status: 410,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Marco-OTA-Reason': 'manual-upgrade-required',
+        },
+      },
+    );
   }
   if (
     file.endsWith('.sha256') ||
@@ -141,8 +178,6 @@ export async function onRequest(context) {
       return staticResp;
     }
   }
-  const [, version, rest, ext, shaPart] = match;
-  const shaSuffix = shaPart || '';
   const reqHeaders = new Headers({
     'User-Agent': 'MarcoMovie-Mirror-Edge/1.0',
     'Accept-Encoding': 'identity',

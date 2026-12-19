@@ -24,21 +24,35 @@ SUFFIXES = {
 OPTIONAL_SUFFIXES = {
     'ios': ('ios14-unsigned.ipa',),
 }
-# iOS OTA channel cutover:
-# - >= 0.8.18: legacy updates/ios.json (<= 0.8.17 clients) immediately switches
-#   to manual-download-only (empty packages + manual guidance) while 0.8.18+
-#   clients read dedicated updates/ios-ota.json on marcotv.wlj9919.top.
-# - 0.8.18 itself is manual-download-only during the 72h GitHub draft window.
-# - >= 0.8.19: updates/ios-ota.json publishes immediately on Day 0 alongside
-#   the website cards and netdisks via /movie/ota/<file>, leaving only GitHub
-#   Releases delayed by 72 hours.
-IOS_OTA_CUTOVER_VERSION = (0, 8, 18)
-IOS_DAY0_OTA_MIN_VERSION = (0, 8, 19)
-IOS_LEGACY_MANUAL_NOTICE = (
+# Unified OTA channel cutover across all non-Android MarcoMovie OTA platforms:
+# - Pre-cutover baselines below represent the last release on the legacy feed.
+# - First release strictly > baseline (cutover version):
+#   * Website cards & netdisks update immediately on Day 0.
+#   * Legacy updates/<platform>.json updates immediately with manual-download-only
+#     guidance (empty packages for iOS; 410 /movie/manual-upgrade/ sentinel URLs
+#     for Windows/macOS/HarmonyOS so old clients display the prompt without
+#     falling back to GitHub Releases or allowing in-app download).
+#   * Dedicated updates/<platform>-ota.json waits until GitHub publishes (Day 3).
+# - Every subsequent release (once <platform>-ota.json has passed the baseline,
+#   unless release body contains <!-- manual-only-ota -->):
+#   * updates/<platform>-ota.json updates immediately on Day 0 with
+#     /movie/ota/<file> + github_asset_id, syncing in-app OTA with the website
+#     and netdisks while only GitHub Releases delays 72 hours.
+OTA_PRE_CUTOVER_VERSIONS = {
+    'ios': (0, 8, 17),
+    'windows': (0, 7, 7),
+    'macos': (0, 7, 4),
+    'harmonyos': (0, 2, 0),
+}
+LEGACY_MANUAL_NOTICE = (
     '- 本次升级切换新更新通道，需手动覆盖安装（保留全部数据）\n'
     '- 请点下方「打开官方下载站」从夸克或百度网盘获取新版\n'
     '- 覆盖安装新版后，下个版本起恢复应用内自动更新\n\n'
 )
+# Backward-compatible aliases kept for existing imports/tests.
+IOS_OTA_CUTOVER_VERSION = (0, 8, 18)
+IOS_DAY0_OTA_MIN_VERSION = (0, 8, 19)
+IOS_LEGACY_MANUAL_NOTICE = LEGACY_MANUAL_NOTICE
 PLATFORM_LABELS = {
     'ios': 'iPhone / iPad', 'windows': 'Windows', 'macos': 'macOS',
     'appletv': 'Apple TV', 'harmonyos': 'HarmonyOS NEXT',
@@ -619,7 +633,8 @@ def sync(output, releases=None):
         # the feed URL already works during the window. Staged bodies
         # of feed-delayed platforms are not copied into the repo, so
         # no guessable mirror URL leaks the package early.
-        if platform == 'ios' and version_key(version) >= IOS_OTA_CUTOVER_VERSION:
+        if platform in OTA_PRE_CUTOVER_VERSIONS and version_key(version) > OTA_PRE_CUTOVER_VERSIONS[platform]:
+            baseline_ver = OTA_PRE_CUTOVER_VERSIONS[platform]
             asset_ids = {
                 a.get('name'): a.get('id')
                 for a in release.get('assets', [])
@@ -641,9 +656,13 @@ def sync(output, releases=None):
                 ios14_name = f'MarcoMovie-{version}-ios14-unsigned.ipa'
                 if ios14_name in ota_packages:
                     ota_optional_fields['ios14'] = ota_packages[ios14_name]
+            if platform == 'windows':
+                legacy_win_name = f'MarcoMovie-{version}-windows-setup.exe'
+                if legacy_win_name in ota_packages:
+                    ota_optional_fields['windows'] = ota_packages[legacy_win_name]
             ota_feed = dict(
                 schema=1,
-                platform='ios',
+                platform=platform,
                 versionName=version,
                 prerelease=False,
                 **({'staged': True} if staged else {}),
@@ -652,19 +671,45 @@ def sync(output, releases=None):
                 release_url=f'https://github.com/{REPO}/releases/tag/{release["tag_name"]}',
                 **ota_optional_fields,
             )
+
+            # Build legacy feed for pre-cutover clients:
+            # - iOS <= 0.8.17 accepts empty packages: {} and cleanly hides all
+            #   4 in-app download buttons.
+            # - Windows/macOS/HarmonyOS old clients require a trusted asset URL
+            #   or they skip the mirror and fall back to GitHub Releases; using
+            #   /movie/manual-upgrade/<name> (410 Gone) lets them show the update
+            #   prompt & manual-download notice while blocking in-app download.
+            if platform == 'ios':
+                legacy_packages = {}
+                legacy_extra = {}
+            else:
+                legacy_packages = {
+                    pkg_name: dict(
+                        size=pkg['size'],
+                        sha256=pkg['sha256'],
+                        url=BASE + 'manual-upgrade/' + pkg_name,
+                    )
+                    for pkg_name, pkg in packages.items()
+                }
+                legacy_extra = {}
+                if platform == 'windows':
+                    legacy_win_name = f'MarcoMovie-{version}-windows-setup.exe'
+                    if legacy_win_name in legacy_packages:
+                        legacy_extra['windows'] = legacy_packages[legacy_win_name]
             legacy_feed = dict(
                 schema=1,
-                platform='ios',
+                platform=platform,
                 versionName=version,
                 prerelease=False,
                 manualDownloadOnly=True,
-                notes=IOS_LEGACY_MANUAL_NOTICE + (release.get('body') or ''),
-                packages={},
+                notes=LEGACY_MANUAL_NOTICE + (release.get('body') or ''),
+                packages=legacy_packages,
                 release_url=f'https://github.com/{REPO}/releases/tag/{release["tag_name"]}',
+                **legacy_extra,
             )
 
-            legacy_path = 'updates/ios.json'
-            ota_path = 'updates/ios-ota.json'
+            legacy_path = f'updates/{platform}.json'
+            ota_path = f'updates/{platform}-ota.json'
             prev_legacy_path = output / legacy_path
             prev_ota_path = output / ota_path
 
@@ -675,22 +720,24 @@ def sync(output, releases=None):
                 if version_key(prev_legacy['versionName']) > version_key(version):
                     if staged:
                         continue
-                    raise ValueError('Refusing platform rollback: ios')
+                    raise ValueError('Refusing platform rollback: ' + platform)
                 if prev_legacy['versionName'] == version:
                     legacy_unchanged = (
-                        prev_legacy.get('packages') == {}
+                        prev_legacy.get('packages') == legacy_packages
                         and prev_legacy.get('manualDownloadOnly') is True
                         and prev_legacy.get('notes') == legacy_feed['notes']
                         and prev_legacy.get('release_url') == legacy_feed['release_url']
+                        and all(prev_legacy.get(k) == v for k, v in legacy_extra.items())
                     )
 
+            prev_ota = None
             ota_unchanged = False
             if prev_ota_path.exists():
                 prev_ota = json.loads(prev_ota_path.read_text(encoding='utf-8'))
                 if version_key(prev_ota['versionName']) > version_key(version):
                     if staged:
                         continue
-                    raise ValueError('Refusing platform rollback: ios')
+                    raise ValueError('Refusing platform rollback: ' + platform)
                 if prev_ota['versionName'] == version:
                     if any(
                         k in prev_ota.get('packages', {})
@@ -700,7 +747,7 @@ def sync(output, releases=None):
                     ):
                         if staged:
                             continue
-                        raise ValueError('Refusing to replace a published package: ios')
+                        raise ValueError('Refusing to replace a published package: ' + platform)
                     ota_unchanged = (
                         prev_ota.get('packages') == ota_packages
                         and bool(prev_ota.get('staged')) == bool(staged)
@@ -712,19 +759,23 @@ def sync(output, releases=None):
                                   quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
             versions[platform] = version
 
-            # Legacy ios.json updates immediately (even while staged) so <= 0.8.17
-            # clients see the new version prompt without any in-app download buttons.
+            # Legacy feed updates immediately (even while staged) so old clients
+            # see the update prompt + manual-download notice without in-app download.
             if not legacy_unchanged:
                 files[legacy_path] = (json.dumps(legacy_feed, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
-            # New ios-ota.json waits for GitHub publication on the 0.8.18 manual-only
-            # cutover release, and publishes immediately on Day 0 for >= 0.8.19.
+            # Phase 1 (cutover version): prev_ota is still at/below baseline, so
+            # *-ota.json waits for GitHub publication (manual-download-only release).
+            # Phase 2 (every subsequent release): prev_ota already passed baseline,
+            # so *-ota.json publishes immediately on Day 0 alongside cards/netdisks!
+            manual_only_marker = '<!-- manual-only-ota -->' in (release.get('body') or '')
+            past_cutover = prev_ota is not None and version_key(prev_ota['versionName']) > baseline_ver
             ota_feed_now = (not staged) or (
-                version_key(version) >= IOS_DAY0_OTA_MIN_VERSION and not missing_staged_asset_id
+                past_cutover and not manual_only_marker and not missing_staged_asset_id
             )
             if not ota_feed_now:
-                print(f'ios {version} staged: card and legacy manual-notice feed updated, '
-                      'ios-ota.json waits for publication')
+                print(f'{platform} {version} staged: card and legacy manual-notice feed updated, '
+                      f'{platform}-ota.json waits for publication')
                 continue
             if not ota_unchanged:
                 files[ota_path] = (json.dumps(ota_feed, ensure_ascii=False, indent=2) + '\n').encode('utf-8')

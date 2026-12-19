@@ -186,11 +186,77 @@ try {
     checks++;
   }
 
-  // 7. Rejects non-iOS filenames, unlisted versions, and POST method.
+  // 7. All other MarcoMovie OTA platforms (Android Mobile/TV, Windows, macOS, HarmonyOS)
+  //    resolve Day-0 staged drafts from their respective *-ota.json manifests.
+  {
+    const multiManifests = {
+      '/movie/updates/android-mobile-ota.json': {
+        platform: 'android-mobile', versionName: '0.7.36',
+        packages: { 'MarcoMovie-0.7.36-android-mobile.apk': { sha256: 'c'.repeat(64), github_asset_id: 61001 } },
+      },
+      '/movie/updates/android-tv-ota.json': {
+        platform: 'android-tv', versionName: '0.7.27',
+        packages: { 'MarcoMovie-0.7.27-android-tv.apk': { sha256: 'd'.repeat(64), github_asset_id: 61002 } },
+      },
+      '/movie/updates/windows-ota.json': {
+        platform: 'windows', versionName: '0.7.9',
+        packages: { 'MarcoMovie-0.7.9-windows-x64-setup.exe': { sha256: 'e'.repeat(64), github_asset_id: 61003 } },
+      },
+      '/movie/updates/macos-ota.json': {
+        platform: 'macos', versionName: '0.7.6',
+        packages: { 'MarcoMovie-0.7.6-macos-desktop.zip': { sha256: 'f'.repeat(64), github_asset_id: 61004 } },
+      },
+      '/movie/updates/harmonyos-ota.json': {
+        platform: 'harmonyos', versionName: '0.2.2',
+        packages: { 'MarcoMovie-0.2.2-harmonyos-universal.hap': { sha256: '1'.repeat(64), github_asset_id: 61005 } },
+      },
+    };
+    const multiEnv = {
+      RELEASE_READ_TOKEN: 'ghp_multi_token',
+      ASSETS: {
+        async fetch(req) {
+          const p = new URL(req.url).pathname;
+          return p in multiManifests
+            ? new Response(JSON.stringify(multiManifests[p]), { status: 200 })
+            : new Response('Not Found', { status: 404 });
+        },
+      },
+    };
+    for (const [reqFile, expectedId] of [
+      ['MarcoMovie-0.7.36-android-mobile.apk', 61001],
+      ['MarcoMovie-0.7.27-android-tv.apk', 61002],
+      ['MarcoMovie-0.7.9-windows-setup.exe', 61003],
+      ['MarcoMovie-0.7.6-macos.zip', 61004],
+      ['MarcoMovie-0.2.2-harmonyos.hap', 61005],
+    ]) {
+      globalThis.fetch = async (url, options) => {
+        if (url.startsWith('https://github.com/')) return new Response(null, { status: 404 });
+        if (url === `https://api.github.com/repos/Pilipala9919/MarcoMovie/releases/assets/${expectedId}`) {
+          assert.equal(options.headers.get('authorization'), 'Bearer ghp_multi_token');
+          return new Response(null, { status: 302, headers: { location: 'https://objects.githubusercontent.com/ok' } });
+        }
+        if (url === 'https://objects.githubusercontent.com/ok') {
+          assert.equal(options.headers.get('authorization'), null);
+          return new Response('ok-bytes', { status: 200 });
+        }
+        throw new Error(`unexpected url: ${url}`);
+      };
+      const resp = await onRequest({
+        request: new Request(`https://marcotv.wlj9919.top/movie/ota/${reqFile}`),
+        params: { file: reqFile },
+        env: multiEnv,
+      });
+      assert.equal(resp.status, 200);
+      assert.equal(await resp.text(), 'ok-bytes');
+      checks++;
+    }
+  }
+
+  // 8. Rejects unsupported filenames, traversal, and POST method; verify manual-upgrade 410 & legacy Android 410.
   globalThis.fetch = async () => new Response(null, { status: 404 });
   for (const badFile of [
-    'MarcoMovie-0.8.19-android-mobile.apk',
-    'MarcoMovie-0.8.19-macos.zip',
+    'MarcoMovie-0.7.36-mobile.apk',
+    'MarcoMovie-0.7.27-preview.apk',
     '../updates/ios.json',
   ]) {
     const resp = await onRequest({
@@ -208,7 +274,29 @@ try {
   });
   assert.equal(postResp.status, 405);
   checks++;
+
+  const manualSrc = await readFile(new URL('../functions/movie/manual-upgrade/[file].js', import.meta.url), 'utf8');
+  const { onRequest: manualOnRequest } = await import(`data:text/javascript;base64,${Buffer.from(manualSrc).toString('base64')}`);
+  const manualResp = await manualOnRequest({
+    request: new Request('https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.8-windows-x64-setup.exe'),
+  });
+  assert.equal(manualResp.status, 410);
+  assert.equal(manualResp.headers.get('x-marco-ota-reason'), 'manual-upgrade-required');
+  checks++;
+
+  const legacyProxySrc = await readFile(new URL('../functions/movie/[file].js', import.meta.url), 'utf8');
+  const { onRequest: legacyOnRequest } = await import(`data:text/javascript;base64,${Buffer.from(legacyProxySrc).toString('base64')}`);
+  for (const blocked of ['MarcoMovie-0.7.35-mobile.apk', 'MarcoMovie-0.7.26-preview.apk']) {
+    const r = await legacyOnRequest({
+      request: new Request(`https://marcotv.wlj9919.top/movie/${blocked}`),
+      params: { file: blocked },
+      next: async () => new Response(null, { status: 404 }),
+    });
+    assert.equal(r.status, 410);
+    assert.equal(r.headers.get('x-marco-ota-reason'), 'manual-upgrade-required');
+    checks++;
+  }
 } finally {
   globalThis.fetch = originalFetch;
 }
-console.log(`iOS OTA proxy: ${checks} published, Day-0 staged draft, Range, HEAD, SHA-256, and security checks passed.`);
+console.log(`Movie OTA proxy: ${checks} all-platform published, Day-0 staged draft, Range, HEAD, SHA-256, and 410 cutover checks passed.`);

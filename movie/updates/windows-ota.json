@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "platform": "windows",
+  "versionName": "0.7.7",
+  "prerelease": false,
+  "notes": "# Marco Movie Windows x64 0.7.7\n\n发布日期：2026-12-15。应用版本 `0.7.7`（构建号 `84`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。\n\n## 核心更新\n\n- **全新 Windows 影院美学与沉浸式悬浮布局**：\n  - 全新设计「悬浮玻璃孤岛竖条」侧边导航与 `y = 0` 真正一体化沉浸顶栏，无生硬分割线，兼顾 Windows 高帧率流畅度与通透观感；支持一键收起/展开与快捷键切换。\n  - 首页顶部升级为全画幅沉浸式影院 Hero 舞台，底部自然渐隐衔接下方内容；支持按窗口宽高比自适应切换横/竖版构图，并在宽屏下内置高清兜底海报链避免空白。\n  - 优化非艺术字片名排版，将阴影与高光遮罩彻底分离，消除字体底层隐约方框；设置页左侧导航宽度、字号与区块间距随窗口尺寸自适应缩放。\n- **4K 原画海报、简体中文透明艺术字（ClearLogo）与高速流式刮削**：\n  - 全新 `HeroArtworkCoordinator` 与 `CanonicalArtworkMatcher` 管线：优先拉取 TMDB 原画（`/t/p/original`）与 Metahub 4K 大图，支持未配置 TMDB Key 时免 Key 正常获取艺术字与高清横版海报，并优化系列副标题与季别归属精准匹配。\n  - 艺术字严格优先简体中文，拦截国产剧集误匹配英文艺术字；支持渐进流式回填与多级磁盘缓存，大幅缩短首屏与详情页拉图等待时间。\n- **详情页体验与「剧照」选集模式升级**：\n  - 详情页改为全画幅沉浸式高清 Hero + 艺术字布局，取消突兀的小框海报卡片；支持网格 / 剧照 / 列表多种选集视图并默认展开选集区。\n  - 「剧照」模式接入剧集分集小标题、分集剧情简介与高清剧照拉取（剔除异常占位图床），并统一全部剧照卡片文字区高度不受字数影响；「刮削匹配」新增 TMDB 候选检索。\n- **多协议片源适配、CatPaw 路径加固与坚果云 WebDAV 409 修复**：\n  - 强化猫源（CatPaw）、Python、本地扩展包、AppYsV2 / `v1.vod`、`XYQHiker` 等常用源解析与站源健康体检面板，对依赖安卓 `.jar` / `.so` 的站点提供清晰引导（本地脚本扩展包 / 局域网或 Docker 蜘蛛网关）。\n  - 修复 Windows `\\\\?\\` 扩展路径前缀导致 CatPaw 误报「缺少本机运行组件」的问题，并补齐内置运行时兜底。\n  - 修复坚果云 WebDAV 同步返回 `HTTP 409` 的问题，自动逐级创建缺失远程目录后重试上传与读取。\n\n## 构建与验证说明\n\n- **精确构建提交**：`0b2953a5ce79948d3e6bf110625aece182bded68`\n- **自动化验证**：公开内容合规守卫（`3516` 文件）、`README.md` 版本同步守卫、Inno Setup 6.7.3 安装脚本预检、Windows / 一致性 Flutter 测试套件（`153/153`）、打包 `libmpv-2.dll` 原生播放验证（`13/13`）、内置 Python `3.11.9` 与 Node `22.22.3` 运行时校验及跨平台脚本回归（`58/58`）全部通过。\n- **商业代码签名说明**：Windows 安装包与可执行文件暂未购买商业 EV 代码签名，若系统 SmartScreen 提示请核对 `.sha256` 校验和并与官方 GitHub Release 资产对照。\n\n## 包信息与校验\n\n| 文件 | 说明 | 大小（Bytes） | SHA-256 |\n|---|---|---:|---|\n| `MarcoMovie-0.7.7-windows-x64-setup.exe` | 安装版（Inno Setup，推荐；兼容别名 `MarcoMovie-0.7.7-windows-setup.exe`） | `73242479` | `28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4` |\n| `MarcoMovie-0.7.7-windows-x64-portable.zip` | 绿色便携版（解压即用；兼容别名 `MarcoMovie-0.7.7-windows-x64.zip`） | `102215754` | `334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f` |\n| `MarcoMovie-windows-v0.7.7-source.zip` | 精确构建提交完整源码包 | `61048844` | `4be217511c04ca5eaf9172d1b6c87745019a3b84a29e9940796a91eb5d479cc7` |\n",
+  "packages": {
+    "MarcoMovie-0.7.7-windows-x64-setup.exe": {
+      "size": 73242479,
+      "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-x64-setup.exe"
+    },
+    "MarcoMovie-0.7.7-windows-x64-portable.zip": {
+      "size": 102215754,
+      "sha256": "334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-x64-portable.zip"
+    },
+    "MarcoMovie-0.7.7-windows-setup.exe": {
+      "size": 73242479,
+      "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-setup.exe"
+    }
+  },
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.7",
+  "windows": {
+    "size": 73242479,
+    "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
+    "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-setup.exe"
+  }
+}
