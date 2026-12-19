@@ -784,5 +784,75 @@
   })();
 </script>
 
+<!-- 免费获取：把夸克/百度双按钮合并为一个按钮，点击弹窗选择网盘 -->
+<style>
+  .free-get-btn{cursor:pointer;border:0;font:inherit}
+  .fg-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.62);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:24px}
+  .fg-overlay.open{display:flex}
+  .fg-card{width:100%;max-width:380px;background:#1C1C1E;border:1px solid rgba(255,255,255,.14);
+    border-radius:24px;padding:28px 24px 24px;text-align:center;color:#F5F5F7;
+    box-shadow:0 24px 80px rgba(0,0,0,.65);animation:fgIn .28s cubic-bezier(.22,1,.36,1)}
+  @keyframes fgIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .fg-card h3{margin:0;font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .fg-sub{margin:8px 0 0;font-size:14px;color:#A1A1A6}
+  .fg-choices{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .fg-choice{display:block;text-decoration:none;font-weight:600;font-size:16px;line-height:1.4;
+    padding:14px 20px;border-radius:999px;background:var(--accent,#0A84FF);color:#fff;
+    transition:filter .2s ease,transform .2s ease}
+  .fg-choice:hover{filter:brightness(1.12);transform:translateY(-1px);text-decoration:none}
+  .fg-cancel{margin-top:16px;background:none;border:0;color:#A1A1A6;font:inherit;font-size:15px;cursor:pointer;padding:6px 12px}
+  .fg-cancel:hover{color:#F5F5F7}
+  @media (prefers-reduced-motion:reduce){.fg-card{animation:none}}
+</style>
+<div class="fg-overlay" id="fg-overlay" role="dialog" aria-modal="true" aria-labelledby="fg-title">
+  <div class="fg-card">
+    <h3 id="fg-title">免费获取</h3>
+    <p class="fg-sub" id="fg-sub">选择下载网盘</p>
+    <div class="fg-choices">
+      <a class="fg-choice" id="fg-quark" href="#" target="_blank" rel="noopener">夸克网盘下载</a>
+      <a class="fg-choice" id="fg-baidu" href="#" target="_blank" rel="noopener">百度网盘下载</a>
+    </div>
+    <button class="fg-cancel" id="fg-cancel" type="button">取消</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var overlay = document.getElementById('fg-overlay');
+    var title = document.getElementById('fg-title');
+    var sub = document.getElementById('fg-sub');
+    var qLink = document.getElementById('fg-quark');
+    var bLink = document.getElementById('fg-baidu');
+    function close() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    function open(name, quark, baidu) {
+      title.textContent = '免费获取';
+      sub.textContent = name ? name + ' · 选择下载网盘' : '选择下载网盘';
+      qLink.href = quark; bLink.href = baidu;
+      overlay.classList.add('open'); document.body.style.overflow = 'hidden';
+    }
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.getElementById('fg-cancel').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    qLink.addEventListener('click', close);
+    bLink.addEventListener('click', close);
+    document.querySelectorAll('a[href*="pan.quark.cn"]').forEach(function (q) {
+      if (q.textContent.trim() !== '夸克下载') return;
+      var b = q.nextElementSibling;
+      if (!b || b.tagName !== 'A' || b.href.indexOf('pan.baidu.com') < 0 ||
+          b.textContent.trim() !== '百度下载') return;
+      var card = q.closest('.dl, .wp-card, .guide-card, section, div');
+      var h = card ? card.querySelector('h3') : null;
+      var name = h ? h.textContent.trim() : '';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = q.className.replace(/\bbtn-half\b/g, '').trim() + ' free-get-btn';
+      btn.textContent = '免费获取';
+      btn.addEventListener('click', function () { open(name, q.href, b.href); });
+      q.parentNode.insertBefore(btn, q);
+      q.remove(); b.remove();
+    });
+  })();
+</script>
 </body>
 </html>
