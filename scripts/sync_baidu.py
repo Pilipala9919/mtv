@@ -366,6 +366,10 @@ def movie_sources(platform=None):
     src = {}
 
     def feed(name, suffix, exclude_substrings=()):
+        if name == "ios":
+            ota = updates / "ios-ota.json"
+            if ota.exists():
+                return feed_asset(ota, suffix, exclude_substrings=exclude_substrings)
         stable = updates / f"{name}.json"
         preview = updates / f"{name}-preview.json"
         path = stable if stable.exists() else preview
@@ -487,12 +491,23 @@ def draft_movie_sources(releases, current):
     publishing late cannot roll the folder back.
     """
     _warn_overdue_drafts(releases)
+    published_versions = set()
+    for release in releases:
+        if release.get("draft") or release.get("prerelease") or not release.get("published_at"):
+            continue
+        tag = release.get("tag_name", "")
+        m_pub = re.fullmatch(r"([a-z0-9-]+)-v(\d+\.\d+\.\d+)", tag)
+        if m_pub:
+            published_versions.add((m_pub[1], _version_key(m_pub[2])))
     staged = {}
     for key, source in current.items():
         if key not in DRAFT_PLATFORMS:
             continue
         platform, suffixes = DRAFT_PLATFORMS[key]
         current_key = _version_key(source[4])
+        is_ota_proxy = isinstance(source[1], str) and source[1].startswith(
+            "https://marcotv.wlj9919.top/movie/ota/"
+        )
         best = None
         for release in releases:
             match = re.fullmatch(re.escape(platform) + r"-v(\d+\.\d+\.\d+)",
@@ -500,7 +515,13 @@ def draft_movie_sources(releases, current):
             if not match or not release.get("draft") or release.get("prerelease"):
                 continue
             version = match[1]
-            if current_key is not None and _version_key(version) <= current_key:
+            vkey = _version_key(version)
+            if (platform, vkey) in published_versions:
+                continue
+            if current_key is not None and (
+                vkey < current_key
+                or (vkey == current_key and not is_ota_proxy)
+            ):
                 continue
             assets = {a.get("name"): a for a in release.get("assets", [])
                       if a.get("state") == "uploaded"}
@@ -664,8 +685,11 @@ def validate_published_source(key, source):
     asset_match = re.fullmatch(
         r"https://api\.github\.com/repos/Pilipala9919/MarcoMovie/releases/assets/(\d+)",
         url or "")
-    if url not in (release_url, f"https://marcotv.wlj9919.top/movie/{name}") \
-            and not asset_match:
+    if url not in (
+        release_url,
+        f"https://marcotv.wlj9919.top/movie/{name}",
+        f"https://marcotv.wlj9919.top/movie/ota/{name}",
+    ) and not asset_match:
         raise BaiduError("Package URL does not match the official platform release")
     try:
         try:
@@ -772,7 +796,8 @@ def ios_feed_fingerprint(root, version):
     """Only release notes may change while a scoped package upload is running."""
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise BaiduError("Invalid requested iOS version")
-    path = Path(root) / "movie/updates/ios.json"
+    ota_path = Path(root) / "movie/updates/ios-ota.json"
+    path = ota_path if ota_path.exists() else Path(root) / "movie/updates/ios.json"
     feed = json.loads(path.read_text(encoding="utf-8"))
     release_url = "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v" + version
     if (feed.get("platform") != "ios" or feed.get("versionName") != version

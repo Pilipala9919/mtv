@@ -487,5 +487,138 @@ class HubVersionTests(unittest.TestCase):
             m.refresh_hub_movie_versions(self.hub, versions)
 
 
+class IosDualOtaChannelTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.out = Path(self.temp.name) / 'movie'
+        (self.out / 'updates').mkdir(parents=True)
+        self.page = (
+            '<!doctype html><html><body>'
+            '<div class="dl" data-platform="ios"><h3>iPhone / iPad</h3>'
+            '<p class="card-meta"><span class="package-version">0.8.17</span> · 62.5 MB</p>'
+            '<a class="btn" href="https://pan.quark.cn/s/iosfix">夸克下载</a>'
+            '<a href="https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.17/MarcoMovie-0.8.17-ios-iphone-ipad-unsigned.ipa.sha256">校验</a>'
+            '<code>SHA-256：' + '0' * 64 + '</code></div>'
+            '<div class="dl" data-platform="ios14"><h3>iOS 14 兼容版</h3>'
+            '<p class="card-meta"><span class="package-version">0.8.17</span> · 65.0 MB</p>'
+            '<a class="btn" href="https://pan.quark.cn/s/ios14fix">夸克下载</a>'
+            '<a href="https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.17/MarcoMovie-0.8.17-ios14-unsigned.ipa.sha256">校验</a>'
+            '<code>SHA-256：' + '1' * 64 + '</code></div>'
+            '<section class="block" id="changelog"><h2>old</h2></section>'
+            '</body></html>'
+        )
+        (self.out / 'index.html').write_text(self.page, encoding='utf-8')
+        # Seed published 0.8.17 on both legacy ios.json and new ios-ota.json.
+        seed_pkgs = {
+            'MarcoMovie-0.8.17-ios-iphone-ipad-unsigned.ipa': {
+                'size': 65580008, 'sha256': '0' * 64,
+                'url': 'https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.8.17-ios-iphone-ipad-unsigned.ipa',
+            },
+            'MarcoMovie-0.8.17-ios14-unsigned.ipa': {
+                'size': 68121727, 'sha256': '1' * 64,
+                'url': 'https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.8.17-ios14-unsigned.ipa',
+            },
+        }
+        seed_feed = {
+            'schema': 1, 'platform': 'ios', 'versionName': '0.8.17', 'prerelease': False,
+            'notes': '0.8.17 notes', 'packages': seed_pkgs,
+            'release_url': 'https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.17',
+            'ios14': seed_pkgs['MarcoMovie-0.8.17-ios14-unsigned.ipa'],
+        }
+        (self.out / 'updates/ios.json').write_text(json.dumps(seed_feed), encoding='utf-8')
+        (self.out / 'updates/ios-ota.json').write_text(json.dumps(seed_feed), encoding='utf-8')
+
+    def _ios_release(self, version, draft, main_id=9001, ios14_id=9002, body='优化播放与导航'):
+        main = f'MarcoMovie-{version}-ios-iphone-ipad-unsigned.ipa'
+        ios14 = f'MarcoMovie-{version}-ios14-unsigned.ipa'
+        return {
+            'tag_name': f'ios-v{version}',
+            'draft': draft,
+            'prerelease': False,
+            'created_at': '2026-12-19T00:00:00Z',
+            'published_at': None if draft else '2026-12-22T00:00:00Z',
+            'body': body,
+            'assets': [
+                {'name': main, 'state': 'uploaded', 'id': main_id},
+                {'name': main + '.sha256', 'state': 'uploaded', 'id': main_id + 10},
+                {'name': ios14, 'state': 'uploaded', 'id': ios14_id},
+                {'name': ios14 + '.sha256', 'state': 'uploaded', 'id': ios14_id + 10},
+            ],
+        }
+
+    def _fake_asset(self, rel, name, out):
+        ver = rel['tag_name'].split('-v', 1)[1]
+        is14 = 'ios14' in name
+        digest = ('d' if is14 else 'c') * 64 if ver == '0.8.18' else ('f' if is14 else 'e') * 64
+        size = 68200000 if is14 else 65600000
+        return f'https://github.com/{m.REPO}/releases/download/ios-v{ver}/{name}', size, digest, None
+
+    def test_0818_manual_cutover_then_0819_day0_ota_and_publish_lifecycle(self):
+        with patch.object(m, 'platform_asset', side_effect=self._fake_asset), \
+             patch.object(m, 'fetch_stars', return_value=None):
+            # 1) 0.8.18 Day 0 (draft): card updates, legacy ios.json prompts with empty packages,
+            #    ios-ota.json stays on 0.8.17 until Day 3 (0.8.18 is manual-download-only).
+            rel_0818_draft = self._ios_release('0.8.18', draft=True, main_id=1801, ios14_id=1802)
+            self.assertEqual(m.sync(self.out, [rel_0818_draft]), {'ios': '0.8.18'})
+
+            legacy = json.loads((self.out / 'updates/ios.json').read_text(encoding='utf-8'))
+            self.assertEqual(legacy['versionName'], '0.8.18')
+            self.assertEqual(legacy['packages'], {})
+            self.assertNotIn('ios14', legacy)
+            self.assertTrue(legacy['manualDownloadOnly'])
+            self.assertIn('本次升级切换新更新通道', legacy['notes'])
+            self.assertIn('打开官方下载站', legacy['notes'])
+            # Every guidance bullet must fit inside old 0.8.17's 44-char summary line budget.
+            for line in m.IOS_LEGACY_MANUAL_NOTICE.strip().splitlines():
+                self.assertLessEqual(len(line.lstrip('- ')), 44)
+                self.assertNotIn('http://', line)
+                self.assertNotIn('https://', line)
+
+            ota = json.loads((self.out / 'updates/ios-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.8.17')
+
+            # 2) 0.8.18 Day 3 (published): legacy ios.json stays manual-download-only;
+            #    ios-ota.json advances to 0.8.18 with /movie/ota/ URLs and no github_asset_id.
+            rel_0818_pub = self._ios_release('0.8.18', draft=False, main_id=1801, ios14_id=1802)
+            self.assertEqual(m.sync(self.out, [rel_0818_pub]), {'ios': '0.8.18'})
+
+            legacy = json.loads((self.out / 'updates/ios.json').read_text(encoding='utf-8'))
+            self.assertEqual(legacy['packages'], {})
+            ota = json.loads((self.out / 'updates/ios-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.8.18')
+            self.assertNotIn('staged', ota)
+            main_18 = 'MarcoMovie-0.8.18-ios-iphone-ipad-unsigned.ipa'
+            self.assertEqual(ota['packages'][main_18]['url'], 'https://marcotv.wlj9919.top/movie/ota/' + main_18)
+            self.assertNotIn('github_asset_id', ota['packages'][main_18])
+
+            # 3) 0.8.19 Day 0 (draft): card, legacy ios.json, AND ios-ota.json ALL update on Day 0!
+            rel_0819_draft = self._ios_release('0.8.19', draft=True, main_id=1901, ios14_id=1902)
+            self.assertEqual(m.sync(self.out, [rel_0818_pub, rel_0819_draft]), {'ios': '0.8.19'})
+
+            legacy = json.loads((self.out / 'updates/ios.json').read_text(encoding='utf-8'))
+            self.assertEqual(legacy['versionName'], '0.8.19')
+            self.assertEqual(legacy['packages'], {})
+
+            ota = json.loads((self.out / 'updates/ios-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.8.19')
+            self.assertTrue(ota['staged'])
+            main_19 = 'MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa'
+            ios14_19 = 'MarcoMovie-0.8.19-ios14-unsigned.ipa'
+            self.assertEqual(ota['packages'][main_19]['url'], 'https://marcotv.wlj9919.top/movie/ota/' + main_19)
+            self.assertEqual(ota['packages'][main_19]['github_asset_id'], 1901)
+            self.assertEqual(ota['ios14']['url'], 'https://marcotv.wlj9919.top/movie/ota/' + ios14_19)
+            self.assertEqual(ota['ios14']['github_asset_id'], 1902)
+
+            # 4) 0.8.19 Day 3 (published): cleanly drops staged & github_asset_id with identical SHA-256.
+            rel_0819_pub = self._ios_release('0.8.19', draft=False, main_id=1901, ios14_id=1902)
+            self.assertEqual(m.sync(self.out, [rel_0818_pub, rel_0819_pub]), {'ios': '0.8.19'})
+            ota = json.loads((self.out / 'updates/ios-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.8.19')
+            self.assertNotIn('staged', ota)
+            self.assertNotIn('github_asset_id', ota['packages'][main_19])
+            self.assertEqual(ota['packages'][main_19]['sha256'], 'e' * 64)
+
+
 if __name__ == '__main__':
     unittest.main()
