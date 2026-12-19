@@ -392,8 +392,11 @@ class MirrorTests(unittest.TestCase):
         with patch.object(m, 'load_quark_links', return_value={}), patch.object(m, 'load_baidu_links', return_value={}):
             self.sync()
         page = (self.out / 'index.html').read_text(encoding='utf-8')
-        self.assertNotIn('pan.quark.cn', page)
-        self.assertNotIn('pan.baidu.com', page)
+        # Exclude the static 免费获取 modal script, which references pan.quark.cn /
+        # pan.baidu.com in its DOM selector even when no download links exist.
+        page_without_scripts = re.sub(r'<script\b[^>]*>.*?</script>', '', page, flags=re.S)
+        self.assertNotIn('pan.quark.cn', page_without_scripts)
+        self.assertNotIn('pan.baidu.com', page_without_scripts)
         self.assertNotIn('>夸克下载</a>', page)
         self.assertNotIn('>百度下载</a>', page)
         # With no links there are no download buttons at all: the card
