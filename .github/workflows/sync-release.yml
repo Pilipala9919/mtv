@@ -17,15 +17,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       - name: Check update sync validation
-        run: python3 scripts/test_sync.py
+        run: |
+          python3 scripts/test_sync.py
+          node scripts/test_tv_ota_proxy.mjs
       - name: Sync stable page and both update channels
         run: python3 scripts/sync_release.py
         env:
           RELEASE_READ_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
       - name: Install quark-cli
         run: |
           curl -fsSL https://raw.githubusercontent.com/jinhuang712/quark-cli/main/install.sh -o /tmp/quark-install.sh
@@ -35,6 +37,7 @@ jobs:
         continue-on-error: true
         env:
           QUARK_COOKIES_JSON: ${{ secrets.QUARK_COOKIES_JSON }}
+          RELEASE_READ_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
         run: |
           mkdir -p ~/.quark-cli
           printf '%s' "$QUARK_COOKIES_JSON" > ~/.quark-cli/profile.cookies.json
@@ -54,6 +57,7 @@ jobs:
         env:
           BAIDU_BDUSS: ${{ secrets.BAIDU_BDUSS }}
           BAIDU_STOKEN: ${{ secrets.BAIDU_STOKEN }}
+          RELEASE_READ_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
         run: |
           BaiduPCS-Go login -bduss="$BAIDU_BDUSS" -stoken="$BAIDU_STOKEN"
           BaiduPCS-Go who

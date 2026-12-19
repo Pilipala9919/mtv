@@ -11,9 +11,9 @@ import sync_release as sync
 
 class SyncChecks(unittest.TestCase):
     def exercise(self, change=None, fail=False):
-        data=b'APK fixture';sha=hashlib.sha256(data).hexdigest();name='MarcoTV-1.2.3.apk'
-        url=f'https://github.com/{sync.SOURCE_REPO}/releases/download/v1.2.3/{name}'
-        feed=dict(schema=1,versionCode=100,versionName='1.2.3',minSdk=23,size=len(data),sha256=sha,url=url,prerelease=False)
+        data=b'APK fixture';sha=hashlib.sha256(data).hexdigest();name='MarcoTV-0.26.0.apk'
+        url=f'https://github.com/{sync.SOURCE_REPO}/releases/download/v0.26.0/{name}'
+        feed=dict(schema=1,versionCode=57,versionName='0.26.0',minSdk=23,size=len(data),sha256=sha,url=url,prerelease=False)
         release=dict(draft=False,prerelease=False,assets=[dict(name=name,id=201,browser_download_url=url,size=len(data),digest='sha256:'+sha),dict(name=name+'.sha256',id=202,browser_download_url=url+'.sha256')])
         altered=copy.deepcopy(feed)
         if change:change(altered,release)
@@ -65,56 +65,134 @@ class StagedReleaseChecks(unittest.TestCase):
             dict(self.release('0.99.0', True), tag_name='v0.99.0-rc.1',
                  prerelease=True)])
         self.assertEqual(chosen['tag_name'], 'v0.26.0')
-    def test_main_staged_draft_hosts_apk_and_updates_page(self):
-        official = b'staged tv apk'
-        osha = hashlib.sha256(official).hexdigest()
-        name = 'MarcoTV-0.27.0.apk'
-        ourl = f'https://github.com/{sync.SOURCE_REPO}/releases/download/v0.27.0/{name}'
-        feed = dict(schema=1, versionCode=50, versionName='0.27.0', minSdk=23,
-                    size=len(official), sha256=osha, url=ourl, prerelease=False)
-        draft = dict(tag_name='v0.27.0', draft=True, prerelease=False,
-                     published_at=None, created_at='2026-12-18T00:00:00Z',
-                     assets=[dict(name=name, state='uploaded', id=301,
-                                  browser_download_url=ourl,
-                                  size=len(official), digest='sha256:' + osha),
-                             dict(name=name + '.sha256', state='uploaded', id=302,
-                                  browser_download_url=ourl + '.sha256')])
-        published = dict(tag_name='v0.26.0', draft=False, prerelease=False,
-                         published_at='2026-12-01T00:00:00Z',
-                         created_at='2026-12-01T00:00:00Z',
-                         assets=[dict(name='MarcoTV-0.26.0.apk', state='uploaded', id=1),
-                                 dict(name='MarcoTV-0.26.0.apk.sha256', state='uploaded', id=2)])
-        def fetch(address, binary=False):
-            if address.endswith('/releases?per_page=100'):
-                return json.dumps([draft, published])
-            if address.endswith('/releases/assets/301'):
-                return official
-            if address.endswith('/releases/assets/302'):
-                return osha + '  ' + name
-            if address.endswith('/stable.json') or address.endswith('/preview.json'):
-                return json.dumps(feed)
-            if '/releases/tags/' in address:
-                return json.dumps(draft)
-            raise AssertionError(address)
+    def test_main_staged_draft_cutover_0270_then_day0_ota_0271(self):
+        official_270 = b'staged tv apk 0270'
+        osha_270 = hashlib.sha256(official_270).hexdigest()
+        name_270 = 'MarcoTV-0.27.0.apk'
+        ourl_270 = f'https://github.com/{sync.SOURCE_REPO}/releases/download/v0.27.0/{name_270}'
+        feed_270 = dict(schema=1, edition='standard', versionCode=58, versionName='0.27.0', minSdk=23,
+                        size=len(official_270), sha256=osha_270, url=ourl_270, prerelease=False, notes='0.27.0 notes')
+        draft_270 = dict(tag_name='v0.27.0', draft=True, prerelease=False,
+                         published_at=None, created_at='2026-12-18T00:00:00Z',
+                         assets=[dict(name=name_270, state='uploaded', id=301,
+                                      browser_download_url=ourl_270,
+                                      size=len(official_270), digest='sha256:' + osha_270),
+                                 dict(name=name_270 + '.sha256', state='uploaded', id=302,
+                                      browser_download_url=ourl_270 + '.sha256')])
+        published_260 = dict(tag_name='v0.26.0', draft=False, prerelease=False,
+                             published_at='2026-12-01T00:00:00Z',
+                             created_at='2026-12-01T00:00:00Z',
+                             assets=[dict(name='MarcoTV-0.26.0.apk', state='uploaded', id=1),
+                                     dict(name='MarcoTV-0.26.0.apk.sha256', state='uploaded', id=2)])
         root = Path(sync.__file__).resolve().parent.parent
-        with tempfile.TemporaryDirectory() as directory, \
-             patch.object(sync, 'ROOT', Path(directory)), \
-             patch.object(sync, 'INDEX', Path(directory) / 'tv' / 'index.html'), \
-             patch.object(sync, 'HUB', Path(directory) / 'index.html'), \
-             patch.object(sync, 'fetch', fetch), \
-             patch.dict('os.environ', {'RELEASE_READ_TOKEN': 'fixture'}):
-            (Path(directory) / 'tv').mkdir()
-            (Path(directory) / 'tv' / 'index.html').write_text(
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            (d / 'tv').mkdir()
+            (d / 'updates').mkdir()
+            (d / 'tv' / 'index.html').write_text(
                 (root / 'tv' / 'index.html').read_text(encoding='utf-8'), encoding='utf-8')
-            (Path(directory) / 'index.html').write_text(
+            (d / 'index.html').write_text(
                 (root / 'index.html').read_text(encoding='utf-8'), encoding='utf-8')
-            self.assertEqual(sync.main(), 0)
-            self.assertEqual((Path(directory) / name).read_bytes(), official)
-            html = (Path(directory) / 'tv' / 'index.html').read_text(encoding='utf-8')
+            # Seed baseline 0.26.0 on stable-ota.json
+            (d / 'updates/stable-ota.json').write_text(
+                json.dumps({'versionName': '0.26.0', 'versionCode': 57}), encoding='utf-8')
+
+            # Phase 1 Day 0: 0.27.0 draft (manual cutover) -> NO root APK, legacy updates/stable.json
+            # gets manualDownloadOnly=True, stable-ota.json stays on 0.26.0.
+            def fetch_270_draft(address, binary=False):
+                if address.endswith('/releases?per_page=100'):
+                    return json.dumps([draft_270, published_260])
+                if address.endswith('/releases/assets/301'):
+                    return official_270
+                if address.endswith('/releases/assets/302'):
+                    return osha_270 + '  ' + name_270
+                if address.endswith('/stable.json') or address.endswith('/preview.json'):
+                    return json.dumps(feed_270)
+                if '/releases/tags/v0.27.0' in address:
+                    raise OSError('404 for draft tag')
+                raise OSError('404 ' + address)
+
+            with patch.object(sync, 'ROOT', d), \
+                 patch.object(sync, 'INDEX', d / 'tv' / 'index.html'), \
+                 patch.object(sync, 'HUB', d / 'index.html'), \
+                 patch.object(sync, 'fetch', fetch_270_draft), \
+                 patch.dict('os.environ', {'RELEASE_READ_TOKEN': 'fixture'}):
+                self.assertEqual(sync.main(), 0)
+            self.assertFalse((d / name_270).exists(), 'post-cutover APK must not be mirrored in root')
+            html = (d / 'tv' / 'index.html').read_text(encoding='utf-8')
             self.assertIn('<!--sync:version-->0.27.0<!--/sync:version-->', html)
-            self.assertIn(osha, html)
-            channel = json.loads((Path(directory) / 'updates/stable.json').read_text())
-            self.assertEqual(channel['url'], 'https://marcotv.wlj9919.top/' + name)
+            self.assertIn(osha_270, html)
+            legacy_270 = json.loads((d / 'updates/stable.json').read_text(encoding='utf-8'))
+            self.assertEqual(legacy_270['versionName'], '0.27.0')
+            self.assertTrue(legacy_270['manualDownloadOnly'])
+            self.assertIn('本次版本切换全新在线更新通道', legacy_270['notes'])
+            self.assertEqual(json.loads((d / 'updates/stable-ota.json').read_text(encoding='utf-8'))['versionName'], '0.26.0')
+
+            # Phase 1 Day 3: 0.27.0 published -> stable-ota.json advances to 0.27.0 (/tv-ota/).
+            pub_270 = dict(draft_270, draft=False, published_at='2026-12-21T00:00:00Z')
+            def fetch_270_pub(address, binary=False):
+                if address.endswith('/releases?per_page=100'):
+                    return json.dumps([pub_270, published_260])
+                if address == ourl_270:
+                    return official_270
+                if address == ourl_270 + '.sha256':
+                    return osha_270 + '  ' + name_270
+                if address.endswith('/stable.json') or address.endswith('/preview.json'):
+                    return json.dumps(feed_270)
+                if '/releases/tags/v0.27.0' in address:
+                    return json.dumps(pub_270)
+                raise OSError('404 ' + address)
+
+            with patch.object(sync, 'ROOT', d), \
+                 patch.object(sync, 'INDEX', d / 'tv' / 'index.html'), \
+                 patch.object(sync, 'HUB', d / 'index.html'), \
+                 patch.object(sync, 'fetch', fetch_270_pub), \
+                 patch.dict('os.environ', {'RELEASE_READ_TOKEN': 'fixture'}):
+                self.assertEqual(sync.main(), 0)
+            ota_270 = json.loads((d / 'updates/stable-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota_270['versionName'], '0.27.0')
+            self.assertEqual(ota_270['url'], 'https://marcotv.wlj9919.top/tv-ota/' + name_270)
+            self.assertNotIn('github_asset_id', ota_270)
+
+            # Phase 2 Day 0: 0.27.1 draft -> stable-ota.json updates IMMEDIATELY on Day 0!
+            official_271 = b'staged tv apk 0271'
+            osha_271 = hashlib.sha256(official_271).hexdigest()
+            name_271 = 'MarcoTV-0.27.1.apk'
+            ourl_271 = f'https://github.com/{sync.SOURCE_REPO}/releases/download/v0.27.1/{name_271}'
+            feed_271 = dict(schema=1, edition='standard', versionCode=59, versionName='0.27.1', minSdk=23,
+                            size=len(official_271), sha256=osha_271, url=ourl_271, prerelease=False, notes='0.27.1 notes')
+            draft_271 = dict(tag_name='v0.27.1', draft=True, prerelease=False,
+                             published_at=None, created_at='2026-12-22T00:00:00Z',
+                             assets=[dict(name=name_271, state='uploaded', id=401,
+                                          browser_download_url=ourl_271,
+                                          size=len(official_271), digest='sha256:' + osha_271),
+                                     dict(name=name_271 + '.sha256', state='uploaded', id=402,
+                                          browser_download_url=ourl_271 + '.sha256')])
+            def fetch_271_draft(address, binary=False):
+                if address.endswith('/releases?per_page=100'):
+                    return json.dumps([draft_271, pub_270])
+                if address.endswith('/releases/assets/401'):
+                    return official_271
+                if address.endswith('/releases/assets/402'):
+                    return osha_271 + '  ' + name_271
+                if address.endswith('/stable.json') or address.endswith('/preview.json'):
+                    return json.dumps(feed_271)
+                if '/releases/tags/v0.27.1' in address:
+                    raise OSError('404 for draft tag')
+                raise OSError('404 ' + address)
+
+            with patch.object(sync, 'ROOT', d), \
+                 patch.object(sync, 'INDEX', d / 'tv' / 'index.html'), \
+                 patch.object(sync, 'HUB', d / 'index.html'), \
+                 patch.object(sync, 'fetch', fetch_271_draft), \
+                 patch.dict('os.environ', {'RELEASE_READ_TOKEN': 'fixture'}):
+                self.assertEqual(sync.main(), 0)
+            ota_271 = json.loads((d / 'updates/stable-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota_271['versionName'], '0.27.1')
+            self.assertTrue(ota_271['staged'])
+            self.assertEqual(ota_271['github_asset_id'], 401)
+            self.assertEqual(ota_271['url'], 'https://marcotv.wlj9919.top/tv-ota/' + name_271)
+            self.assertFalse((d / name_271).exists())
 
 
 class ChannelPageChecks(unittest.TestCase):

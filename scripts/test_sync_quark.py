@@ -413,6 +413,33 @@ class StagedDraftSourceTests(unittest.TestCase):
             with self.assertRaises(m.QuarkError):
                 m.validate_published_source("ios", public)
 
+    def test_day0_ota_proxy_same_version_draft_uses_asset_api_and_published_ota_url_validates(self):
+        import json as _json
+        name = "MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa"
+        ota_url = "https://marcotv.wlj9919.top/movie/ota/" + name
+        current = {"ios": (name, ota_url, 1234, "b" * 64, "0.8.19")}
+        # Day 0: release is still a draft, so even at equal version it overlays with asset API.
+        staged = m.draft_movie_sources([self.draft("0.8.19")], current)
+        self.assertIn("ios", staged)
+        self.assertTrue(staged["ios"][1].endswith("/releases/assets/101"))
+        # Day 3: once published, /movie/ota/ URL validates cleanly.
+        pub_rel = dict(self.draft("0.8.19"), draft=False, published_at="2026-12-22T00:00:00Z")
+        pub_rel["assets"][0]["browser_download_url"] = (
+            f"https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.19/{name}"
+        )
+        pub_rel["assets"][1]["browser_download_url"] = (
+            f"https://github.com/Pilipala9919/MarcoMovie/releases/download/ios-v0.8.19/{name}.sha256"
+        )
+        self.assertEqual(m.draft_movie_sources([pub_rel, self.draft("0.8.19")], current), {})
+        def published(url, limit):
+            if url.endswith("/releases/tags/ios-v0.8.19"):
+                return _json.dumps(pub_rel).encode()
+            if url.endswith(name + ".sha256"):
+                return ("b" * 64 + "  " + name).encode()
+            raise AssertionError(url)
+        with patch.object(m, "published_bytes", side_effect=published):
+            m.validate_published_source("ios", (name, ota_url, 1234, "b" * 64, "0.8.19"))
+
 
 if __name__ == "__main__":
     unittest.main()
