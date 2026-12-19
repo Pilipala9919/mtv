@@ -977,7 +977,7 @@ def sync(output):
 
 <nav>
   <div class="nav-inner">
-    <a class="nav-brand" href="/"><img src="/assets/marco-symbol.png" alt="" width="22" height="22">Marco</a>
+    <a class="nav-brand" href="/"><img src="/assets/marco-symbol.png" alt="" width="22" height="22"><img src="/assets/marco-text.png" alt="Marco" height="18" style="width:auto"></a>
     <div class="nav-links">
       <a href="/tv/">Marco TV</a>
       <span class="current">Marco Movie</span>
@@ -1006,7 +1006,7 @@ def sync(output):
 <main>
   <section class="util" id="download">
     <h2 class="reveal">下载与安装</h2>
-    <p class="intro reveal" style="--d:0.1s">安装包同时托管在本站镜像；夸克下载跳转至夸克网盘，百度下载跳转至百度网盘。校验值以 GitHub Release 为准。</p>
+    <p class="intro reveal" style="--d:0.1s">官网为唯一官方下载入口，新版发布后第一时间更新；GitHub 延迟 72 小时（3 天）放包。点「免费获取」选择夸克或百度网盘下载，校验值以卡片为准。</p>
     {platforms_note}
     <div class="dl-grid reveal" style="--d:0.3s">
 {''.join(download_cards)}
