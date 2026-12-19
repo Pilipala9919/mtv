@@ -88,10 +88,10 @@
     "folder": "/MarcoMovie/iOS",
     "share_url": "https://pan.baidu.com/s/1rj7ew3mFNk-JewosYWb4Jw?pwd=ic9r",
     "code": "ic9r",
-    "file": "MarcoMovie-0.8.18-ios-iphone-ipad-unsigned.ipa",
-    "version": "0.8.18",
-    "sha256": "5f11757e2792554ffcf18dc3ccb6a01771592dee003d5bdffec5cfc8e8226fcf",
-    "note_version": "0.8.18"
+    "file": "MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa",
+    "version": "0.8.19",
+    "sha256": "3c96505b91d83205a80d946b2ee0d622926d51ff382e95f4f056e9524a896f09",
+    "note_version": "0.8.19"
   },
   "harmonyos": {
     "folder": "/MarcoMovie/鸿蒙版",
@@ -106,10 +106,10 @@
     "folder": "/MarcoMovie/Windows安装版",
     "share_url": "https://pan.baidu.com/s/1hj9IEgNkwYkqlkdxS0fSDw?pwd=q728",
     "code": "q728",
-    "file": "MarcoMovie-0.7.7-windows-x64-setup.exe",
-    "version": "0.7.7",
-    "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
-    "note_version": "0.7.7"
+    "file": "MarcoMovie-0.7.8-windows-x64-setup.exe",
+    "version": "0.7.8",
+    "sha256": "2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510",
+    "note_version": "0.7.8"
   },
   "macos": {
     "folder": "/MarcoMovie/macOS",
@@ -133,10 +133,10 @@
     "folder": "/MarcoMovie/Windows绿色版",
     "share_url": "https://pan.baidu.com/s/1MV4aEnKNsh_6Qg1Pwsai6A?pwd=53e4",
     "code": "53e4",
-    "file": "MarcoMovie-0.7.7-windows-x64-portable.zip",
-    "version": "0.7.7",
-    "sha256": "334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f",
-    "note_version": "0.7.7"
+    "file": "MarcoMovie-0.7.8-windows-x64-portable.zip",
+    "version": "0.7.8",
+    "sha256": "63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284",
+    "note_version": "0.7.8"
   },
   "android-lite": {
     "folder": "/MarcoMovie/轻量版",
