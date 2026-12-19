@@ -97,10 +97,10 @@
     "folder": "/MarcoMovie/鸿蒙版",
     "share_url": "https://pan.baidu.com/s/1T0qE-9AX2rqvUQtVWIdNIg?pwd=hpgj",
     "code": "hpgj",
-    "file": "MarcoMovie-0.2.2-harmonyos-universal.hap",
-    "version": "0.2.2",
-    "sha256": "7036883d83276c47ec5937243a522e2ca7cb1e3cd3d6909e0dbaf0fcf627927e",
-    "note_version": "0.2.2"
+    "file": "MarcoMovie-0.2.3-harmonyos-universal.hap",
+    "version": "0.2.3",
+    "sha256": "b885807a0a9f45bd6a9fbd163fd4e5f8abe510386980f27f6adcb3c9dbe57651",
+    "note_version": "0.2.3"
   },
   "windows-setup": {
     "folder": "/MarcoMovie/Windows安装版",
