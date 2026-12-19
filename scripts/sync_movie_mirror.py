@@ -977,7 +977,7 @@ def sync(output):
 
 <nav>
   <div class="nav-inner">
-    <a class="nav-brand" href="/"><img src="/assets/marco-symbol.png" alt="" width="22" height="22"><img src="/assets/marco-text.png" alt="Marco" height="18" style="width:auto"></a>
+    <a class="nav-brand" href="/"><img src="/assets/marco-symbol.png" alt="" width="22" height="22"><img src="/assets/marco-text.svg" alt="Marco" height="18" style="width:auto"></a>
     <div class="nav-links">
       <a href="/tv/">Marco TV</a>
       <span class="current">Marco Movie</span>
