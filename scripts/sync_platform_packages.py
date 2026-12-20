@@ -751,6 +751,7 @@ def sync(output, releases=None):
                     ota_unchanged = (
                         prev_ota.get('packages') == ota_packages
                         and bool(prev_ota.get('staged')) == bool(staged)
+                        and prev_ota.get('notes') == ota_feed['notes']
                         and all(prev_ota.get(k) == v for k, v in ota_optional_fields.items())
                     )
 
@@ -808,6 +809,7 @@ def sync(output, releases=None):
                         continue
                     raise ValueError('Refusing to replace a published package: ' + platform)
                 feed_unchanged = (previous['packages'] == packages
+                                  and previous.get('notes') == feed['notes']
                                   and all(previous.get(k) == v for k, v in optional_fields.items()))
         for suffix, package, q_key in cards_to_patch:
             page = patch_card(page, suffix, package,
