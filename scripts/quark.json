@@ -2,18 +2,18 @@
   "android-tv": {
     "folder": "/MarcoMovie/电视版",
     "share_url": "https://pan.quark.cn/s/b9207bfb5e53",
-    "file": "MarcoMovie-0.7.25-android-tv.apk",
-    "version": "0.7.25",
-    "sha256": "a1825a02b983cd9037796e5dd603cef29b0e78bbc649b84efc3204b68f7230fd",
-    "note_version": "0.7.25"
+    "file": "MarcoMovie-0.7.26-android-tv.apk",
+    "version": "0.7.26",
+    "sha256": "20f9ff386e5f94e5fdcc7e988e20d614e4dc316c7e444446571f3df2bcf7d42b",
+    "note_version": "0.7.26"
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
     "share_url": "https://pan.quark.cn/s/370912cb6556",
-    "file": "MarcoMovie-0.7.34-android-mobile.apk",
-    "version": "0.7.34",
-    "sha256": "037303cb83466b5591ff4a795e50e0c6a34f142790108b2285d29173ce7ae316",
-    "note_version": "0.7.34"
+    "file": "MarcoMovie-0.7.35-android-mobile.apk",
+    "version": "0.7.35",
+    "sha256": "0d55baf8313166458f657b6ba2fda27745931b67c8fe16654b93b485daa94044",
+    "note_version": "0.7.35"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
@@ -50,10 +50,10 @@
   "android-lite": {
     "folder": "/MarcoMovie/轻量版",
     "share_url": "https://pan.quark.cn/s/6d0af5ae83ab",
-    "file": "MarcoMovie-0.5.12-android-lite.apk",
-    "version": "0.5.12",
-    "sha256": "b4ee02d6a6d4aaa9753672ed5d0b5cfa43f7814ae66de0d243a4030f791d4a56",
-    "note_version": "0.5.12"
+    "file": "MarcoMovie-0.5.13-android-lite.apk",
+    "version": "0.5.13",
+    "sha256": "01c0e4374e269a9c8b06ce0d6d6b73bd7f39e3100dd5abeb90ccb10843c2e8a4",
+    "note_version": "0.5.13"
   },
   "tv": {
     "folder": "/MarcoTV/电视版",
@@ -74,10 +74,10 @@
   "appletv": {
     "folder": "/MarcoMovie/AppleTV",
     "share_url": "https://pan.quark.cn/s/1b944e395566",
-    "file": "MarcoMovie-0.2.1-tvos-appletv-unsigned.ipa",
-    "version": "0.2.1",
-    "sha256": "941250f67018166e9e2232da29073a0538a3ab551fa292f2d4637ab792c4abeb",
-    "note_version": "0.2.1"
+    "file": "MarcoMovie-0.2.2-tvos-appletv-unsigned.ipa",
+    "version": "0.2.2",
+    "sha256": "98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e",
+    "note_version": "0.2.2"
   },
   "harmonyos": {
     "folder": "/MarcoMovie/鸿蒙版",
