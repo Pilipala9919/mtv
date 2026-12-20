@@ -36,6 +36,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Sync packages to Quark Drive
         continue-on-error: true
+        timeout-minutes: 10
         env:
           QUARK_COOKIES_JSON: ${{ secrets.QUARK_COOKIES_JSON }}
           RELEASE_READ_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
@@ -43,7 +44,7 @@ jobs:
           mkdir -p ~/.quark-cli
           printf '%s' "$QUARK_COOKIES_JSON" > ~/.quark-cli/profile.cookies.json
           chmod 600 ~/.quark-cli/profile.cookies.json
-          quark whoami
+          timeout 30 quark whoami
           python scripts/sync_quark.py --tv
       - name: Install BaiduPCS-Go
         run: |
@@ -55,6 +56,7 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Sync packages to Baidu Netdisk
         continue-on-error: true
+        timeout-minutes: 10
         env:
           BAIDU_BDUSS: ${{ secrets.BAIDU_BDUSS }}
           BAIDU_STOKEN: ${{ secrets.BAIDU_STOKEN }}
