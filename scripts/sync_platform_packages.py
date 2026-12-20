@@ -769,7 +769,10 @@ def sync(output, releases=None):
             # Phase 2 (every subsequent release): prev_ota already passed baseline,
             # so *-ota.json publishes immediately on Day 0 alongside cards/netdisks!
             manual_only_marker = '<!-- manual-only-ota -->' in (release.get('body') or '')
-            past_cutover = prev_ota is not None and version_key(prev_ota['versionName']) > baseline_ver
+            past_cutover = (
+                (prev_ota is not None and version_key(prev_ota['versionName']) > baseline_ver)
+                or (platform == 'ios' and version_key(version) >= IOS_DAY0_OTA_MIN_VERSION)
+            )
             ota_feed_now = (not staged) or (
                 past_cutover and not manual_only_marker and not missing_staged_asset_id
             )

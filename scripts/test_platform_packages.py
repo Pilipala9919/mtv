@@ -619,6 +619,23 @@ class IosDualOtaChannelTests(unittest.TestCase):
             self.assertNotIn('github_asset_id', ota['packages'][main_19])
             self.assertEqual(ota['packages'][main_19]['sha256'], 'e' * 64)
 
+    def test_ios_0819_day0_ota_when_0818_superseded(self):
+        with patch.object(m, 'platform_asset', side_effect=self._fake_asset), \
+             patch.object(m, 'fetch_stars', return_value=None):
+            rel_0819_draft = self._ios_release('0.8.19', draft=True, main_id=2901, ios14_id=2902)
+            self.assertEqual(m.sync(self.out, [rel_0819_draft]), {'ios': '0.8.19'})
+
+            legacy = json.loads((self.out / 'updates/ios.json').read_text(encoding='utf-8'))
+            self.assertEqual(legacy['versionName'], '0.8.19')
+            self.assertEqual(legacy['packages'], {})
+            self.assertTrue(legacy['manualDownloadOnly'])
+
+            ota = json.loads((self.out / 'updates/ios-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.8.19')
+            self.assertTrue(ota['staged'])
+            main_19 = 'MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa'
+            self.assertEqual(ota['packages'][main_19]['github_asset_id'], 2901)
+
     def test_macos_manual_upgrade_sentinel_and_day0_ota_lifecycle(self):
         mac_card = (
             '<div class="dl" data-platform="macos"><h3>macOS</h3>'
