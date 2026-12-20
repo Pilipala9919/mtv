@@ -504,8 +504,8 @@ def draft_movie_sources(releases, current):
             continue
         platform, suffixes = DRAFT_PLATFORMS[key]
         current_key = _version_key(source[4])
-        is_ota_proxy = isinstance(source[1], str) and source[1].startswith(
-            "https://marcotv.wlj9919.top/movie/ota/"
+        is_mirror_url = isinstance(source[1], str) and source[1].startswith(
+            "https://marcotv.wlj9919.top/movie/"
         )
         best = None
         for release in releases:
@@ -519,7 +519,7 @@ def draft_movie_sources(releases, current):
                 continue
             if current_key is not None and (
                 vkey < current_key
-                or (vkey == current_key and not is_ota_proxy)
+                or (vkey == current_key and not is_mirror_url)
             ):
                 continue
             assets = {a.get("name"): a for a in release.get("assets", [])
