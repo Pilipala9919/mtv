@@ -2,6 +2,45 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "android-lite-v0.5.13",
+      "version": "0.5.13",
+      "platforms": [
+        "android-lite"
+      ],
+      "published_at": "2026-12-20T01:24:44Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "f4c2f1afd887b9d5a51498bd0ea7697efdb10716",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:24:14Z -->\n\n# Marco Movie Android Lite 0.5.13\n\n发布日期：2026-12-19 · 版本代码 `63` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存，沿用正式签名可无缝覆盖升级）。应用不内置任何影视资源。\n\n## 更新内容\n\n- **系统兼容性与运行稳定性维护（API 14+ 兼容）**：\n  - 持续优化老旧 Android 4.0+ 设备的网络请求与版本提示稳定性，保持纯 API 14 编译兼容与极简内存占用，不影响老电视冷启动与日常观影体验。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-lite-v0.5.13"
+    },
+    {
+      "tag": "android-tv-v0.7.26",
+      "version": "0.7.26",
+      "platforms": [
+        "android-tv"
+      ],
+      "published_at": "2026-12-20T01:21:09Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android TV 0.7.26\n\n发布日期：2026-12-19 · 版本代码 `138` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-tv-ota.json` + 官网代理直连），老版本（`≤ 0.7.25`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.26` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-tv-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **播放 / 搜索 / 详情大屏交互全面改版**：\n  - 新增真实解码参数播放详情弹窗（`TvPlaybackDetailsDialog` / `TvPlaybackTelemetry`）、播放器「更多」整合面板（`TvPlayerMoreSheet`）、单色高清规格徽章包（`TvMediaBadgePacks`）、详情页侧滑选源抽屉（`TvDetailSourceDrawer`）、跨源观看历史智能合并（`TvCrossSourceHistoryMerger`）、在线搜索联想（`TvOnlineSuggest`）与软解缩略图预览帧提取（`TvSoftwareFrameExtractor`）。\n  - 支持首页片库自动展开，并增强硬件解码能力探测（`TvHardwareCapability`）。\n- **蓝光 ISO / BDAV M2TS 播放与直播收藏加固**：\n  - 新增蓝光/DVD ISO 本地代理挂载与 BDAV M2TS 流提取（`BlurayIsoProxy` / `BdavM2tsExtractor`），并在退出时自动释放未活跃租约。\n  - 全面加固直播收藏分组步进、数字键换台清除收藏上下文与退回聚焦恢复，以及模态弹窗/二维码气泡期间遥控器防按键穿透。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.26"
+    },
+    {
+      "tag": "android-mobile-v0.7.35",
+      "version": "0.7.35",
+      "platforms": [
+        "android-mobile"
+      ],
+      "published_at": "2026-12-20T01:16:52Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.35\n\n发布日期：2026-12-19 · 版本代码 `135` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-mobile-ota.json` + 官网代理直连），老版本（`≤ 0.7.34`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.35` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-mobile-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **多仓库源兼容、8 项手机端新特性与 MPV `sync_file` FD 泄漏修复**：\n  - 多仓库网盘凭据同步（支持 `config_center.json` / `tokenm.json` / `peizhi.json` / `TVBox` 沙盒路径与夸克/UC/百度/阿里凭据隔离）、HLS 切片广告智能过滤、真实解码参数播放详情面板与防伪造规格徽章。\n  - 支持免密钥剧集自动刮削（TMDB / TVMaze）、WebDAV / 网盘 / AList 备份与还原、弹幕字体样式/字重/多色渐变预设、MPV & Media3 PGS 字幕位置与缩放精细调节。\n  - 新增 MPV `libplacebo` / Adreno `sync_file` FD 泄漏看门狗（`/proc/self/fd` 实时探测 + 非 DV5 自动降级 `vo=gpu` / DV5 VO 回收防紫屏）与 30 秒站点隔离自动恢复。\n- **DLNA 无线投屏全面重构与加固**：\n  - 重构 DLNA 设备发现、SOAP 协议兼容与本地媒体中继（`DlnaCastClient` / `LanCastMediaRelay`），显著提升不同品牌电视/盒子投屏成功率与安全性。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.35"
+    },
+    {
       "tag": "macos-v0.7.5",
       "version": "0.7.5",
       "platforms": [
