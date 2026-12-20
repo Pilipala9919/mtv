@@ -124,10 +124,10 @@
     "folder": "/MarcoMovie/AppleTV",
     "share_url": "https://pan.baidu.com/s/1L7rwawBdd9ZJVHRbr2zOnA?pwd=75j3",
     "code": "75j3",
-    "file": "MarcoMovie-0.2.1-tvos-appletv-unsigned.ipa",
-    "version": "0.2.1",
-    "sha256": "941250f67018166e9e2232da29073a0538a3ab551fa292f2d4637ab792c4abeb",
-    "note_version": "0.2.1"
+    "file": "MarcoMovie-0.2.2-tvos-appletv-unsigned.ipa",
+    "version": "0.2.2",
+    "sha256": "98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e",
+    "note_version": "0.2.2"
   },
   "windows-zip": {
     "folder": "/MarcoMovie/Windows绿色版",
@@ -142,10 +142,10 @@
     "folder": "/MarcoMovie/轻量版",
     "share_url": "https://pan.baidu.com/s/1B2uU_tVBi2x6lgKX37RClA?pwd=5de4",
     "code": "5de4",
-    "file": "MarcoMovie-0.5.12-android-lite.apk",
-    "version": "0.5.12",
-    "sha256": "b4ee02d6a6d4aaa9753672ed5d0b5cfa43f7814ae66de0d243a4030f791d4a56",
-    "note_version": "0.5.12"
+    "file": "MarcoMovie-0.5.13-android-lite.apk",
+    "version": "0.5.13",
+    "sha256": "01c0e4374e269a9c8b06ce0d6d6b73bd7f39e3100dd5abeb90ccb10843c2e8a4",
+    "note_version": "0.5.13"
   },
   "wp-squirrel": {
     "folder": "/MarcoTV/壁纸-顽皮小松鼠",
