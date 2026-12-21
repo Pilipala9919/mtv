@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-tv",
-  "versionName": "0.7.27",
-  "versionCode": 139,
+  "versionName": "0.7.28",
+  "versionCode": 140,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T16:20:46Z -->\n\n# Marco Movie Android TV 0.7.27\n\n发布日期：2026-12-20 · 版本代码 `139` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **独立「网盘中心」大屏页与网盘文件直览播放**：\n  - 网盘管理升级为独立全屏页面，保留原有全部网盘登录/授权入口，并新增已登录网盘（夸克 / UC / 阿里云盘 / 百度网盘 / 115）文件浏览与整夹直接播放子页（含同目录字幕自动匹配）。\n  - 兼容各类影视源内置的「启用网盘」配置卡片开关，不再误过滤。\n- **首页片库流畅度、无感自动翻页与封面柔光跟手优化**：\n  - 修复片库下滑加载顿挫与翻页吞掉已加载内容的问题：聚焦距离底部 4 行即自动后台无感预拉取，扩大连续保留窗口并自动解绑距视口较远的离屏海报控制内存占用，修复尾批前一行焦点断链及无 `pagecount` 源停在第 1 页的问题。\n  - 优化封面主题色动态柔光跟手速度：去除常规切卡时的 300ms 暂停与叠加防抖，将取色迁移至独立专用线程池，滚动越过首屏实时联动，同时保留快速长按连滑暂停与 30fps GPU 帧率预算；恢复片库卡片聚焦弹簧动效。\n  - 设置页新增「首页剧集卡片文字」字号与粗细调节项。\n- **详情页与 Android 6 兼容性修复**：\n  - 根治详情页大号艺术字剧名在部分电视 GPU 上的纹理闪烁问题（改用离屏软件位图缓存规避 HWUI 字体图集污染，并移除详情页静止时的无限 60fps 重绘）。\n  - 详情页沉浸式高清海报不再因低内存设备强制关闭；「临界开关」更名为「进阶解锁（自担风险）」并将非硬件强绑定功能下放至基础设备。\n  - 详情页剧集视图模式改为全局持久化保存，去除顶部重复换源按钮（仅保留底部换源入口）。\n  - 电视按钮图标全部改用原生 Canvas 矢量绘制，彻底修复 Android 6 电视上按钮图标显示为方块（豆腐块）的问题。\n- **搜索首字母匹配与播放画质策略增强**：\n  - 优化拼音首字母片库与在线联想排序（修复 `gh` → 光环、`hgf` → 黑寡妇等片名匹配遗漏）。\n  - 默认对点播多码率流锁定设备可硬解的最高清晰度，避免起播 3–4 秒因初始带宽估计保守而自动降画质，并在播放器「线路 / 画质」菜单中新增「视频轨 · 自适应网速 (流畅优先)」供弱网手动切换；优化网盘本地代理探测超时与 302 重定向处理。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.27-preview/MarcoMovie-0.7.27-preview.apk",
-  "size": 59957180,
-  "sha256": "b02f23271ec0a142d2e2231fb26e90e1b9f2317afaf84c320bcc8f4f6adffa51",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.27-preview.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T04:22:19Z -->\n\n# Marco Movie Android TV 0.7.28\n\n发布日期：2026-12-21 · 版本代码 `140` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面重构 TV 搜索联想与匹配体验（对齐 TVBox / 影视仓 / OK 影视）**：\n  - **多源实时片名联想与大屏两列候选面板**：在爱奇艺 + 优酷 Soku 基础上接入 360 影视无鉴权补全，支持弱网级联耗时预算、SEO 尾缀剥离恢复干净片名、单字中文片名（如《影》）、续作紧跟主作排序，以及拼音输入模式下英文前缀直出优先（如 `jojo` → `JOJO的奇妙冒险`）；输入过程中右侧实时展示两列可点击联想片名，不再在打字途中过早触发全源并发搜索风暴，也不会因前缀单字截断误搜无关内容。\n  - **宽召回相关度排序 + 可选「宽松匹配 / 精准匹配」切换**：搜索结果默认采用宽召回 + 精准/前缀/包含/演员分层排序（支持不完整词、子串与演员导演搜索），同时过滤站点错误占位条目；结果页顶栏新增「宽松匹配 / 精准匹配」一键切换按钮并持久化保存。\n- **电视各品牌语音输入搜索 & 标准化外部搜索 Intent 入口**：\n  - **多品牌电视语音搜索兼容**：新增系统语音识别按钮与遥控器 `VOICE_ASSIST / ASSIST / SEARCH` 快捷键支持（兼容讯飞电视语音、小米、华为、海信、TCL、乐视、Google TV 等系统语音引擎），修复第三方语音输入法确认键未直接提交的问题，并智能清洗中文语音标点与口语引导词（同时保护《打开生活的正确方式》《搜索》等真实片名不被误截）。\n  - **稳定外部搜索入口（`com.pilipala.marcomovie.action.SEARCH` / `android.intent.action.SEARCH`）**：支持外部语音助手、遥控器、智能音箱与 Home Assistant 通过 `keyword` 或 `query` extra 直接打开搜索页并自动发起搜索；完整支持冷启动异步配置等待、`recreate()` 状态保全、热启动 `onNewIntent` 自动退出当前播放并复用搜索页、隐私空间拦截、80 码点长度清洗与 800ms 频率限制，并在「设置 → 片源与直播」提供「允许外部搜索请求」开关。\n- **Android 6 / 低内存电视起播崩溃加固与社区高优先级问题修复**：\n  - **小米电视 4（Android 6.0 / 128 MB）与 192 MB 机型起播加固**：Android 6.0 跳过高风险的宽松 `setCodecs(null)` OMX 探测；≤192 MB 或 API < 26 机型在自动解码下对常见 AAC/MP3 音频延迟加载 FFmpeg `dlopen`、IJK 自动模式不再强拉软件优先解码、动态按实时堆余量封顶 ExoPlayer 缓冲，并在起播前完整回收离屏缓存；加固 pre-API-30 崩溃面包屑串行保护与阶段诊断，消除正常退出竞态误报（#356）。\n  - **修复社区反馈问题**：修复 `TvScrollView` 离屏绘制子视图越界空指针（#353）；保护 TV 端 4K UHD / HDR 硬件流不被黑屏看门狗自动降级到 `TextureView` 并延长首帧宽限至 8 秒（#352）；补齐分类/片库页动态封面柔光并修复首页切卡柔光卡顿（#351）；媒体请求显式声明 `Accept-Encoding: identity`，修复抖音等投屏源返回 HTTP 400 无法播放的问题（#305）。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.28-preview/MarcoMovie-0.7.28-preview.apk",
+  "size": 59977660,
+  "sha256": "37b2287ba26b2fe3612d82ace556f4de08e0dc559a919d9383715987a92cc59a",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.28-preview.apk",
   "packages": {
-    "MarcoMovie-0.7.27-preview.apk": {
-      "size": 59957180,
-      "sha256": "b02f23271ec0a142d2e2231fb26e90e1b9f2317afaf84c320bcc8f4f6adffa51",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.27-preview.apk"
+    "MarcoMovie-0.7.28-preview.apk": {
+      "size": 59977660,
+      "sha256": "37b2287ba26b2fe3612d82ace556f4de08e0dc559a919d9383715987a92cc59a",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.28-preview.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.27"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.28"
 }
