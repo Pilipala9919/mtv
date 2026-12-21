@@ -828,6 +828,8 @@ def sync(output, releases=None):
     files.update(note_files)
     page = patch_notes(page, history)
     page = refresh_stars(page)
+    from movie_download_status import refresh as refresh_download_status
+    page = refresh_download_status(page, output.parent / 'scripts')
     files['index.html'] = page.encode('utf-8')
     # Nothing is written until every release/card has validated. Git publishes
     # the complete snapshot; never rewrite a previously published binary.

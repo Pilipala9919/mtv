@@ -24,6 +24,7 @@ jobs:
           python scripts/test_movie_mirror.py
           python scripts/test_android_update_packages.py
           python scripts/test_platform_packages.py
+          python scripts/test_movie_download_status.py
           python scripts/test_remote_notice.py
           node scripts/test_movie_proxy.mjs
           node scripts/test_ios_ota_proxy.mjs
@@ -33,11 +34,15 @@ jobs:
           RELEASE_READ_TOKEN: ${{ secrets.RELEASE_READ_TOKEN }}
         run: python scripts/sync_platform_packages.py --output movie
       - name: Install quark-cli
+        id: install_quark
+        continue-on-error: true
+        timeout-minutes: 3
         run: |
           curl -fsSL https://raw.githubusercontent.com/jinhuang712/quark-cli/main/install.sh -o /tmp/quark-install.sh
           bash /tmp/quark-install.sh --no-skill
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Sync packages to Quark Drive
+        if: steps.install_quark.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 10
         env:
@@ -50,6 +55,9 @@ jobs:
           timeout 30 quark whoami
           python scripts/sync_quark.py --movie
       - name: Install BaiduPCS-Go
+        id: install_baidu
+        continue-on-error: true
+        timeout-minutes: 3
         run: |
           curl -fsSL -o /tmp/baidupcs.zip https://github.com/qjfoidnh/BaiduPCS-Go/releases/download/v4.0.2/BaiduPCS-Go-v4.0.2-linux-amd64.zip
           mkdir -p "$HOME/.local/bin"
@@ -58,6 +66,7 @@ jobs:
           chmod +x "$HOME/.local/bin/BaiduPCS-Go"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Sync packages to Baidu Netdisk
+        if: steps.install_baidu.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 10
         env:
@@ -83,3 +92,5 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Check published download readiness
+        run: python scripts/movie_download_status.py --check
