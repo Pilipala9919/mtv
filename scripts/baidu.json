@@ -70,19 +70,19 @@
     "folder": "/MarcoMovie/电视版",
     "share_url": "https://pan.baidu.com/s/1-QoTi6SB6kgROyUp4uKk2g?pwd=5dc7",
     "code": "5dc7",
-    "file": "MarcoMovie-0.7.27-android-tv.apk",
-    "version": "0.7.27",
-    "sha256": "b02f23271ec0a142d2e2231fb26e90e1b9f2317afaf84c320bcc8f4f6adffa51",
-    "note_version": "0.7.27"
+    "file": "MarcoMovie-0.7.30-android-tv.apk",
+    "version": "0.7.30",
+    "sha256": "7bf1cbc398ecbed2814eac0922eb15699ec3e297ed23812eb3425fdc140b3390",
+    "note_version": "0.7.30"
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
     "share_url": "https://pan.baidu.com/s/17ZJU3P6aok-3Rm5vBwsa0Q?pwd=ber2",
     "code": "ber2",
-    "file": "MarcoMovie-0.7.35-android-mobile.apk",
-    "version": "0.7.35",
-    "sha256": "0d55baf8313166458f657b6ba2fda27745931b67c8fe16654b93b485daa94044",
-    "note_version": "0.7.35"
+    "file": "MarcoMovie-0.7.37-android-mobile.apk",
+    "version": "0.7.37",
+    "sha256": "6f6a78a56d67f7a80b814dd7fff1b68a883f38fc8f598bbb3c907b9cde42f76c",
+    "note_version": "0.7.37"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
