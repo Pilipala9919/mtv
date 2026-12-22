@@ -1,21 +1,23 @@
 {
   "schema": 1,
   "platform": "android-tv",
-  "versionName": "0.7.23",
-  "versionCode": 135,
+  "versionName": "0.7.30",
+  "versionCode": 142,
   "minSdk": 23,
   "prerelease": false,
-  "notes": "# Marco Movie Android TV 0.7.23\n\n版本代码 135，适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n### 全源网盘同步与扫码兼容\n- **5 大网盘统一入库与跨源同步**：支持在用户主动确认「同步到全部源」时，自动从源配置中心收割并同步夸克、UC（扫码①）、UC TV 双端加速（扫码②）、百度与阿里云盘凭据至 FTY Guard、CatPaw Node、Wex/AiWex 及本地凭据库；内置夸克移动端服务票据自动换取完整网页 Cookie 与移动端票据，消除夸克/百度/阿里线路重复弹窗扫码。\n- **内置直连扫码登录与清晰状态提示**：新增官方直连网盘扫码登录流程（夸克、UC、百度、阿里），在「网盘与配置中心」区分展示「已入库 · 双端加速已就绪 / 可同步全源」与「当前源已登录 · 待同步全源」状态；退出登录时同步清理 CatPaw 配置镜像。\n- **UC 双端加速防降级保护**：修复重复全源同步时 UC TV 设备绑定 JSON 被裸 `refresh_token` 覆盖降级的问题，并支持从设备 ID 与刷新令牌自动重建完整双端凭证。\n\n### UC / 夸克网盘直连播放与选线优化\n- **UC 网盘跨源播放全面修复**：自动预热仅含 `__pus` 的半截 UC Cookie 补齐 `__puus` 会话态，解决 CatPaw UC 线路 HTTP 500；自动识别并跳过 UC 非会员 1 分钟宣传片，切换至完整正片的 UC TV 双端 `streaming` 流（`TV 4K` 等）；直通 HLS `.m3u8` 播放地址至 Media3 `HlsMediaSource` 并附带 TV UA，消除经字节流代理导致的格式识别失败。\n- **UC 分享子目录检索与免费空间保护**：为 UC 分享链接新增最多 16 层 BFS 子目录查找（修复文件位于子文件夹时无法解析的问题），并优化临时转存目录自动裁剪策略，避免 4K 大文件占满免费账号 10 GB 空间；扩展支持 `drive.uc.cn/s/...`、URL 编码 / Base64 JSON 与多分隔符解析。\n- **智能选线与报错体验优化**：多网盘线路详情页默认优先选中直连或已登录网盘线路并自动跳过「待补链」占位；未登录对应网盘时展示明确中文引导提示而非原始 HTTP 500；为 `folder` 类型空目录卡片补充详情回退探测。\n\n### MarcoRemote 协议 v1.0 遥控接收端\n- **原生遥控协议 v1.0 集成**：内置 `MarcoRemote` 协议 v1.0 安全配对与遥控接收端（TLS 1.2+、证书校验、局域网配对弹窗与设置项），支持应用内非安全弹窗的焦点控制与 `FocusFinder` 回退，以及 TCP Keepalive 和同客户端断线重连无缝接管。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.23/MarcoMovie-0.7.23-android-tv.apk",
-  "size": 59055570,
-  "sha256": "09f76287999d2ba78279d22772c4189a5f9e16f48be184af111e133a982cfd84",
-  "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.23-android-tv.apk",
+  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T09:29:38Z -->\n\n# Marco Movie Android TV 0.7.30\n\n发布日期：2026-12-21 · 版本代码 `142` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复 `.js.md5` / CatPaw 脚本订阅读取、认证跳转与运行兼容问题**：\n  - **支持混淆 CatPaw 包、HTTP Basic 认证与外部 CDN 重定向**：增强 `CheckedScript.isBundle()` 以兼容混淆导出的大型 CatPaw 服务包；支持显式带账号密码的 HTTP/HTTPS 脚本订阅与经过 MD5 强校验的跨源 CDN/OSS 跳转下载（跨源跳转强制剥离 `Authorization` 头且绝不持久化凭据），并提升大包下载超时与 `HTTP 403` UA 回退兼容。\n  - **补齐 CatPaw 宿主 `/config` 自动回退与中文线路支持**：当 `GET /t4` 返回 `200 {}` 等空线路结果时自动回退 `/config` 与 `/full-config` 并保留解析/弹幕等附加配置；对中文路径 `/spider/<key>/<ver>` 线路自动百分号编码并打通请求与代理转发，同时严守路径穿越与后台路由拦截。\n  - **对齐 TV 端脚本订阅导入与脱敏能力**：为 TV 端 `SourceController` 补齐 `importOrigin()` 凭据脱敏、`index.config.js` 同目录入口解析与直接 CatPaw 包导入，放宽多源并行导入单源等待上限至 55 秒，并在 `TvRemoteConfigDialog` 子仓库切换时同步过滤敏感来源地址。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.30/MarcoMovie-0.7.30-android-tv.apk",
+  "size": 59989948,
+  "sha256": "7bf1cbc398ecbed2814eac0922eb15699ec3e297ed23812eb3425fdc140b3390",
+  "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.30-android-tv.apk",
   "packages": {
-    "MarcoMovie-0.7.23-android-tv.apk": {
-      "size": 59055570,
-      "sha256": "09f76287999d2ba78279d22772c4189a5f9e16f48be184af111e133a982cfd84",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.23-android-tv.apk"
+    "MarcoMovie-0.7.30-android-tv.apk": {
+      "size": 59989948,
+      "sha256": "7bf1cbc398ecbed2814eac0922eb15699ec3e297ed23812eb3425fdc140b3390",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.30-android-tv.apk",
+      "github_asset_id": 915074557
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.23"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.30",
+  "staged": true
 }

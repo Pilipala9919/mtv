@@ -1,30 +1,35 @@
 {
   "schema": 1,
   "platform": "windows",
-  "versionName": "0.7.7",
+  "versionName": "0.7.9",
   "prerelease": false,
-  "notes": "# Marco Movie Windows x64 0.7.7\n\n发布日期：2026-12-15。应用版本 `0.7.7`（构建号 `84`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。\n\n## 核心更新\n\n- **全新 Windows 影院美学与沉浸式悬浮布局**：\n  - 全新设计「悬浮玻璃孤岛竖条」侧边导航与 `y = 0` 真正一体化沉浸顶栏，无生硬分割线，兼顾 Windows 高帧率流畅度与通透观感；支持一键收起/展开与快捷键切换。\n  - 首页顶部升级为全画幅沉浸式影院 Hero 舞台，底部自然渐隐衔接下方内容；支持按窗口宽高比自适应切换横/竖版构图，并在宽屏下内置高清兜底海报链避免空白。\n  - 优化非艺术字片名排版，将阴影与高光遮罩彻底分离，消除字体底层隐约方框；设置页左侧导航宽度、字号与区块间距随窗口尺寸自适应缩放。\n- **4K 原画海报、简体中文透明艺术字（ClearLogo）与高速流式刮削**：\n  - 全新 `HeroArtworkCoordinator` 与 `CanonicalArtworkMatcher` 管线：优先拉取 TMDB 原画（`/t/p/original`）与 Metahub 4K 大图，支持未配置 TMDB Key 时免 Key 正常获取艺术字与高清横版海报，并优化系列副标题与季别归属精准匹配。\n  - 艺术字严格优先简体中文，拦截国产剧集误匹配英文艺术字；支持渐进流式回填与多级磁盘缓存，大幅缩短首屏与详情页拉图等待时间。\n- **详情页体验与「剧照」选集模式升级**：\n  - 详情页改为全画幅沉浸式高清 Hero + 艺术字布局，取消突兀的小框海报卡片；支持网格 / 剧照 / 列表多种选集视图并默认展开选集区。\n  - 「剧照」模式接入剧集分集小标题、分集剧情简介与高清剧照拉取（剔除异常占位图床），并统一全部剧照卡片文字区高度不受字数影响；「刮削匹配」新增 TMDB 候选检索。\n- **多协议片源适配、CatPaw 路径加固与坚果云 WebDAV 409 修复**：\n  - 强化猫源（CatPaw）、Python、本地扩展包、AppYsV2 / `v1.vod`、`XYQHiker` 等常用源解析与站源健康体检面板，对依赖安卓 `.jar` / `.so` 的站点提供清晰引导（本地脚本扩展包 / 局域网或 Docker 蜘蛛网关）。\n  - 修复 Windows `\\\\?\\` 扩展路径前缀导致 CatPaw 误报「缺少本机运行组件」的问题，并补齐内置运行时兜底。\n  - 修复坚果云 WebDAV 同步返回 `HTTP 409` 的问题，自动逐级创建缺失远程目录后重试上传与读取。\n\n## 构建与验证说明\n\n- **精确构建提交**：`0b2953a5ce79948d3e6bf110625aece182bded68`\n- **自动化验证**：公开内容合规守卫（`3516` 文件）、`README.md` 版本同步守卫、Inno Setup 6.7.3 安装脚本预检、Windows / 一致性 Flutter 测试套件（`153/153`）、打包 `libmpv-2.dll` 原生播放验证（`13/13`）、内置 Python `3.11.9` 与 Node `22.22.3` 运行时校验及跨平台脚本回归（`58/58`）全部通过。\n- **商业代码签名说明**：Windows 安装包与可执行文件暂未购买商业 EV 代码签名，若系统 SmartScreen 提示请核对 `.sha256` 校验和并与官方 GitHub Release 资产对照。\n\n## 包信息与校验\n\n| 文件 | 说明 | 大小（Bytes） | SHA-256 |\n|---|---|---:|---|\n| `MarcoMovie-0.7.7-windows-x64-setup.exe` | 安装版（Inno Setup，推荐；兼容别名 `MarcoMovie-0.7.7-windows-setup.exe`） | `73242479` | `28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4` |\n| `MarcoMovie-0.7.7-windows-x64-portable.zip` | 绿色便携版（解压即用；兼容别名 `MarcoMovie-0.7.7-windows-x64.zip`） | `102215754` | `334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f` |\n| `MarcoMovie-windows-v0.7.7-source.zip` | 精确构建提交完整源码包 | `61048844` | `4be217511c04ca5eaf9172d1b6c87745019a3b84a29e9940796a91eb5d479cc7` |\n",
+  "staged": true,
+  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T16:35:17Z -->\n\n# Marco Movie Windows x64 0.7.9\n\n发布日期：2026-12-20。应用版本 `0.7.9`（构建号 `86`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **阿里云盘播放全面修复（分享与个人网盘双链路）**：\n  - 全新纯 Dart `secp256k1` + RFC 6979 设备签名模块，自动完成 `/users/v1/users/device/create_session` 握手与 `x-device-id` / `x-signature` 请求签名，支持 `api.alipan.com` 与 `api.aliyundrive.com` 双域名回退、设备会话失效自动递增 `nonce` 续签、`resource_drive_id` 配额不足自动回退 `default_drive_id`、早期 401 令牌吊销自动静默刷新一次以及同账号 `refresh_token` 轮换播放不断流。\n  - 修复共享 `AliShareClient` 并发取消互相波及、跨站点切源取消信号泄漏，以及 HTTPS 代理回退被跳过导致播放器误报「阿里请求失败 / 阿里播放已取消」的问题。\n- **全新温润陶瓷 + 细磨砂毛玻璃桌面视觉体系**：\n  - 彻底移除 Windows 端残留的 iOS 液态玻璃高光描边与无效通透度设置；高密度滚动卡片与主内容区采用哑光温润陶瓷釉面（零 `BackdropFilter` 保持高帧率流畅滚动），悬浮双胶囊导航栏、`Ctrl+F` 悬浮搜索条、滚动顶栏、模态弹窗与播放器浮层采用高密度陶瓷叠加柔和磨砂毛玻璃质感，浅色与深色模式文字对比度全面校验。\n  - 左侧导航回归沉浸式悬浮双胶囊布局，精简主导航层级（源核验与主题外观统一收纳进设置页）；左上角品牌标改用全分辨率官方横版素材与 GPU 三线性过滤，高分屏文字清晰锐利。\n- **全局 `Ctrl+F` 悬浮搜索与动效衔接**：\n  - 移除顶栏常驻搜索框，支持任意页面（含详情页，自动避让播放器与弹窗）按 `Ctrl+F` 呼出独立悬浮磨砂陶瓷搜索条，回车或点击历史词后平滑展开过渡至完整搜索页。\n- **PC 端直播工作区重构**：\n  - 将直播源切换、分组筛选、频道搜索与播放舞台按桌面操作习惯有序归类为双栏布局，优化窄窗响应、源测速与空态交互。\n- **首页沉浸海报自适应比例、免配置艺术字与智能片名清洗**：\n  - 新增免 API Key 的官方 TMDB 公开图库解析，配合代理与 DoH 自动预取剧目透明艺术字（ClearLogo）与无字高清剧照，同时支持随窗口宽高比自动切换横版 16:9 与竖版 2:3 海报构图（尊重设置中的 TMDB 开关）。\n  - 强化片名清洗引擎，自动剔除源站夹带的线路名、前缀与规格标签（如 `臻彩视界`、`玩偶剧集`、`4K HDR 60帧`、`更新至` 等）以精准匹配艺术字，同时妥善保留真实含括号或数字年份片名（如 `【我推的孩子】`、`【1917】`、`请回答1988`、`(500) Days of Summer`）。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`0c67c765`](https://github.com/Pilipala9919/MarcoMovie/commit/0c67c765646d37712c360e0ca5fd94d1bad04221)\n- CI 全量验证记录：[Run #50648461603](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50648461603)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.9-windows-setup.exe` | 73387167 | `8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c` |\n| `MarcoMovie-0.7.9-windows-x64-setup.exe` | 73387167 | `8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c` |\n| `MarcoMovie-0.7.9-windows-x64.zip` | 105027508 | `9d13cd94699a80829b71a14122edcf4744dd536156071671dbffc70aa7b0817d` |\n| `MarcoMovie-0.7.9-windows-x64-portable.zip` | 105027508 | `9d13cd94699a80829b71a14122edcf4744dd536156071671dbffc70aa7b0817d` |\n| `MarcoMovie-windows-v0.7.9-source.zip` | 66837927 | `b9b5e9e1bad382a15b5d1e6305dda1089de07936857bce21c368d2e895125d3f` |\n",
   "packages": {
-    "MarcoMovie-0.7.7-windows-x64-setup.exe": {
-      "size": 73242479,
-      "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-x64-setup.exe"
+    "MarcoMovie-0.7.9-windows-x64-setup.exe": {
+      "size": 73387167,
+      "sha256": "8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.9-windows-x64-setup.exe",
+      "github_asset_id": 911552470
     },
-    "MarcoMovie-0.7.7-windows-x64-portable.zip": {
-      "size": 102215754,
-      "sha256": "334a3b07942979f98f692689245f8052327b85cb62dc3cdedffe746bd61c292f",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-x64-portable.zip"
+    "MarcoMovie-0.7.9-windows-x64-portable.zip": {
+      "size": 105027508,
+      "sha256": "9d13cd94699a80829b71a14122edcf4744dd536156071671dbffc70aa7b0817d",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.9-windows-x64-portable.zip",
+      "github_asset_id": 911552468
     },
-    "MarcoMovie-0.7.7-windows-setup.exe": {
-      "size": 73242479,
-      "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-setup.exe"
+    "MarcoMovie-0.7.9-windows-setup.exe": {
+      "size": 73387167,
+      "sha256": "8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.9-windows-setup.exe",
+      "github_asset_id": 911552467
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.7",
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.9",
   "windows": {
-    "size": 73242479,
-    "sha256": "28efb3c6884298115a4b225a8b8f4478c4ffb3dc2946c94019a6ce435e7637f4",
-    "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.7-windows-setup.exe"
+    "size": 73387167,
+    "sha256": "8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c",
+    "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.9-windows-setup.exe",
+    "github_asset_id": 911552467
   }
 }

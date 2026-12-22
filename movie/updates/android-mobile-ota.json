@@ -1,21 +1,23 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.7.34",
-  "versionCode": 134,
+  "versionName": "0.7.37",
+  "versionCode": 137,
   "minSdk": 23,
   "prerelease": false,
-  "notes": "﻿# Marco Movie Android 手机 / 平板 0.7.34\n\n适用于 Android 6 及以上，版本代码 134。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **修复播放页左上角剧集小标题与实际集数错位**：修正 `PlayerChrome` 构造时硬编码回落下标 `0`（导致任意未命中集号正则的剧集永远拼接第 1 集刮削小标题）及 `switchEpisode` 克隆对象无法命中 `indexOf` 的问题，新增 `resolveEpisodeIndexInLine(...)` 按引用、`activeEpisode` 回退、唯一 URL、唯一原名顺序精确解析（并隔离跨片旧线路与重名歧义，`switchEpisode` 严防匹配到上一集）。\n- **增强常见网盘与资源命名的集号识别与标题净化**：在 `EpisodeNameCleaner` 中抽离共享的右锚定技术尾标剥离与 `extractTrailingEpisodeNumber(...)`，支持紧跟中文字符的 2–3 位集号（如 `[LIBVIO]求婚大作战日版02`、`日版11`）、技术尾标与压制组后缀（如 `太阳的后裔.02.1080p.AAC.HD-GROUP.mp4`、`太阳的后裔02.HD1080P.中韩双字.mp4`）、方括号集号（如 `[02][1080P]`）及前置画质词（如 `狂飙 4K 02.mp4`），同时严格排除 `SP`/花絮/预告、4 位年份、精确剧名（如 `速度与激情10`）、单项续集（如 `沙丘2`）与 `H.265`；`clean(...)` 先剥离尾标再归一化纯数字，避免左上角出现生硬的 `02` 或长文件名回退为 `第 1 集`。\n- **同步修复选集抽屉偏移与片头片尾跳过集号回退**：`PlaybackControls.formatEpisodePickerLabel` 同步应用 `boundWork` 的 `offset` 并传入 `video.title`，与刮削小标题保持一致；`MobilePlayerOverlay` 片头片尾跳过集号回退改为复用 `PlayerChrome.resolveEpisodeIndexInLine(...)`。\n\n---\n\n### 同时包含 0.7.33（未单独上架，已直接并入 0.7.34）的全部修复与改进\n\n适用于 Android 6 及以上，版本代码 133。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **电视直播多线路卡顿自动换源与自定义超时**：新增「卡顿自动换源超时」配置项（支持自定义 `2–60 秒` 或关闭，默认 `5 秒`），可在设置页、全屏直播线路面板及直播小窗线路面板快捷调整；移除原先仅尝试前 3 条线路的限制，升级为全线路循环去重轮询，覆盖建连超时、播中缓冲卡顿（同步支持 Media3、MPV `paused-for-cache` 与系统播放器 `OnInfo` 缓冲回调）及异常断流自动切换。\n- **电视直播小窗返回桌面自动系统画中画（PiP）**：在「直播」标签页小窗播放时返回手机桌面，可自动进入系统画中画悬浮窗播放（适配 Android 8–11 `onUserLeaveHint` 与 Android 12+ 自动 PiP、瞬时缓冲态保活及后台播放偏好），进入 PiP 时自动铺满纯黑无圆角画面并清除横屏挖孔边距，返回应用后无损还原原界面与画面比例。\n- **剧集详情页剧名防错乱与非影视源过滤**：详情竞速自动剔除酷我/酷狗/QQ音乐 MV、斗鱼/虎牙/B 站直播间、电台听书等非影视爬虫，完善双向续集序号校验、年份片名识别、同系列冒号副标题前缀校验及播后一致性校验，防止 MV 歌名、游戏直播间、解说标题或原始线路文件名（如 `视频2`、`.mkv` 标签）覆写正确剧名。\n- **MPV 长时间播放缓存视频画面卡死排查与修复**：打通 `TextureView` 真实帧呈现计数与 API 23+ 窗口可见性同步，`VideoFreezeWatchdog` 可精准捕获 `estimated-vf-fps` 滞留与零延迟帧下的真实画面停滞，同时排除后台熄屏、封面静图及 `framedrop=vo` 正常降帧误报；恢复阶段自动执行关键帧重同步，关闭自动切核时亦支持 MPV 原地单步降级 `hwdec` 续播。\n- **安卓平板首页卡片自适应宽度填满**：横屏平板与大折叠屏下，「热门分类片单」「影业档案室」「口碑典藏馆」「近期热榜策划」根据实际有效舞台宽度（扣除侧边栏与挖孔边距）与系统字体缩放自动等宽填满整行，消除右侧大面积留白并拓宽影业卡片片数显示区，同时防止稀疏卡片过度拉伸并在旋转或分屏缩放时实时重排。\n- **MPV / 在线 / 本地外挂字幕全面修复**：修正 `MpvPlayer` 未设置 `config=yes` 与 `load-scripts=no` 导致 `libmpv` 清空 `config-dir` 无法加载 `subfont.ttf` 的根本原因，扩展全厂商 CJK 字体动态扫描（过滤拉丁字体与 `CarroisGothicSC`）并同步 `sub-font` 及轨列表回调；在线外挂字幕统一复用本地字幕暂存管线（GBK/Big5/UTF-16 转 UTF-8、ZIP 解包、6MB 越界保护与 SRT 时间戳补零规范化，兼容 AI 双语翻译）；外挂字幕持久化回写剧集并在 Media3 切核时优先挂载，同时为详情页内联播放器补齐 `SubtitleOverlayView` 绑定与底栏避让。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-mobile-v0.7.34/MarcoMovie-0.7.34-android-mobile.apk",
-  "size": 103322269,
-  "sha256": "037303cb83466b5591ff4a795e50e0c6a34f142790108b2285d29173ce7ae316",
-  "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.34-android-mobile.apk",
+  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T09:29:38Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.37\n\n发布日期：2026-12-21 · 版本代码 `137` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复 `.js.md5` / CatPaw 脚本订阅读取与运行兼容问题**：\n  - **支持混淆打包的 CatPaw 脚本包识别**：增强 `CheckedScript.isBundle()` 线性扫描识别逻辑，兼容混淆后使用 `module['expor'+'ts']` 及 `{ start, stop }` 导出的大型 CatPaw 服务包（>2 MB 不再被误判为超限独立脚本），同时保持对普通 JS 爬虫与嵌套对象的严格区分。\n  - **兼容带 HTTP Basic 认证与外部 CDN/OSS 重定向的 `.js.md5` 订阅**：支持用户显式输入的带账号密码 HTTP/HTTPS 脚本校验订阅并保持凭据不落盘、不回显；拆分 `.md5` 校验文件与脚本主体跳转策略，允许经过 MD5 校验的脚本主体跨站跳转至外部 HTTP(S) CDN 下载，并在跨源跳转时强制剥离 `Authorization` 请求头、拦截注入凭据或非 HTTP(S) 协议；延长大文件下载超时并补齐 `HTTP 403` 的移动浏览器 UA 自动重试。\n  - **补齐 CatPaw 本机宿主 `/config` 回退与中文路径线路路由**：当 CatPaw 服务包 `GET /t4` 返回空对象（如 `HTTP 200 {}`）或无站点列表时自动回退读取 `/config` 与 `/full-config` 并保留附加配置项；对含中文字符的 `/spider/<key>/<ver>` 线路做规范化百分号编码与安全路由放行，同时强化路径遍历与管理接口的 403 隔离拦截。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-mobile-v0.7.37/MarcoMovie-0.7.37-android-mobile.apk",
+  "size": 103781021,
+  "sha256": "6f6a78a56d67f7a80b814dd7fff1b68a883f38fc8f598bbb3c907b9cde42f76c",
+  "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.37-android-mobile.apk",
   "packages": {
-    "MarcoMovie-0.7.34-android-mobile.apk": {
-      "size": 103322269,
-      "sha256": "037303cb83466b5591ff4a795e50e0c6a34f142790108b2285d29173ce7ae316",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.34-android-mobile.apk"
+    "MarcoMovie-0.7.37-android-mobile.apk": {
+      "size": 103781021,
+      "sha256": "6f6a78a56d67f7a80b814dd7fff1b68a883f38fc8f598bbb3c907b9cde42f76c",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.37-android-mobile.apk",
+      "github_asset_id": 915055408
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.34"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.37",
+  "staged": true
 }
