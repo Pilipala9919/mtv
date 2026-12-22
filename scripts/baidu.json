@@ -70,19 +70,19 @@
     "folder": "/MarcoMovie/电视版",
     "share_url": "https://pan.baidu.com/s/1-QoTi6SB6kgROyUp4uKk2g?pwd=5dc7",
     "code": "5dc7",
-    "file": "MarcoMovie-0.7.30-android-tv.apk",
-    "version": "0.7.30",
-    "sha256": "7bf1cbc398ecbed2814eac0922eb15699ec3e297ed23812eb3425fdc140b3390",
-    "note_version": "0.7.30"
+    "file": "MarcoMovie-0.7.31-android-tv.apk",
+    "version": "0.7.31",
+    "sha256": "603540d9535ef36326710a87d70513683111e8b8335120e43f2906eefd59946e",
+    "note_version": "0.7.31"
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
     "share_url": "https://pan.baidu.com/s/17ZJU3P6aok-3Rm5vBwsa0Q?pwd=ber2",
     "code": "ber2",
-    "file": "MarcoMovie-0.7.37-android-mobile.apk",
-    "version": "0.7.37",
-    "sha256": "6f6a78a56d67f7a80b814dd7fff1b68a883f38fc8f598bbb3c907b9cde42f76c",
-    "note_version": "0.7.37"
+    "file": "MarcoMovie-0.7.39-android-mobile.apk",
+    "version": "0.7.39",
+    "sha256": "6ccd10018a960319ccd5eb8c21750b098d6a0a605c0155582fc1297096b67d60",
+    "note_version": "0.7.39"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
@@ -106,10 +106,10 @@
     "folder": "/MarcoMovie/Windows安装版",
     "share_url": "https://pan.baidu.com/s/1hj9IEgNkwYkqlkdxS0fSDw?pwd=q728",
     "code": "q728",
-    "file": "MarcoMovie-0.7.9-windows-x64-setup.exe",
-    "version": "0.7.9",
-    "sha256": "8410811e3c2fb2686a06f12c7057011e7c9b1a1844de8dd7d6602684d60e518c",
-    "note_version": "0.7.9"
+    "file": "MarcoMovie-0.7.10-windows-x64-setup.exe",
+    "version": "0.7.10",
+    "sha256": "cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca",
+    "note_version": "0.7.10"
   },
   "macos": {
     "folder": "/MarcoMovie/macOS",
@@ -133,10 +133,10 @@
     "folder": "/MarcoMovie/Windows绿色版",
     "share_url": "https://pan.baidu.com/s/1MV4aEnKNsh_6Qg1Pwsai6A?pwd=53e4",
     "code": "53e4",
-    "file": "MarcoMovie-0.7.9-windows-x64-portable.zip",
-    "version": "0.7.9",
-    "sha256": "9d13cd94699a80829b71a14122edcf4744dd536156071671dbffc70aa7b0817d",
-    "note_version": "0.7.9"
+    "file": "MarcoMovie-0.7.10-windows-x64-portable.zip",
+    "version": "0.7.10",
+    "sha256": "8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79",
+    "note_version": "0.7.10"
   },
   "android-lite": {
     "folder": "/MarcoMovie/轻量版",
