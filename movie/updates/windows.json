@@ -1,31 +1,31 @@
 {
   "schema": 1,
   "platform": "windows",
-  "versionName": "0.7.10",
+  "versionName": "0.7.11",
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "- 本次升级切换新更新通道，需手动覆盖安装（保留全部数据）\n- 请点下方「打开官方下载站」从夸克或百度网盘获取新版\n- 覆盖安装新版后，下个版本起恢复应用内自动更新\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T05:02:57Z -->\n\n# Marco Movie Windows x64 0.7.10\n\n发布日期：2026-12-22。应用版本 `0.7.10`（构建号 `87`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 在 Windows 搜索页与全局 `Ctrl+F` 悬浮搜索条中同步新增「订阅源搜索」与「盘搜」双模式切换，并提供独立的「盘搜配置」管理弹窗，延续温润陶瓷与细磨砂毛玻璃桌面视觉风格。\n  - **支持 PanSou 与自定义盘搜接口**：支持配置一个或多个 PanSou（`/api/search`）服务实例、自定义网盘搜索接口及 JSON 批量配置导入，并支持常见网盘分享链接与提取码自动提取。\n  - **自动提取订阅源中的网盘搜索站点**：自动识别已导入订阅源中的网盘搜索站点并归类至盘搜渠道统一并发检索与结果去重，点击即可直接进入对应网盘剧集详情并播放。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`cb47818f`](https://github.com/Pilipala9919/MarcoMovie/commit/cb47818fd1b5faa3c1ff4ac2be662e5dc2fe97cc)\n- CI 全量验证记录：[Run #50973854496](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50973854496)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.10-windows-setup.exe` | 73434646 | `cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca` |\n| `MarcoMovie-0.7.10-windows-x64-setup.exe` | 73434646 | `cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca` |\n| `MarcoMovie-0.7.10-windows-x64.zip` | 105085215 | `8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79` |\n| `MarcoMovie-0.7.10-windows-x64-portable.zip` | 105085215 | `8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79` |\n| `MarcoMovie-windows-v0.7.10-source.zip` | 67224909 | `82e541424576de630a4243338c5c1d9f718e63b55b7f6821d07941ed2e381c84` |\n",
+  "notes": "- 本次升级切换新更新通道，需手动覆盖安装（保留全部数据）\n- 请点下方「打开官方下载站」从夸克或百度网盘获取新版\n- 覆盖安装新版后，下个版本起恢复应用内自动更新\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:23:23Z -->\n\n# Marco Movie Windows x64 0.7.11\n\n发布日期：2026-12-22。应用版本 `0.7.11`（构建号 `88`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复 Windows 首页多个精选专题板块未正常显示的问题**：\n  - Windows 首页现完整接入「首页板块与排序」配置，正常展示并按顺序排布「最近在看」「光影风向标」「月度策划」「热播剧影榜」「灵感片单」「影业档案室」「口碑典藏馆」与「为你呈现（片源最新更新）」。\n  - 隐私空间保持严格隔离（解锁隐私空间时自动隐藏公开精选专题与公开观看历史），当前片源暂无首页推荐片单时仍可正常浏览已开启的专题板块。\n- **首页专题桌面端体验与排序设置完善**：\n  - 「设置 → 首页与排版 → 首页板块与排序」新增上下箭头调整展示顺序与「恢复默认排序与显示」，开关与排序变更即时同步至首页。\n  - 各专题板块与专题海报墙全面适配 Windows 温润陶瓷深/浅色主题、大字体缩放与宽屏多列网格（支持 `Esc` 键返回及入场动画防误触）；横向专题行支持鼠标悬停翻页箭头、拖拽与 `Shift + 滚轮` 横向滚动，普通垂直滚轮顺畅滚动首页不被拦截。\n  - 补全 Windows 详情页从精选专题进入时的「匹配已添加片源」状态提示、跨源聚合及无匹配资源引导卡片。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`4bbaa38e`](https://github.com/Pilipala9919/MarcoMovie/commit/4bbaa38e60a6e2e85923975658ede79d4e802deb)\n- CI 全量验证记录：[Run #51075602066](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51075602066)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.11-windows-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-0.7.11-windows-x64-portable.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-windows-v0.7.11-source.zip` | 67260731 | `9c3c9eb2a6221b90a8a6ca439acc8f8d60f0beda4ccb64efb58be64a5669f34e` |\n",
   "packages": {
-    "MarcoMovie-0.7.10-windows-x64-setup.exe": {
-      "size": 73434646,
-      "sha256": "cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca",
-      "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.10-windows-x64-setup.exe"
+    "MarcoMovie-0.7.11-windows-x64-setup.exe": {
+      "size": 73491993,
+      "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
+      "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.11-windows-x64-setup.exe"
     },
-    "MarcoMovie-0.7.10-windows-x64-portable.zip": {
-      "size": 105085215,
-      "sha256": "8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79",
-      "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.10-windows-x64-portable.zip"
+    "MarcoMovie-0.7.11-windows-x64-portable.zip": {
+      "size": 105167531,
+      "sha256": "9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c",
+      "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.11-windows-x64-portable.zip"
     },
-    "MarcoMovie-0.7.10-windows-setup.exe": {
-      "size": 73434646,
-      "sha256": "cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca",
-      "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.10-windows-setup.exe"
+    "MarcoMovie-0.7.11-windows-setup.exe": {
+      "size": 73491993,
+      "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
+      "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.11-windows-setup.exe"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.10",
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.11",
   "windows": {
-    "size": 73434646,
-    "sha256": "cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca",
-    "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.10-windows-setup.exe"
+    "size": 73491993,
+    "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
+    "url": "https://marcotv.wlj9919.top/movie/manual-upgrade/MarcoMovie-0.7.11-windows-setup.exe"
   }
 }

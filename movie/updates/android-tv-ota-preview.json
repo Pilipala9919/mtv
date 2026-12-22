@@ -1,23 +1,23 @@
 {
   "schema": 1,
   "platform": "android-tv",
-  "versionName": "0.7.33",
-  "versionCode": 145,
+  "versionName": "0.7.34",
+  "versionCode": 146,
   "minSdk": 23,
   "prerelease": false,
-  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:06:43Z -->\n\n# Marco Movie Android TV 0.7.33\n\n发布日期：2026-12-22 · 版本代码 `145` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **彻底修复开启弹幕时快进 / 缓冲导致弹幕卡住不动的问题**：\n  - 修复 Media3/ExoPlayer 在快进、跳转或播中网络缓冲进入 `STATE_BUFFERING` 后，弹幕渲染循环停止却因播放意图状态未变化而无法自动重启的根本缺陷。\n  - 新增 `MoviePlayer.onIsPlayingChanged` 实时播放态回调与缓冲结束 / 寻址完成直连通知，确保快进缓冲结束的第一帧即可零延迟恢复弹幕滚动；同步为 `DanmakuView` 增加渲染循环存活追踪与 350ms 丢帧自愈兜底，即使出现短于单次心跳的缓冲抖动、暂停状态下快进后恢复播放、倍速快进或连点快进风暴，弹幕也能持续流畅滚动。\n  - 修复快进结算后 `SmoothClock` 未重置及 `lastDanmuTvSeeking` 未及时复位导致旧位置二次覆盖目标弹幕窗口的竞态问题，并补充 10 项全链路对抗性回归测试。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.33/MarcoMovie-0.7.33-android-tv.apk",
-  "size": 60108732,
-  "sha256": "fad985e81d420a07aea19ef841f260d4b63d80419528a0342168ea9416b3cfde",
-  "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.33-android-tv.apk",
+  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T17:16:13Z -->\n\n# Marco Movie Android TV 0.7.34\n\n发布日期：2026-12-23 · 版本代码 `146` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **新增自定义「搜索分组管理」与按分组搜索（电视端 + 手机扫码双端同步）**：\n  - 支持把已添加的任意多个订阅源与站点线路按需自由归入自定义分组（如「主力4K」「高速秒播」「国漫专线」等），支持新建、重命名、排序、增删线路成员及设为默认搜索分组；在全局搜索与详情页全源搜索中选择该分组时，仅在该分组包含的站点线路范围内精准拉取资源（空分组严格不回退全源）。\n  - 在全局搜索顶部范围按钮、详情全源搜索、片源管理顶栏与设置页「片源与直播」均提供直达入口；分组列表与「管理搜索分组」入口置前展示，遥控器一键可达，且分组数据随隐私空间隔离并接入配置备份导出/导入。\n  - 手机扫码配置中心同步集成搜索分组管理卡片、多选线路弹窗与 `/api/groups` 局域网接口，手机端新增、编辑或删除分组后，电视端搜索页实时无感刷新生效。\n- **修复盘搜多网盘 Cookie 未同步导致除夸克外频繁要求重新扫码的问题**：\n  - 将盘搜、`push_agent` 与 PanSou 站点统一纳入本地网盘凭据库可信同步范围（第三方普通站点仍保持原有显式授权隔离），在盘搜调用与扫码登录完成后自动将夸克、UC / UC TV、百度、阿里云盘、115、天翼、移动、123、迅雷、PikPak 凭据实时镜像到 `files/TV`、`cloud-drive.json`、`tokenm.json`、`DuoDuo`、Wex、CatPaw 与 DRPY/Python 运行态缓存并刷新空闲引擎。\n  - 完善 UC 分享目录递归展开、Cookie 预刷新与单 UC Web Cookie 直连解析，抑制已登录全网盘的插件重复弹码；修复阿里云盘刷新 token 轮换时误撤销站点授权的问题。\n- **优化盘搜谐音 / 符号 / 首字母片名的详情页与播放页艺术字（ClearLogo）拉取**：\n  - 增强剧名反混淆规则，自动清理 Emoji、书名号、全半角混用括号、字间插入符号与单字拆词，并识别 `push_agent` 返回的原始分享链接或通用网盘占位名，避免播放页片名被链接覆盖。\n  - 全链路透传搜索关键词（含跨二级网盘目录进入）并结合内置片名拼音词典与模糊音节/叠字首字母容错校验，让谐音、首字母与防屏蔽变体片名也能稳定拉取高清剧照背景与透明艺术字。\n- **修复播放个人网盘资源频繁触发 HTTP 412 错误的问题**：\n  - 统一夸克 / UC 个人网盘登录预热与媒体拉流客户端 UA，剥离媒体流中多余 API 请求头，并实时捕获合并下载接口下发的最新 `Set-Cookie`（含 `__puus`）。\n  - 为个人网盘代理新增跨关联域名 Cookie 透传（如 `baidupcs.com`、`115cdn.net`、`ucweb.com`）以及 HTTP 412 触发后的直链与 Cookie 原子刷新及单连接降级自愈，并在极端失效时提供清晰中文提示。\n- **修复 MPV 播放偶发黑屏（进度条有总时长但未出画）的问题**：\n  - 改为 Surface-First 加载顺序：等待原生 `Surface` 附着并完成 `android-surface-size`、`force-window=yes` 与 `vo=gpu/gpu-next` 切换后再执行 `loadfile`，规避 `mpv 0.39` `vo=null -> vo=gpu` 热切黑屏竞态；显式选择 MPV 时改用 `SurfaceView` 并消除首帧前外挂音轨/字幕队头阻塞。\n  - 修复 `vo-configured` 空值误判、黑名单硬解编码未实时生效及短暂音频焦点恢复逻辑；新增原生日志监听与真实进度推进检测，在硬解卡死无帧时按「`mediacodec-copy` → 软解 + `video-sync=desync` → 平滑回落 Media3」逐级自愈。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-tv-v0.7.34/MarcoMovie-0.7.34-android-tv.apk",
+  "size": 60141500,
+  "sha256": "f3131be9b0574867a8227c70429e5a982bca4121a603d0b34247e5497f113904",
+  "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.34-android-tv.apk",
   "packages": {
-    "MarcoMovie-0.7.33-android-tv.apk": {
-      "size": 60108732,
-      "sha256": "fad985e81d420a07aea19ef841f260d4b63d80419528a0342168ea9416b3cfde",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.33-android-tv.apk",
-      "github_asset_id": 921987190
+    "MarcoMovie-0.7.34-android-tv.apk": {
+      "size": 60141500,
+      "sha256": "f3131be9b0574867a8227c70429e5a982bca4121a603d0b34247e5497f113904",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.34-android-tv.apk",
+      "github_asset_id": 922922083
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.33",
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.34",
   "staged": true
 }

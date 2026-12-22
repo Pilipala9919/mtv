@@ -2,6 +2,97 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "android-tv-v0.7.34",
+      "version": "0.7.34",
+      "platforms": [
+        "android-tv"
+      ],
+      "published_at": "2026-12-22T17:22:56Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "c21cc764be2bb3337ec6e5ac331ae69d171db11a",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T17:16:13Z -->\n\n# Marco Movie Android TV 0.7.34\n\n发布日期：2026-12-23 · 版本代码 `146` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **新增自定义「搜索分组管理」与按分组搜索（电视端 + 手机扫码双端同步）**：\n  - 支持把已添加的任意多个订阅源与站点线路按需自由归入自定义分组（如「主力4K」「高速秒播」「国漫专线」等），支持新建、重命名、排序、增删线路成员及设为默认搜索分组；在全局搜索与详情页全源搜索中选择该分组时，仅在该分组包含的站点线路范围内精准拉取资源（空分组严格不回退全源）。\n  - 在全局搜索顶部范围按钮、详情全源搜索、片源管理顶栏与设置页「片源与直播」均提供直达入口；分组列表与「管理搜索分组」入口置前展示，遥控器一键可达，且分组数据随隐私空间隔离并接入配置备份导出/导入。\n  - 手机扫码配置中心同步集成搜索分组管理卡片、多选线路弹窗与 `/api/groups` 局域网接口，手机端新增、编辑或删除分组后，电视端搜索页实时无感刷新生效。\n- **修复盘搜多网盘 Cookie 未同步导致除夸克外频繁要求重新扫码的问题**：\n  - 将盘搜、`push_agent` 与 PanSou 站点统一纳入本地网盘凭据库可信同步范围（第三方普通站点仍保持原有显式授权隔离），在盘搜调用与扫码登录完成后自动将夸克、UC / UC TV、百度、阿里云盘、115、天翼、移动、123、迅雷、PikPak 凭据实时镜像到 `files/TV`、`cloud-drive.json`、`tokenm.json`、`DuoDuo`、Wex、CatPaw 与 DRPY/Python 运行态缓存并刷新空闲引擎。\n  - 完善 UC 分享目录递归展开、Cookie 预刷新与单 UC Web Cookie 直连解析，抑制已登录全网盘的插件重复弹码；修复阿里云盘刷新 token 轮换时误撤销站点授权的问题。\n- **优化盘搜谐音 / 符号 / 首字母片名的详情页与播放页艺术字（ClearLogo）拉取**：\n  - 增强剧名反混淆规则，自动清理 Emoji、书名号、全半角混用括号、字间插入符号与单字拆词，并识别 `push_agent` 返回的原始分享链接或通用网盘占位名，避免播放页片名被链接覆盖。\n  - 全链路透传搜索关键词（含跨二级网盘目录进入）并结合内置片名拼音词典与模糊音节/叠字首字母容错校验，让谐音、首字母与防屏蔽变体片名也能稳定拉取高清剧照背景与透明艺术字。\n- **修复播放个人网盘资源频繁触发 HTTP 412 错误的问题**：\n  - 统一夸克 / UC 个人网盘登录预热与媒体拉流客户端 UA，剥离媒体流中多余 API 请求头，并实时捕获合并下载接口下发的最新 `Set-Cookie`（含 `__puus`）。\n  - 为个人网盘代理新增跨关联域名 Cookie 透传（如 `baidupcs.com`、`115cdn.net`、`ucweb.com`）以及 HTTP 412 触发后的直链与 Cookie 原子刷新及单连接降级自愈，并在极端失效时提供清晰中文提示。\n- **修复 MPV 播放偶发黑屏（进度条有总时长但未出画）的问题**：\n  - 改为 Surface-First 加载顺序：等待原生 `Surface` 附着并完成 `android-surface-size`、`force-window=yes` 与 `vo=gpu/gpu-next` 切换后再执行 `loadfile`，规避 `mpv 0.39` `vo=null -> vo=gpu` 热切黑屏竞态；显式选择 MPV 时改用 `SurfaceView` 并消除首帧前外挂音轨/字幕队头阻塞。\n  - 修复 `vo-configured` 空值误判、黑名单硬解编码未实时生效及短暂音频焦点恢复逻辑；新增原生日志监听与真实进度推进检测，在硬解卡死无帧时按「`mediacodec-copy` → 软解 + `video-sync=desync` → 平滑回落 Media3」逐级自愈。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.34"
+    },
+    {
+      "tag": "macos-v0.7.5",
+      "version": "0.7.5",
+      "platforms": [
+        "macos"
+      ],
+      "published_at": "2026-12-22T17:21:08Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "8a75f1c31fcc99d1b8ec3c209d332b1da11ac1b2",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T17:05:00Z -->\n\n# Marco Movie macOS 0.7.5\n\n发布日期：2026-12-19。应用版本 `0.7.5`（构建号 `81`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP，最低系统要求 macOS 14.0 Sonoma）。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`macos-ota.json` + 官网代理直连），老版本（`≤ 0.7.4`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部配置、片源与观看记录）；升级到 `0.7.5` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 本次更新\n\n- **切换全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `macos-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布、仅 GitHub Release 延迟 72 小时公开的发布节奏。\n- **工程与测试加固**：\n  - 对齐 `macos_headless_core_bridge_test` 更新检查链路至 `macos-ota.json`，同步提升全量原生 / Flutter 回归套件稳定性与运行可靠性。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包**：`MarcoMovie-0.7.5-macos-desktop.zip`（`147091926` B，兼容别名 `MarcoMovie-0.7.5-macos.zip`），SHA-256：`b00d818a736c4669c8141f5ca48cf9d3fed490b4af5e064fa8eee5b4257ea023`。\n- **对应源码包**：`MarcoMovie-macos-v0.7.5-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。\n- **构建提交与 CI 记录**：精确构建 `macos/` 提交 [`1c4b7fa9`](https://github.com/Pilipala9919/MarcoMovie/commit/1c4b7fa948c7a0d0e211f23f86564e8ea920a89d)（合并后 `macos/` 零差异）。[Build macOS Desktop (Run #50509966678)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50509966678)（公开合规守卫、14/14 macOS Runner 回归、全量 1600+ Flutter 单测、Universal `arm64 + x86_64` 与未修改 `.app` `Mpv.framework` / `codesign --verify --deep --strict` / Intel 启动冒烟全部通过，`CFBundleShortVersionString = 0.7.5` / `CFBundleVersion = 81`）。\n- **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/macos-v0.7.5"
+    },
+    {
+      "tag": "windows-v0.7.8",
+      "version": "0.7.8",
+      "platforms": [
+        "windows"
+      ],
+      "published_at": "2026-12-22T17:21:07Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "47dab65baeb2c30f2a00a5fc82fa8f27c0c28e2b",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:47:31Z -->\n\n# Marco Movie Windows x64 0.7.8\n\n发布日期：2026-12-19。应用版本 `0.7.8`（构建号 `85`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`windows-ota.json` + 官网代理直连），老版本（`≤ 0.7.7`）需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部本地配置与记录）；升级到 `0.7.8` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 在线更新通道切换至 `windows-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **TMDB 代理 / DoH、脱敏与防黑边优化**：\n  - 新增 Windows 系统代理自动解析（`WindowsSystemProxy`）与 Clash TUN Fake-IP 保护，修复无边框窗口下 `window_manager` 导致的左/右/下边缘黑边问题，并对日志/错误信息中的凭据与密钥做严格脱敏。\n- **播放器艺术片名水印与自定义目录**：\n  - 播放器新增艺术片名水印叠加层与持久化偏好（常显 / 自动淡出 / 关闭、位置与缩放）。\n  - 支持在设置中自定义缓存目录与下载目录（同步覆盖磁盘分块缓存、海报缓存、Hero 艺术图与下载服务）。\n- **多仓库片源与网盘凭据兼容增强**：\n  - 扩展 `CspRuleEngines`、`CmsParser`、`WoggNetdiskAdapter` 与 CatPaw 宿主凭据同步（支持多仓库 `config_center.json` / `tokenm.json` / `peizhi.json` 及 `ali_token` 自动同步，且不改动 `shared/catpaw/host.cjs` 跨端公共层）。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`47dab65b`](https://github.com/Pilipala9919/MarcoMovie/commit/47dab65baeb2c30f2a00a5fc82fa8f27c0c28e2b)\n- CI 全量验证记录：[Run #50510790474](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50510790474)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.8-windows-setup.exe` | 73323511 | `2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510` |\n| `MarcoMovie-0.7.8-windows-x64-setup.exe` | 73323511 | `2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510` |\n| `MarcoMovie-0.7.8-windows-x64.zip` | 104937489 | `63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284` |\n| `MarcoMovie-0.7.8-windows-x64-portable.zip` | 104937489 | `63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284` |\n| `MarcoMovie-windows-v0.7.8-source.zip` | 66745195 | `90de4568cfa6b9f6c364c8e7d16cda69db85c8ba19d68cf6c050e08dbe27b5ac` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.8"
+    },
+    {
+      "tag": "appletv-v0.2.2",
+      "version": "0.2.2",
+      "platforms": [
+        "appletv"
+      ],
+      "published_at": "2026-12-22T16:22:17Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "1f5a0b5d7700c818b5bc5743e295dbde3a536824",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:08:06Z -->\n\n# Marco Movie Apple TV 0.2.2\n\n发布日期：2026-12-19 · 构建号 `8` · 适用于 tvOS 16.0 及以上版本（`.ipa` 未签名包）。应用不内置任何影视资源。\n\n## 本次更新\n\n- **系统稳定性与运行体验维护**：\n  - 优化网络请求、状态展示与遥控器焦点交互稳定性，进一步提升 tvOS 大屏日常观影体验。\n- **工程与版本同步**：\n  - 同步 `flutter/edition-versions.json` 与 `tvos/RunnerProject` 版本号至 `0.2.2`（构建号 `8`），并通过全部 `MarcoTVCore` Swift 单元测试与 20 项片源一致性检查。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`1f5a0b5d`](https://github.com/Pilipala9919/MarcoMovie/commit/1f5a0b5d7700c818b5bc5743e295dbde3a536824)\n- CI 全量验证记录：[Run #50505726298](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50505726298)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.2.2-appletv-unsigned.ipa` | 4966252 | `98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e` |\n| `MarcoMovie-0.2.2-tvos-appletv-unsigned.ipa` | 4966252 | `98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e` |\n| `MarcoMovie-appletv-v0.2.2-source.zip` | 66737899 | `66a011da7e0785e706b935af826ae598db5d090ad50a73f2681725eb0f6dcd37` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/appletv-v0.2.2"
+    },
+    {
+      "tag": "harmonyos-v0.2.3",
+      "version": "0.2.3",
+      "platforms": [
+        "harmonyos"
+      ],
+      "published_at": "2026-12-22T16:22:15Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "1f5a0b5d7700c818b5bc5743e295dbde3a536824",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:08:13Z -->\n<!-- manual-only-ota -->\n\n# Marco Movie HarmonyOS NEXT 0.2.3\n\n发布日期：2026-12-19 · 构建号 `1000009` · 适用于 HarmonyOS NEXT API 12 及以上的 ARM64 手机、折叠屏、平板、二合一设备与智慧屏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`harmonyos-ota.json` + 官网代理直连），老版本（`≤ 0.2.2`）需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部本地配置与记录）；升级到 `0.2.3` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 本次更新\n\n- **切换全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `harmonyos-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **片源与网盘兼容同步增强**：\n  - 同步多仓库片源规则引擎（`CspRuleEngines` / `CmsParser` / `WoggNetdiskAdapter`）与网盘凭据解析增强，提升主流社区源兼容性。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`1f5a0b5d`](https://github.com/Pilipala9919/MarcoMovie/commit/1f5a0b5d7700c818b5bc5743e295dbde3a536824)\n- CI 全量验证记录：[Run #50505728636](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50505728636)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.2.3-harmonyos.hap` | 55633526 | `b885807a0a9f45bd6a9fbd163fd4e5f8abe510386980f27f6adcb3c9dbe57651` |\n| `MarcoMovie-0.2.3-harmonyos-universal.hap` | 55633526 | `b885807a0a9f45bd6a9fbd163fd4e5f8abe510386980f27f6adcb3c9dbe57651` |\n| `MarcoMovie-harmonyos-v0.2.3-source.zip` | 66755599 | `36f193bbdc8df5591d2a905cd3cfcd9d663b5c857974bdbf7bdc4e5abd9edbbf` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/harmonyos-v0.2.3"
+    },
+    {
+      "tag": "ios-v0.8.19",
+      "version": "0.8.19",
+      "platforms": [
+        "ios"
+      ],
+      "published_at": "2026-12-22T16:22:14Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "5c89cab46f2c3f535d3c642f3275fc5e77f825fb",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:10:00Z -->\n\n# Marco Movie iOS / iPadOS 0.8.19（构建号 126）\n\n发布日期：2026-12-19。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`ios-ota.json` + 官网代理直连），老版本（`≤ 0.8.17`）需前往官网通过夸克或百度网盘手动覆盖安装（保留全部配置与收藏）；升级后自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 主要新增与优化\n\n- **片源自带弹幕原生读取与自动合并**：\n  - 完整支持站源播放响应与剧集元数据中自带的 `danmaku` / 弹幕接口地址自动识别、B 站 XML 与 JSON 多格式解析，并与弹弹play / 自定义弹幕源无缝合并展示，无需手动重复配置。\n- **修复「首页板块排序」对齐与按钮重叠问题**：\n  - 修复「首页板块排序」中「我的资源库」开关/按钮与右侧排序拖动手柄（`拉手`）重叠以及其余行控件错位的问题，统一各行垂直与水平对齐。\n- **包含 0.8.18 全部体验升级（未曾公开发布的阶段整合）**：\n  - 灵动丸 3D 连续贝塞尔跟手滑卡、收窄展开间距与增大整体扇形展开弧度。\n  - Liquid Glass 悬浮快捷搜索框（支持上拉手丝滑展开为完整搜索页）+ 固定源分组 & 单次单选/多选站源搜索。\n  - 播放器在线搜索字幕（ASSRT 射手网 / OpenSubtitles / 自定义字幕 API）与设置页 Keychain 安全配置入口。\n  - iPhone Duo 展开态竖屏顶栏对齐优化、饭太硬 / 放牛娃等主流站源播放兼容加固，以及本地文件选择上传修复。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.19-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：[`1f5a0b5d`](https://github.com/Pilipala9919/MarcoMovie/commit/1f5a0b5d7700c818b5bc5743e295dbde3a536824)\n- CI 全量验证记录：[Run #50505721722](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50505721722)（4/4 全部通过：离线护栏与 48 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa` | 66087456（iOS 15.0+ 主包，推荐） | `3c96505b91d83205a80d946b2ee0d622926d51ff382e95f4f056e9524a896f09` |\n| `MarcoMovie-0.8.19-ios-unsigned.ipa` | 66087456（iOS 15.0+ 主包，同字节兼容文件名） | `3c96505b91d83205a80d946b2ee0d622926d51ff382e95f4f056e9524a896f09` |\n| `MarcoMovie-0.8.19-ios14-unsigned.ipa` | 68629287（iOS 14.0+ 兼容包） | `16ecc07990b18a8e329ca198afe63a19c2e66d140fc3e724b8e61a3122b4813e` |\n| `MarcoMovie-ios-v0.8.19-source.zip` | 66718497 | `18ca7b19cd699aa7a425735b03a70e1c75ec135a59772205ac95833050b56f46` |\n\n> 发布目标主线提交：[`5c89cab4`](https://github.com/Pilipala9919/MarcoMovie/commit/5c89cab46f2c3f535d3c642f3275fc5e77f825fb)\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.19"
+    },
+    {
+      "tag": "windows-v0.7.11",
+      "version": "0.7.11",
+      "platforms": [
+        "windows"
+      ],
+      "published_at": "2026-12-22T14:23:24Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "4bbaa38e60a6e2e85923975658ede79d4e802deb",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:23:23Z -->\n\n# Marco Movie Windows x64 0.7.11\n\n发布日期：2026-12-22。应用版本 `0.7.11`（构建号 `88`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复 Windows 首页多个精选专题板块未正常显示的问题**：\n  - Windows 首页现完整接入「首页板块与排序」配置，正常展示并按顺序排布「最近在看」「光影风向标」「月度策划」「热播剧影榜」「灵感片单」「影业档案室」「口碑典藏馆」与「为你呈现（片源最新更新）」。\n  - 隐私空间保持严格隔离（解锁隐私空间时自动隐藏公开精选专题与公开观看历史），当前片源暂无首页推荐片单时仍可正常浏览已开启的专题板块。\n- **首页专题桌面端体验与排序设置完善**：\n  - 「设置 → 首页与排版 → 首页板块与排序」新增上下箭头调整展示顺序与「恢复默认排序与显示」，开关与排序变更即时同步至首页。\n  - 各专题板块与专题海报墙全面适配 Windows 温润陶瓷深/浅色主题、大字体缩放与宽屏多列网格（支持 `Esc` 键返回及入场动画防误触）；横向专题行支持鼠标悬停翻页箭头、拖拽与 `Shift + 滚轮` 横向滚动，普通垂直滚轮顺畅滚动首页不被拦截。\n  - 补全 Windows 详情页从精选专题进入时的「匹配已添加片源」状态提示、跨源聚合及无匹配资源引导卡片。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`4bbaa38e`](https://github.com/Pilipala9919/MarcoMovie/commit/4bbaa38e60a6e2e85923975658ede79d4e802deb)\n- CI 全量验证记录：[Run #51075602066](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51075602066)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.11-windows-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-0.7.11-windows-x64-portable.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-windows-v0.7.11-source.zip` | 67260731 | `9c3c9eb2a6221b90a8a6ca439acc8f8d60f0beda4ccb64efb58be64a5669f34e` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.11"
+    },
+    {
       "tag": "android-tv-v0.7.33",
       "version": "0.7.33",
       "platforms": [
@@ -221,84 +312,6 @@
       "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.35\n\n发布日期：2026-12-19 · 版本代码 `135` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-mobile-ota.json` + 官网代理直连），老版本（`≤ 0.7.34`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.35` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-mobile-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **多仓库源兼容、8 项手机端新特性与 MPV `sync_file` FD 泄漏修复**：\n  - 多仓库网盘凭据同步（支持 `config_center.json` / `tokenm.json` / `peizhi.json` / `TVBox` 沙盒路径与夸克/UC/百度/阿里凭据隔离）、HLS 切片广告智能过滤、真实解码参数播放详情面板与防伪造规格徽章。\n  - 支持免密钥剧集自动刮削（TMDB / TVMaze）、WebDAV / 网盘 / AList 备份与还原、弹幕字体样式/字重/多色渐变预设、MPV & Media3 PGS 字幕位置与缩放精细调节。\n  - 新增 MPV `libplacebo` / Adreno `sync_file` FD 泄漏看门狗（`/proc/self/fd` 实时探测 + 非 DV5 自动降级 `vo=gpu` / DV5 VO 回收防紫屏）与 30 秒站点隔离自动恢复。\n- **DLNA 无线投屏全面重构与加固**：\n  - 重构 DLNA 设备发现、SOAP 协议兼容与本地媒体中继（`DlnaCastClient` / `LanCastMediaRelay`），显著提升不同品牌电视/盒子投屏成功率与安全性。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.35"
-    },
-    {
-      "tag": "macos-v0.7.5",
-      "version": "0.7.5",
-      "platforms": [
-        "macos"
-      ],
-      "published_at": "2026-12-19T17:02:14Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "8a75f1c31fcc99d1b8ec3c209d332b1da11ac1b2",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T17:05:00Z -->\n\n# Marco Movie macOS 0.7.5\n\n发布日期：2026-12-19。应用版本 `0.7.5`（构建号 `81`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP，最低系统要求 macOS 14.0 Sonoma）。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`macos-ota.json` + 官网代理直连），老版本（`≤ 0.7.4`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部配置、片源与观看记录）；升级到 `0.7.5` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 本次更新\n\n- **切换全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `macos-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布、仅 GitHub Release 延迟 72 小时公开的发布节奏。\n- **工程与测试加固**：\n  - 对齐 `macos_headless_core_bridge_test` 更新检查链路至 `macos-ota.json`，同步提升全量原生 / Flutter 回归套件稳定性与运行可靠性。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包**：`MarcoMovie-0.7.5-macos-desktop.zip`（`147091926` B，兼容别名 `MarcoMovie-0.7.5-macos.zip`），SHA-256：`b00d818a736c4669c8141f5ca48cf9d3fed490b4af5e064fa8eee5b4257ea023`。\n- **对应源码包**：`MarcoMovie-macos-v0.7.5-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。\n- **构建提交与 CI 记录**：精确构建 `macos/` 提交 [`1c4b7fa9`](https://github.com/Pilipala9919/MarcoMovie/commit/1c4b7fa948c7a0d0e211f23f86564e8ea920a89d)（合并后 `macos/` 零差异）。[Build macOS Desktop (Run #50509966678)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50509966678)（公开合规守卫、14/14 macOS Runner 回归、全量 1600+ Flutter 单测、Universal `arm64 + x86_64` 与未修改 `.app` `Mpv.framework` / `codesign --verify --deep --strict` / Intel 启动冒烟全部通过，`CFBundleShortVersionString = 0.7.5` / `CFBundleVersion = 81`）。\n- **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/macos-v0.7.5"
-    },
-    {
-      "tag": "windows-v0.7.8",
-      "version": "0.7.8",
-      "platforms": [
-        "windows"
-      ],
-      "published_at": "2026-12-19T16:47:34Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "47dab65baeb2c30f2a00a5fc82fa8f27c0c28e2b",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:47:31Z -->\n\n# Marco Movie Windows x64 0.7.8\n\n发布日期：2026-12-19。应用版本 `0.7.8`（构建号 `85`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`windows-ota.json` + 官网代理直连），老版本（`≤ 0.7.7`）需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部本地配置与记录）；升级到 `0.7.8` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 在线更新通道切换至 `windows-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **TMDB 代理 / DoH、脱敏与防黑边优化**：\n  - 新增 Windows 系统代理自动解析（`WindowsSystemProxy`）与 Clash TUN Fake-IP 保护，修复无边框窗口下 `window_manager` 导致的左/右/下边缘黑边问题，并对日志/错误信息中的凭据与密钥做严格脱敏。\n- **播放器艺术片名水印与自定义目录**：\n  - 播放器新增艺术片名水印叠加层与持久化偏好（常显 / 自动淡出 / 关闭、位置与缩放）。\n  - 支持在设置中自定义缓存目录与下载目录（同步覆盖磁盘分块缓存、海报缓存、Hero 艺术图与下载服务）。\n- **多仓库片源与网盘凭据兼容增强**：\n  - 扩展 `CspRuleEngines`、`CmsParser`、`WoggNetdiskAdapter` 与 CatPaw 宿主凭据同步（支持多仓库 `config_center.json` / `tokenm.json` / `peizhi.json` 及 `ali_token` 自动同步，且不改动 `shared/catpaw/host.cjs` 跨端公共层）。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`47dab65b`](https://github.com/Pilipala9919/MarcoMovie/commit/47dab65baeb2c30f2a00a5fc82fa8f27c0c28e2b)\n- CI 全量验证记录：[Run #50510790474](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50510790474)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.8-windows-setup.exe` | 73323511 | `2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510` |\n| `MarcoMovie-0.7.8-windows-x64-setup.exe` | 73323511 | `2dfd4621e8ee567d9251731f93ef0c545f65795c2a9f68c92c1a2aadb6941510` |\n| `MarcoMovie-0.7.8-windows-x64.zip` | 104937489 | `63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284` |\n| `MarcoMovie-0.7.8-windows-x64-portable.zip` | 104937489 | `63c51490715e26ab0c14377010716e49b02dbf47bcb223fc5acf5022e1a7f284` |\n| `MarcoMovie-windows-v0.7.8-source.zip` | 66745195 | `90de4568cfa6b9f6c364c8e7d16cda69db85c8ba19d68cf6c050e08dbe27b5ac` |\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.8"
-    },
-    {
-      "tag": "ios-v0.8.19",
-      "version": "0.8.19",
-      "platforms": [
-        "ios"
-      ],
-      "published_at": "2026-12-19T16:08:15Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "5c89cab46f2c3f535d3c642f3275fc5e77f825fb",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:10:00Z -->\n\n# Marco Movie iOS / iPadOS 0.8.19（构建号 126）\n\n发布日期：2026-12-19。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`ios-ota.json` + 官网代理直连），老版本（`≤ 0.8.17`）需前往官网通过夸克或百度网盘手动覆盖安装（保留全部配置与收藏）；升级后自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 主要新增与优化\n\n- **片源自带弹幕原生读取与自动合并**：\n  - 完整支持站源播放响应与剧集元数据中自带的 `danmaku` / 弹幕接口地址自动识别、B 站 XML 与 JSON 多格式解析，并与弹弹play / 自定义弹幕源无缝合并展示，无需手动重复配置。\n- **修复「首页板块排序」对齐与按钮重叠问题**：\n  - 修复「首页板块排序」中「我的资源库」开关/按钮与右侧排序拖动手柄（`拉手`）重叠以及其余行控件错位的问题，统一各行垂直与水平对齐。\n- **包含 0.8.18 全部体验升级（未曾公开发布的阶段整合）**：\n  - 灵动丸 3D 连续贝塞尔跟手滑卡、收窄展开间距与增大整体扇形展开弧度。\n  - Liquid Glass 悬浮快捷搜索框（支持上拉手丝滑展开为完整搜索页）+ 固定源分组 & 单次单选/多选站源搜索。\n  - 播放器在线搜索字幕（ASSRT 射手网 / OpenSubtitles / 自定义字幕 API）与设置页 Keychain 安全配置入口。\n  - iPhone Duo 展开态竖屏顶栏对齐优化、饭太硬 / 放牛娃等主流站源播放兼容加固，以及本地文件选择上传修复。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.19-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：[`1f5a0b5d`](https://github.com/Pilipala9919/MarcoMovie/commit/1f5a0b5d7700c818b5bc5743e295dbde3a536824)\n- CI 全量验证记录：[Run #50505721722](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50505721722)（4/4 全部通过：离线护栏与 48 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa` | 66087456（iOS 15.0+ 主包，推荐） | `3c96505b91d83205a80d946b2ee0d622926d51ff382e95f4f056e9524a896f09` |\n| `MarcoMovie-0.8.19-ios-unsigned.ipa` | 66087456（iOS 15.0+ 主包，同字节兼容文件名） | `3c96505b91d83205a80d946b2ee0d622926d51ff382e95f4f056e9524a896f09` |\n| `MarcoMovie-0.8.19-ios14-unsigned.ipa` | 68629287（iOS 14.0+ 兼容包） | `16ecc07990b18a8e329ca198afe63a19c2e66d140fc3e724b8e61a3122b4813e` |\n| `MarcoMovie-ios-v0.8.19-source.zip` | 66718497 | `18ca7b19cd699aa7a425735b03a70e1c75ec135a59772205ac95833050b56f46` |\n\n> 发布目标主线提交：[`5c89cab4`](https://github.com/Pilipala9919/MarcoMovie/commit/5c89cab46f2c3f535d3c642f3275fc5e77f825fb)\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.19"
-    },
-    {
-      "tag": "harmonyos-v0.2.3",
-      "version": "0.2.3",
-      "platforms": [
-        "harmonyos"
-      ],
-      "published_at": "2026-12-19T16:08:14Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "1f5a0b5d7700c818b5bc5743e295dbde3a536824",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:08:13Z -->\n<!-- manual-only-ota -->\n\n# Marco Movie HarmonyOS NEXT 0.2.3\n\n发布日期：2026-12-19 · 构建号 `1000009` · 适用于 HarmonyOS NEXT API 12 及以上的 ARM64 手机、折叠屏、平板、二合一设备与智慧屏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`harmonyos-ota.json` + 官网代理直连），老版本（`≤ 0.2.2`）需前往官网通过夸克或百度网盘手动下载覆盖安装（保留全部本地配置与记录）；升级到 `0.2.3` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 本次更新\n\n- **切换全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `harmonyos-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **片源与网盘兼容同步增强**：\n  - 同步多仓库片源规则引擎（`CspRuleEngines` / `CmsParser` / `WoggNetdiskAdapter`）与网盘凭据解析增强，提升主流社区源兼容性。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`1f5a0b5d`](https://github.com/Pilipala9919/MarcoMovie/commit/1f5a0b5d7700c818b5bc5743e295dbde3a536824)\n- CI 全量验证记录：[Run #50505728636](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50505728636)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.2.3-harmonyos.hap` | 55633526 | `b885807a0a9f45bd6a9fbd163fd4e5f8abe510386980f27f6adcb3c9dbe57651` |\n| `MarcoMovie-0.2.3-harmonyos-universal.hap` | 55633526 | `b885807a0a9f45bd6a9fbd163fd4e5f8abe510386980f27f6adcb3c9dbe57651` |\n| `MarcoMovie-harmonyos-v0.2.3-source.zip` | 66755599 | `36f193bbdc8df5591d2a905cd3cfcd9d663b5c857974bdbf7bdc4e5abd9edbbf` |\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/harmonyos-v0.2.3"
-    },
-    {
-      "tag": "appletv-v0.2.2",
-      "version": "0.2.2",
-      "platforms": [
-        "appletv"
-      ],
-      "published_at": "2026-12-19T16:08:07Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "1f5a0b5d7700c818b5bc5743e295dbde3a536824",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-22T16:08:06Z -->\n\n# Marco Movie Apple TV 0.2.2\n\n发布日期：2026-12-19 · 构建号 `8` · 适用于 tvOS 16.0 及以上版本（`.ipa` 未签名包）。应用不内置任何影视资源。\n\n## 本次更新\n\n- **系统稳定性与运行体验维护**：\n  - 优化网络请求、状态展示与遥控器焦点交互稳定性，进一步提升 tvOS 大屏日常观影体验。\n- **工程与版本同步**：\n  - 同步 `flutter/edition-versions.json` 与 `tvos/RunnerProject` 版本号至 `0.2.2`（构建号 `8`），并通过全部 `MarcoTVCore` Swift 单元测试与 20 项片源一致性检查。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`1f5a0b5d`](https://github.com/Pilipala9919/MarcoMovie/commit/1f5a0b5d7700c818b5bc5743e295dbde3a536824)\n- CI 全量验证记录：[Run #50505726298](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50505726298)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.2.2-appletv-unsigned.ipa` | 4966252 | `98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e` |\n| `MarcoMovie-0.2.2-tvos-appletv-unsigned.ipa` | 4966252 | `98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e` |\n| `MarcoMovie-appletv-v0.2.2-source.zip` | 66737899 | `66a011da7e0785e706b935af826ae598db5d090ad50a73f2681725eb0f6dcd37` |\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/appletv-v0.2.2"
-    },
-    {
-      "tag": "ios-v0.8.18",
-      "version": "0.8.18",
-      "platforms": [
-        "ios"
-      ],
-      "published_at": "2026-12-19T05:02:20Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "a2029db8f07c6f40cb8e4ec25f586c1569795046",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n# Marco Movie iOS / iPadOS 0.8.18（构建号 125）\n\n发布日期：2026-12-19。\n\n## 主要新增与优化\n\n- **灵动丸 3D 切卡手感与展开扇形弧度全面优化**：\n  - 卡片滑动松手切到队尾改为连续 C² 三次贝塞尔 3D 轨道动画，按松手瞬时速度动态缩放回落时长，消除松手瞬间停顿与卡片层级 Z 轴穿插，支持连续快速滑卡无缝衔接。\n  - 灵动丸展开态卡片间距收窄为更紧凑的排布，并同步增大整体弧形展开角度与手势提示胶囊安全间距，视觉层次更舒展跟手。\n- **全新悬浮快捷搜索框与多维选源能力**：\n  - 单击搜索按钮弹出 Liquid Glass 液态玻璃悬浮搜索框，顶部自带上拉手（`拉手`），向上一拉即可丝滑展开为完整搜索页；支持横竖屏安全区防遮挡与 iPad 外接/悬浮键盘适配。\n  - 新增 **固定源分组**（支持增删改查，并与公开/私密空间数据隔离）与 **单次选源**（支持一键单源直搜、临时多选多个站源搜索，以及将临时组合一键存为固定分组），悬浮框与完整搜索页双端同步切换。\n- **新增在线搜索字幕功能与多站 API 配置入口**：\n  - 播放器字幕菜单新增 **「在线搜索字幕…」** 独立面板，支持 **ASSRT 射手网**、**OpenSubtitles**（选定字幕时才按需下载，避免浪费免费额度）及 **自定义字幕 API**，下载后直接加载至当前播放画面。\n  - 同步在播放器与 **「设置 → 弹幕与字幕 → 在线字幕站 API 配置」** 保留统一配置入口，密钥存放在系统 Keychain 并按私密空间隔离，同时加强重定向与内网地址安全校验及流式解压上限保护。\n- **修复 iPhone Duo 展开竖屏顶栏偏移、站源播放兼容与本地上传问题**：\n  - 修复 iPhone Duo 展开态竖屏时顶部导航栏与 Logo 按钮下移遮挡内容的问题，与系统状态栏（时间/Wi-Fi）自然对齐。\n  - 针对饭太硬、放牛娃等主流站源及夸克/网盘播放进一步加固兼容，修复特定场景下提示 `unrecognized file format` 或无法起播的问题，并修复选择本地文件后点击上传无响应的问题。\n- **应用内更新通道升级**：\n  - iOS / iPadOS 应用内更新通道切换至独立 OTA 清单（`updates/ios-ota.json`）；本次 `0.8.18` 从旧版升级请前往官网网盘手动覆盖安装（保留原有配置与收藏），升级到 `0.8.18` 后的后续版本将在官网首发同步支持应用内直接检测更新。\n\n## 下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.8.18-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.8.18-ios14-unsigned.ipa`。\n\n## 验证范围\n\n- CI 构建提交：[`bdccc071`](https://github.com/Pilipala9919/MarcoMovie/commit/bdccc071cb42984494527d264d44d561c4ef99b5)\n- CI 全量验证记录：[Run #50442987317](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50442987317)（4/4 全部通过：离线护栏与 32 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 安装包 SHA-256\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.8.18-ios-iphone-ipad-unsigned.ipa` | 65917081（iOS 15.0+ 主包，推荐） | `5f11757e2792554ffcf18dc3ccb6a01771592dee003d5bdffec5cfc8e8226fcf` |\n| `MarcoMovie-0.8.18-ios-unsigned.ipa` | 65917081（iOS 15.0+ 主包，同字节兼容文件名） | `5f11757e2792554ffcf18dc3ccb6a01771592dee003d5bdffec5cfc8e8226fcf` |\n| `MarcoMovie-0.8.18-ios14-unsigned.ipa` | 68456265（iOS 14.0+ 兼容包） | `1cf9fc1a5bd3ce51b3af2ddb7f425c8af39721135ed4cac1e27f9bcb7cb0a855` |\n| `MarcoMovie-ios-v0.8.18-source.zip` | 65650783 | `9cf9499685754de5c549fbdd4e71c3843441d4a91edd40c67075003ae08c96ab` |\n\n> 发布目标主线提交：[`a2029db8`](https://github.com/Pilipala9919/MarcoMovie/commit/a2029db8f07c6f40cb8e4ec25f586c1569795046)\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.18"
     },
     {
       "tag": "android-mobile-v0.7.34",

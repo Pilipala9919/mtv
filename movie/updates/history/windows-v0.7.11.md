@@ -1,0 +1,30 @@
+> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。
+
+<!-- publish-after: 2026-12-25T14:23:23Z -->
+
+# Marco Movie Windows x64 0.7.11
+
+发布日期：2026-12-22。应用版本 `0.7.11`（构建号 `88`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。
+
+## 核心更新
+
+- **修复 Windows 首页多个精选专题板块未正常显示的问题**：
+  - Windows 首页现完整接入「首页板块与排序」配置，正常展示并按顺序排布「最近在看」「光影风向标」「月度策划」「热播剧影榜」「灵感片单」「影业档案室」「口碑典藏馆」与「为你呈现（片源最新更新）」。
+  - 隐私空间保持严格隔离（解锁隐私空间时自动隐藏公开精选专题与公开观看历史），当前片源暂无首页推荐片单时仍可正常浏览已开启的专题板块。
+- **首页专题桌面端体验与排序设置完善**：
+  - 「设置 → 首页与排版 → 首页板块与排序」新增上下箭头调整展示顺序与「恢复默认排序与显示」，开关与排序变更即时同步至首页。
+  - 各专题板块与专题海报墙全面适配 Windows 温润陶瓷深/浅色主题、大字体缩放与宽屏多列网格（支持 `Esc` 键返回及入场动画防误触）；横向专题行支持鼠标悬停翻页箭头、拖拽与 `Shift + 滚轮` 横向滚动，普通垂直滚轮顺畅滚动首页不被拦截。
+  - 补全 Windows 详情页从精选专题进入时的「匹配已添加片源」状态提示、跨源聚合及无匹配资源引导卡片。
+
+## 验证记录与安装包 SHA-256
+
+- CI 构建提交：[`4bbaa38e`](https://github.com/Pilipala9919/MarcoMovie/commit/4bbaa38e60a6e2e85923975658ede79d4e802deb)
+- CI 全量验证记录：[Run #51075602066](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51075602066)
+
+| 文件 | 大小（字节） | SHA-256 |
+|---|---|---|
+| `MarcoMovie-0.7.11-windows-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |
+| `MarcoMovie-0.7.11-windows-x64-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |
+| `MarcoMovie-0.7.11-windows-x64.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |
+| `MarcoMovie-0.7.11-windows-x64-portable.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |
+| `MarcoMovie-windows-v0.7.11-source.zip` | 67260731 | `9c3c9eb2a6221b90a8a6ca439acc8f8d60f0beda4ccb64efb58be64a5669f34e` |
