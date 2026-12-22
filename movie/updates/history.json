@@ -2,6 +2,58 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "windows-v0.7.10",
+      "version": "0.7.10",
+      "platforms": [
+        "windows"
+      ],
+      "published_at": "2026-12-22T05:02:58Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "cb47818fd1b5faa3c1ff4ac2be662e5dc2fe97cc",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T05:02:57Z -->\n\n# Marco Movie Windows x64 0.7.10\n\n发布日期：2026-12-22。应用版本 `0.7.10`（构建号 `87`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 在 Windows 搜索页与全局 `Ctrl+F` 悬浮搜索条中同步新增「订阅源搜索」与「盘搜」双模式切换，并提供独立的「盘搜配置」管理弹窗，延续温润陶瓷与细磨砂毛玻璃桌面视觉风格。\n  - **支持 PanSou 与自定义盘搜接口**：支持配置一个或多个 PanSou（`/api/search`）服务实例、自定义网盘搜索接口及 JSON 批量配置导入，并支持常见网盘分享链接与提取码自动提取。\n  - **自动提取订阅源中的网盘搜索站点**：自动识别已导入订阅源中的网盘搜索站点并归类至盘搜渠道统一并发检索与结果去重，点击即可直接进入对应网盘剧集详情并播放。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`cb47818f`](https://github.com/Pilipala9919/MarcoMovie/commit/cb47818fd1b5faa3c1ff4ac2be662e5dc2fe97cc)\n- CI 全量验证记录：[Run #50973854496](https://github.com/Pilipala9919/MarcoMovie/actions/runs/50973854496)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.10-windows-setup.exe` | 73434646 | `cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca` |\n| `MarcoMovie-0.7.10-windows-x64-setup.exe` | 73434646 | `cc94e11d3b694d2a350ed4f0acedad60a3d9bb3fd9de38e2e5626c97bb4377ca` |\n| `MarcoMovie-0.7.10-windows-x64.zip` | 105085215 | `8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79` |\n| `MarcoMovie-0.7.10-windows-x64-portable.zip` | 105085215 | `8d192dc751dd263f34a0faac90d665e63c476053aa195463c322f1cc87043b79` |\n| `MarcoMovie-windows-v0.7.10-source.zip` | 67224909 | `82e541424576de630a4243338c5c1d9f718e63b55b7f6821d07941ed2e381c84` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.10"
+    },
+    {
+      "tag": "android-mobile-v0.7.39",
+      "version": "0.7.39",
+      "platforms": [
+        "android-mobile"
+      ],
+      "published_at": "2026-12-22T04:51:54Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "cb47818fd1b5faa3c1ff4ac2be662e5dc2fe97cc",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:39:53Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.39\n\n发布日期：2026-12-22 · 版本代码 `139` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 搜索页新增「订阅源搜索」与「盘搜」双模式切换，并在搜索页与设置页同步提供统一的「盘搜配置」管理入口，将普通影视站点检索与网盘资源检索清晰分离。\n  - **支持 PanSou 与自定义盘搜接口**：可自由配置多个 PanSou（`/api/search`）服务地址，也可新增自定义网盘搜索接口（支持 GET/POST 请求、JSON/HTML 抽取与常见网盘分享链接及提取码自动解析）。\n  - **自动提取订阅源中的盘搜站点**：自动识别已添加订阅源内的网盘搜索类站点并归类到盘搜结果中，去重聚合夸克、UC、百度、阿里云盘、115、123、天翼、移动等网盘资源，点击即可直达网盘详情与选集播放。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.39"
+    },
+    {
+      "tag": "android-tv-v0.7.31",
+      "version": "0.7.31",
+      "platforms": [
+        "android-tv"
+      ],
+      "published_at": "2026-12-22T04:46:26Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "cb47818fd1b5faa3c1ff4ac2be662e5dc2fe97cc",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:39:53Z -->\n\n# Marco Movie Android TV 0.7.31\n\n发布日期：2026-12-22 · 版本代码 `143` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全新微信扫码配置中心（持续在线 10 分区手机控制台）**：\n  - 将遥控器不便于精细操作的配置、排序、导入与管理全部整合进局域网微信/手机扫码控制台；关闭电视端二维码弹窗后服务仍保持前台在线，手机端可随时修改并实时同步至电视生效。\n  - 覆盖 10 大分区：导航栏显隐与顺序 / 首页频道管理、网盘优先与搜索排序 / PanSou / 自定义盘搜 / AList、弹幕服务（含 `danmu_api`）与屏蔽词、直播源上传与分组/频道排序、壁纸导入与备份导出/恢复、WebDAV 云同步与 Emby 连接、订阅源管理、站点启停与排序、源健康检测与缓存清理，以及全量偏好设置；同时内置会话令牌、隐私空间自动隔离、壁纸地址防内网探测与大文件流式导入保护。\n- **搜索全面升级为「订阅源搜索 / 盘搜」双模式**：\n  - 新增独立「盘搜」模式与「盘搜配置」中心，支持接入自建 PanSou（`/api/search`）服务、配置自定义网盘搜索接口，并自动从已添加的订阅源中提取归类网盘搜索站点（支持夸克、UC、百度、阿里、115、123、天翼、移动等常见网盘链接）。\n  - 优化从首页进入搜索页以及切换搜索模式、打开盘搜配置时的响应流畅度，彻底修复选中态样式残留与光标左移经过二维码入口后无法选中输入框的问题。\n- **弹幕引擎升级：原生兼容 `danmu_api` 与 2 万+ 超大弹幕稳定渲染**：\n  - 完整适配 `danmu_api` 的 `/{TOKEN}/api/v2` 接口路径、多平台后缀匹配清洗、4 段/5 段/16 进制弹幕格式与连通性自检。\n  - 改用零 DOM 流式 JSON/XML 弹幕解析器并将上限放宽至 32 MB / 10 万条，同时对超高密度时间窗实施全片均匀抽样，彻底解决单集弹幕超过 2 万条后不显示或后半段丢失的问题。\n- **MPV 电视端播放流畅度深度优化**：\n  - 常规 SDR / HDR10 / HLG 片源默认启用零拷贝 `mediacodec,mediacodec-copy` 硬解并收敛至轻量级 `vo=gpu`（`rgba8` 单通道渲染，杜比视界 Profile 5 独立保留 `vo=gpu-next`），结合关键帧快进、按倍速动态启停 `scaletempo` 以及 1080i/576i 隔行直播流自动切换解码策略，显著降低盒子播放丢帧与切台延迟。\n- **毛玻璃视觉升级、按钮防裁切与多处体验修复**：\n  - 全量弹窗升级为 iOS 质感深色细磨砂毛玻璃材质，并修复详情页换源弹窗左侧片源列表滚动时与上下区域重叠的问题。\n  - 全面排查并修复 20 余处页面与弹窗按钮获焦缩放时上下边缘被裁切的问题。\n  - 修复「我的」页面右侧竖线、首页点击剧集卡片卡顿数秒、系统输入法需多次点击才能拉起、无系统文件管理器时无法导入/导出备份或壁纸（新增内置文件浏览器与扫码传输兜底）、网盘中心初次进入卡死与排序焦点乱跳、播放结束返回首页后壁纸丢失，以及隐私空间按返回键直接退出应用（改为优先返回主空间）等问题。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.31"
+    },
+    {
+      "tag": "android-mobile-v0.7.38",
+      "version": "0.7.38",
+      "platforms": [
+        "android-mobile"
+      ],
+      "published_at": "2026-12-22T04:10:37Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "4aa8d9818dc1025e224657fc15eb06a3a944d00a",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:05:16Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.38\n\n发布日期：2026-12-22 · 版本代码 `138` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **安卓平板横屏详情页升级为左右双栏布局**：\n  - 保留首页 16:9 横屏舞台比例不变，在平板横屏详情页启用无重叠左右双栏布局：左栏顶部为精确 16:9 封面预览与就地切换的小窗播放器（支持窗口姿态与焦点变化时就地保活不重建 Surface），左栏下方依次展示剧集标题、元数据标签、评分条、播放入口、剧情简介及默认可见的演职员信息，并修复浅色日间模式下的文字与标签对比度；右栏独立滚动呈现换源、选集列表与常驻「下载」按钮。\n- **全面优化高帧率（50/60/120fps）资源倍速播放卡顿**：\n  - **Media3 硬解优化**：倍速播放未声明帧率的 HLS/TS 高帧流时主动拉升硬件解码器运行频率并按设备 `VideoCapabilities` 安全上限钳制，开启实时优先级与允许跳帧标志；当有效帧率超出屏幕刷新率时自动抽稀冗余中间帧缓解 SurfaceFlinger 队列反压，并放宽关键帧丢弃阈值以消除倍速卡顿跳帧循环。\n  - **MPV 内核优化**：高帧倍速期间自动切换 `framedrop=decoder+vo` 与 `vd-lavc-framedrop=nonref`（安全丢弃非参考 B 帧，回归常速自动复原），并使画面冻结看门狗感知倍速抽帧，避免误触发画布重建。\n- **显著提升多仓（7～8+ 订阅源）下的切页、小窗画中画与返回流畅度**：\n  - 预编译站点匹配正则并引入 `WeakHashMap` O(1) 站点查找索引，结合跨页共享的历史折叠缓存（`collapsedWatchHistory`），将数百多仓站点下的历史合并耗时从近秒级降至毫秒级。\n  - 编辑版与经典版底部导航切换「发现 / 我的」以及播放页进入小窗画中画或返回时改为就地增量刷新历史区（经典版同步复用 Tab 视图槽位），不再整页销毁重建；「我的」页历史列表改为单次权限快照 + 分片渐进渲染并缓存解码头像；多仓配置索引增加内存缓存与后台异步加载，消除播放/详情页主线程磁盘 I/O 与重复哈希阻塞。\n- **修复片单类型站点点击剧集提示「来源没有返回影片详情」**：\n  - 自动识别豆瓣 / 片单 / 榜单类站点、占位 `vod_id` 以及仅返回元数据无有效播放线路的详情响应，保留片单元数据（简介、演职员、海报与年份）并自动从当前订阅中的其他可播源并发匹配可用播放线路。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.38"
+    },
+    {
       "tag": "android-tv-v0.7.30",
       "version": "0.7.30",
       "platforms": [

@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.7.37",
-  "versionCode": 137,
+  "versionName": "0.7.39",
+  "versionCode": 139,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-24T09:29:38Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.37\n\n发布日期：2026-12-21 · 版本代码 `137` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复 `.js.md5` / CatPaw 脚本订阅读取与运行兼容问题**：\n  - **支持混淆打包的 CatPaw 脚本包识别**：增强 `CheckedScript.isBundle()` 线性扫描识别逻辑，兼容混淆后使用 `module['expor'+'ts']` 及 `{ start, stop }` 导出的大型 CatPaw 服务包（>2 MB 不再被误判为超限独立脚本），同时保持对普通 JS 爬虫与嵌套对象的严格区分。\n  - **兼容带 HTTP Basic 认证与外部 CDN/OSS 重定向的 `.js.md5` 订阅**：支持用户显式输入的带账号密码 HTTP/HTTPS 脚本校验订阅并保持凭据不落盘、不回显；拆分 `.md5` 校验文件与脚本主体跳转策略，允许经过 MD5 校验的脚本主体跨站跳转至外部 HTTP(S) CDN 下载，并在跨源跳转时强制剥离 `Authorization` 请求头、拦截注入凭据或非 HTTP(S) 协议；延长大文件下载超时并补齐 `HTTP 403` 的移动浏览器 UA 自动重试。\n  - **补齐 CatPaw 本机宿主 `/config` 回退与中文路径线路路由**：当 CatPaw 服务包 `GET /t4` 返回空对象（如 `HTTP 200 {}`）或无站点列表时自动回退读取 `/config` 与 `/full-config` 并保留附加配置项；对含中文字符的 `/spider/<key>/<ver>` 线路做规范化百分号编码与安全路由放行，同时强化路径遍历与管理接口的 403 隔离拦截。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.37-preview/MarcoMovie-0.7.37-mobile.apk",
-  "size": 103781021,
-  "sha256": "6f6a78a56d67f7a80b814dd7fff1b68a883f38fc8f598bbb3c907b9cde42f76c",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.37-mobile.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:39:53Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.39\n\n发布日期：2026-12-22 · 版本代码 `139` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 搜索页新增「订阅源搜索」与「盘搜」双模式切换，并在搜索页与设置页同步提供统一的「盘搜配置」管理入口，将普通影视站点检索与网盘资源检索清晰分离。\n  - **支持 PanSou 与自定义盘搜接口**：可自由配置多个 PanSou（`/api/search`）服务地址，也可新增自定义网盘搜索接口（支持 GET/POST 请求、JSON/HTML 抽取与常见网盘分享链接及提取码自动解析）。\n  - **自动提取订阅源中的盘搜站点**：自动识别已添加订阅源内的网盘搜索类站点并归类到盘搜结果中，去重聚合夸克、UC、百度、阿里云盘、115、123、天翼、移动等网盘资源，点击即可直达网盘详情与选集播放。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.39-preview/MarcoMovie-0.7.39-mobile.apk",
+  "size": 103821981,
+  "sha256": "6ccd10018a960319ccd5eb8c21750b098d6a0a605c0155582fc1297096b67d60",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.39-mobile.apk",
   "packages": {
-    "MarcoMovie-0.7.37-mobile.apk": {
-      "size": 103781021,
-      "sha256": "6f6a78a56d67f7a80b814dd7fff1b68a883f38fc8f598bbb3c907b9cde42f76c",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.37-mobile.apk"
+    "MarcoMovie-0.7.39-mobile.apk": {
+      "size": 103821981,
+      "sha256": "6ccd10018a960319ccd5eb8c21750b098d6a0a605c0155582fc1297096b67d60",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.39-mobile.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.37"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.39"
 }
