@@ -696,6 +696,57 @@ class IosDualOtaChannelTests(unittest.TestCase):
                 'https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.6-macos-desktop.zip',
             )
 
+    def test_macos_cutover_deadlock_multiple_drafts(self):
+        mac_card = (
+            '<div class="dl" data-platform="macos"><h3>macOS</h3>'
+            '<p class="card-meta"><span class="package-version">0.7.4</span> · 80.0 MB</p>'
+            '<a class="btn" href="https://pan.quark.cn/s/macfix">夸克下载</a>'
+            '<a href="https://github.com/Pilipala9919/MarcoMovie/releases/download/macos-v0.7.4/MarcoMovie-0.7.4-macos-desktop.zip.sha256">校验</a>'
+            '<code>SHA-256：' + '0' * 64 + '</code></div>'
+        )
+        (self.out / 'index.html').write_text(
+            self.page.replace('<section class="block"', mac_card + '<section class="block"'),
+            encoding='utf-8')
+        (self.out / 'updates/macos-ota.json').write_text(
+            json.dumps({'schema': 1, 'platform': 'macos', 'versionName': '0.7.4', 'packages': {}}),
+            encoding='utf-8')
+        def mac_rel(ver, draft, aid, body=None):
+            name = f'MarcoMovie-{ver}-macos-desktop.zip'
+            return {'tag_name': f'macos-v{ver}', 'draft': draft, 'prerelease': False,
+                    'created_at': '2026-12-19T00:00:00Z',
+                    'published_at': None if draft else '2026-12-22T00:00:00Z',
+                    'body': body or f'macOS {ver} notes',
+                    'assets': [{'name': name, 'state': 'uploaded', 'id': aid},
+                               {'name': name + '.sha256', 'state': 'uploaded', 'id': aid + 1}]}
+        def fake_mac_asset(rel, name, out):
+            ver = rel['tag_name'].split('-v', 1)[1]
+            return (f'https://github.com/{m.REPO}/releases/download/macos-v{ver}/{name}',
+                    84000000, ('a' if ver == '0.7.5' else 'b') * 64, None)
+        with patch.object(m, 'platform_asset', side_effect=fake_mac_asset), \
+             patch.object(m, 'fetch_stars', return_value=None):
+            # Cutover 0.7.5 + later 0.7.7 drafts, prev_ota still 0.7.4:
+            # Day-0 OTA straight to 0.7.7 instead of starving at baseline.
+            self.assertEqual(
+                m.sync(self.out, [mac_rel('0.7.5', True, 7501),
+                                  mac_rel('0.7.7', True, 7701)]),
+                {'macos': '0.7.7'})
+            ota = json.loads((self.out / 'updates/macos-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.7.7')
+            self.assertTrue(ota['staged'])
+            self.assertEqual(
+                ota['packages']['MarcoMovie-0.7.7-macos-desktop.zip']['github_asset_id'], 7701)
+            # manual-only marker still holds a later draft.
+            (self.out / 'updates/macos-ota.json').write_text(
+                json.dumps({'schema': 1, 'platform': 'macos', 'versionName': '0.7.4', 'packages': {}}),
+                encoding='utf-8')
+            self.assertEqual(
+                m.sync(self.out, [mac_rel('0.7.5', True, 7501),
+                                  mac_rel('0.7.7', True, 7701,
+                                          body='notes <!-- manual-only-ota -->')]),
+                {'macos': '0.7.7'})
+            ota = json.loads((self.out / 'updates/macos-ota.json').read_text(encoding='utf-8'))
+            self.assertEqual(ota['versionName'], '0.7.4')
+
 
 if __name__ == '__main__':
     unittest.main()

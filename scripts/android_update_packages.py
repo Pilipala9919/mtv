@@ -214,15 +214,25 @@ def plan(output, releases):
                     versions[platform] = version
                     cards[platform] = dict(size=feed['size'], sha256=feed['sha256'], url=feed['githubUrl'])
 
-                # Phase 1 (cutover): prev_ota is still at/below baseline -> wait for Day 3 publish.
-                # Phase 2 (subsequent releases): prev_ota > baseline -> Day-0 OTA immediately!
+                # Phase 1 applies ONLY to the cutover release itself: prev_ota
+                # at/below baseline AND no earlier post-cutover stable release
+                # exists. Checking prev_ota alone deadlocks when releases land
+                # faster than the 72h delay (0.7.35/36/37 all drafts, or 0.7.35
+                # published while 0.7.37 is the active draft): prev_ota stays at
+                # baseline forever and *-ota.json never advances. Any earlier
+                # stable version in (baseline, vtuple) means new-channel
+                # clients are already in the wild, so this release is Phase 2.
                 prev_ota_stable_path = output / ('updates/' + platform + '-ota.json')
                 prev_ota_ref = prev_ota
                 if prev_ota_ref is None and prev_ota_stable_path.exists():
                     prev_ota_ref = json.loads(prev_ota_stable_path.read_text(encoding='utf-8'))
+                earlier_post_cutover = any(
+                    baseline < c[0] < vtuple for c in stable_published + drafts)
                 past_cutover = (
-                    isinstance(prev_ota_ref, dict)
-                    and _version_tuple(prev_ota_ref['versionName']) > baseline
+                    (isinstance(prev_ota_ref, dict)
+                     and _version_tuple(prev_ota_ref['versionName']) > baseline)
+                    or (newest_published is not None and newest_published > baseline)
+                    or earlier_post_cutover
                 )
                 manual_only_marker = '<!-- manual-only-ota -->' in (release.get('body') or '')
                 ota_feed_now = (not is_staged) or (

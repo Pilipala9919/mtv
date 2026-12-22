@@ -798,13 +798,25 @@ def sync(output, releases=None):
             if not legacy_unchanged:
                 files[legacy_path] = (json.dumps(legacy_feed, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
-            # Phase 1 (cutover version): prev_ota is still at/below baseline, so
-            # *-ota.json waits for GitHub publication (manual-download-only release).
-            # Phase 2 (every subsequent release): prev_ota already passed baseline,
-            # so *-ota.json publishes immediately on Day 0 alongside cards/netdisks!
+            # Phase 1 applies ONLY to the cutover release itself. Checking
+            # prev_ota alone deadlocks when releases land faster than the
+            # 72h delay: the active draft keeps moving while prev_ota stays
+            # at baseline, so *-ota.json never advances. Any earlier stable
+            # release in (baseline, version) means new-channel clients are
+            # already in the wild, so this release is Phase 2 (Day-0 OTA).
             manual_only_marker = '<!-- manual-only-ota -->' in (release.get('body') or '')
+            earlier_post_cutover = False
+            for other in releases:
+                other_match = re.fullmatch(
+                    re.escape(platform) + r'-v(\d+\.\d+\.\d+)',
+                    other.get('tag_name', ''))
+                if other_match and not other.get('prerelease') and \
+                        baseline_ver < version_key(other_match[1]) < version_key(version):
+                    earlier_post_cutover = True
+                    break
             past_cutover = (
                 (prev_ota is not None and version_key(prev_ota['versionName']) > baseline_ver)
+                or earlier_post_cutover
                 or (platform == 'ios' and version_key(version) >= IOS_DAY0_OTA_MIN_VERSION)
             )
             ota_feed_now = (not staged) or (

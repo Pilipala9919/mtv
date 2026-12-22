@@ -219,6 +219,58 @@ class StagedAndroidTests(unittest.TestCase):
         self.assertEqual(legacy36['versionName'], '0.7.36')
         self.assertTrue(legacy36['manualDownloadOnly'])
 
+    def test_cutover_deadlock_multiple_drafts_and_manual_marker(self):
+        # Regression: releases landing faster than the 72h delay must not
+        # starve *-ota[-preview].json. Phase 1 is only the cutover release.
+        for edition, baseline, cutover, later in (
+                ('mobile', '0.7.34', '0.7.35', '0.7.37'),
+                ('tv', '0.7.25', '0.7.26', '0.7.30')):
+            platform = 'android-' + edition
+            (self.out / 'updates').mkdir(exist_ok=True)
+            for suffix in ('-ota.json', '-ota-preview.json'):
+                (self.out / ('updates/' + platform + suffix)).write_text(
+                    json.dumps({'versionName': baseline,
+                                'versionCode': int(baseline.replace('.', '')),
+                                'sha256': '0' * 64, 'size': 10, 'platform': platform}),
+                    encoding='utf-8')
+            def rel(version, draft, body='notes'):
+                r = self.release(edition, version, draft)
+                r['body'] = body
+                r['assets'][0]['id'] = int(version.replace('.', '')) * 10 + 1
+                return r
+            # 1) Only the cutover draft: Phase 1, ota feeds held.
+            files, _, _ = self.plan([rel(cutover, True)], edition=edition)
+            self.assertNotIn(f'updates/{platform}-ota.json', files)
+            self.assertNotIn(f'updates/{platform}-ota-preview.json', files)
+            # 2) Cutover + later drafts coexist, prev_ota still baseline:
+            #    Day-0 OTA straight to the later version.
+            files, versions, _ = self.plan(
+                [rel(cutover, True), rel(later, True)], edition=edition)
+            self.assertEqual(versions[platform], later)
+            for suffix in ('-ota.json', '-ota-preview.json'):
+                ota = json.loads(files['updates/' + platform + suffix])
+                self.assertEqual(ota['versionName'], later)
+                self.assertTrue(ota['staged'])
+                name = package_name(later, edition)
+                self.assertEqual(ota['packages'][name]['github_asset_id'],
+                                 int(later.replace('.', '')) * 10 + 1)
+                self.assertEqual(ota['url'],
+                                 'https://marcotv.wlj9919.top/movie/ota/' + name)
+            # 3) Cutover published + later draft, prev_ota still baseline:
+            #    no starvation, advances immediately.
+            files, _, _ = self.plan(
+                [rel(cutover, False), rel(later, True)], edition=edition)
+            ota = json.loads(files[f'updates/{platform}-ota.json'])
+            self.assertEqual(ota['versionName'], later)
+            self.assertTrue(ota['staged'])
+            # 4) manual-only marker still holds even past cutover.
+            files, _, _ = self.plan(
+                [rel(cutover, True),
+                 rel(later, True, body='notes <!-- manual-only-ota -->')],
+                edition=edition)
+            self.assertNotIn(f'updates/{platform}-ota.json', files)
+            self.assertNotIn(f'updates/{platform}-ota-preview.json', files)
+
 
 if __name__ == '__main__':
     unittest.main()
