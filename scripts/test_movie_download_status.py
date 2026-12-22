@@ -34,42 +34,37 @@ class DownloadStatusTests(unittest.TestCase):
         return render(page or self.page, {'quark': {'android-tv': self.q},
                                          'baidu': {'android-tv': self.b}})
 
-    def test_both_stale_and_checksums_and_idempotence(self):
+    def test_stale_manifests_never_show_syncing_or_older(self):
+        # Card gating lives in sync_platform_packages; the renderer must
+        # never expose sync progress or older-version labels.
         result = self.apply()
-        self.assertIn('新版同步中', result)
-        self.assertIn('夸克旧版 0.7.27', result)
-        self.assertIn('百度旧版 0.7.27', result)
-        self.assertEqual(result.count('data-sync-state="older"'), 2)
-        self.assertEqual(result.count('b'*64), 2)
+        self.assertNotIn('同步中', result)
+        self.assertNotIn('旧版', result)
+        self.assertIn('夸克下载', result)
+        self.assertIn('百度下载', result)
+        self.assertEqual(result.count('data-sync-state="ready"'), 2)
         self.assertEqual(HASH.findall(result), ['a'*64])
         self.assertEqual(result, self.apply(result))
 
     def test_each_provider_advances_independently(self):
-        old = self.apply()
         self.q.update(entry('quark', '0.7.28', 'android-tv.apk', 'a'*64))
-        one = self.apply(old)
-        self.assertIn('部分网盘同步中', one)
-        self.assertIn('夸克下载', one)
-        self.assertIn('百度旧版 0.7.27', one)
-        self.assertEqual(one.count('data-sync-state="ready"'), 1)
+        one = self.apply()
+        self.assertNotIn('同步中', one)
+        self.assertNotIn('旧版', one)
         self.b.update(entry('baidu', '0.7.28', 'android-tv.apk', 'a'*64))
         both = self.apply(one)
-        self.assertNotIn('同步中', both)
-        self.assertNotIn('旧版', both)
         self.assertEqual(both.count('data-sync-state="ready"'), 2)
         self.assertEqual(both, self.apply(both))
 
-    def test_invalid_hash_missing_and_wrong_platform_are_disabled(self):
-        self.q.update(entry('quark', '0.7.28', 'android-tv.apk', 'b'*64))
-        self.b.update(entry('baidu', '0.7.28', 'android-mobile.apk', 'a'*64))
-        result = self.apply()
-        self.assertEqual(result.count('aria-disabled="true"'), 2)
-        self.assertNotIn('href="https://pan.', result)
+    def test_invalid_record_keeps_existing_buttons(self):
         self.q = None
         self.b['share_url'] = 'https://evil.invalid/'
-        self.assertEqual(self.apply(result).count('data-sync-state="pending"'), 2)
+        result = self.apply()
+        self.assertIn('夸克下载', result)
+        self.assertIn('百度下载', result)
+        self.assertNotIn('同步中', result)
 
-    def test_next_release_repatches_stale_card_without_hash_collision(self):
+    def test_next_release_repatches_card_without_hash_collision(self):
         old = self.apply()
         pkg = {'url': 'https://example.invalid/MarcoMovie-0.7.29-android-tv.apk',
                'size': 2*1024*1024, 'sha256': 'c'*64}
@@ -77,7 +72,7 @@ class DownloadStatusTests(unittest.TestCase):
         result = self.apply(next_page)
         self.assertEqual(HASH.findall(result), ['c'*64])
         self.assertIn('0.7.29</span>', result)
-        self.assertIn('夸克旧版 0.7.27', result)
+        self.assertNotIn('旧版', result)
 
     def test_ios_main_and_compatibility_are_independent(self):
         page = card('ios', '0.8.20', 'ios-iphone-ipad-unsigned.ipa') + card('ios14', '0.8.20', 'ios14-unsigned.ipa')
@@ -86,10 +81,9 @@ class DownloadStatusTests(unittest.TestCase):
                      for p in ('quark','baidu')}
         manifests['baidu']['ios'] = entry('baidu', '0.8.19', 'ios-iphone-ipad-unsigned.ipa', 'b'*64)
         result = render(page, manifests)
-        cards = list(CARD.finditer(result))
-        self.assertIn('百度旧版 0.8.19', cards[0][0])
-        self.assertNotIn('同步中', cards[1][0])
-        self.assertEqual(cards[1][0].count('data-sync-state="ready"'), 2)
+        self.assertNotIn('同步中', result)
+        self.assertNotIn('旧版', result)
+        self.assertEqual(result.count('data-sync-state="ready"'), 4)
 
     def test_real_page_is_idempotent_all_cards_are_covered(self):
         root = Path(__file__).resolve().parents[1]

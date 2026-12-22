@@ -88,10 +88,10 @@
     "folder": "/MarcoMovie/iOS",
     "share_url": "https://pan.baidu.com/s/1rj7ew3mFNk-JewosYWb4Jw?pwd=ic9r",
     "code": "ic9r",
-    "file": "MarcoMovie-0.8.19-ios-iphone-ipad-unsigned.ipa",
-    "version": "0.8.19",
-    "sha256": "3c96505b91d83205a80d946b2ee0d622926d51ff382e95f4f056e9524a896f09",
-    "note_version": "0.8.19"
+    "file": "MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa",
+    "version": "0.8.20",
+    "sha256": "35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5",
+    "note_version": "0.8.20"
   },
   "harmonyos": {
     "folder": "/MarcoMovie/鸿蒙版",

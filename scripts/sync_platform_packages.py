@@ -543,19 +543,47 @@ def sync(output, releases=None):
         releases = json.loads(fetch(f'https://api.github.com/repos/{REPO}/releases?per_page=100', 4 * 1024 * 1024))
     from android_update_packages import plan as android_plan
     files, versions, android_cards = android_plan(output, releases)
-    quark_manifest = {}
-    quark_path = output.parent / 'scripts' / 'quark.json'
-    if quark_path.is_file():
-        try:
-            loaded = json.loads(quark_path.read_text(encoding='utf-8'))
-            if isinstance(loaded, dict):
-                quark_manifest = loaded
-        except (ValueError, OSError):
-            quark_manifest = {}
+    def load_manifest(name):
+        path = output.parent / 'scripts' / name
+        if path.is_file():
+            try:
+                loaded = json.loads(path.read_text(encoding='utf-8'))
+                if isinstance(loaded, dict):
+                    return loaded
+            except (ValueError, OSError):
+                pass
+        return {}
+    quark_manifest = load_manifest('quark.json')
+    baidu_manifest = load_manifest('baidu.json')
+
+    def netdisk_ready(q_key, package, version):
+        # The public card only advances to a new version once BOTH netdisk
+        # manifests confirm that exact package (version + sha256). The
+        # workflow runs this patcher again after the Quark/Baidu uploads,
+        # so a gated card moves on the second pass. Missing manifests or
+        # records (tests, brand-new platform) do not gate.
+        if not quark_manifest or not baidu_manifest:
+            return True
+        for manifest in (quark_manifest, baidu_manifest):
+            record = manifest.get(q_key)
+            if not isinstance(record, dict):
+                return True
+            if record.get('version') != version or record.get('sha256') != package['sha256']:
+                return False
+        return True
+
+    def gated_version(q_key, version):
+        record = quark_manifest.get(q_key) or {}
+        old = record.get('version')
+        return old if isinstance(old, str) else version
     for platform, package in android_cards.items():
         # The top download shortcuts point at permanent Quark share
         # links, which never change with a release, so there is nothing
         # to patch there; only the cards are versioned.
+        match = re.search(r'MarcoMovie-(\d+\.\d+\.\d+)-', package['url'])
+        if match and not netdisk_ready(platform, package, match[1]):
+            print(f'{platform} {match[1]}: card held until both netdisks confirm')
+            continue
         page = patch_card(page, platform + '.apk', package,
                           quark_url=(quark_manifest.get(platform) or {}).get('share_url'))
     warn_overdue_drafts(releases)
@@ -755,10 +783,15 @@ def sync(output, releases=None):
                         and all(prev_ota.get(k) == v for k, v in ota_optional_fields.items())
                     )
 
+            card_version = version
             for suffix, package, q_key in cards_to_patch:
-                page = patch_card(page, suffix, package,
-                                  quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
-            versions[platform] = version
+                if netdisk_ready(q_key, package, version):
+                    page = patch_card(page, suffix, package,
+                                      quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
+                else:
+                    print(f'{platform} {version}: card held until both netdisks confirm')
+                    card_version = gated_version(q_key, version)
+            versions[platform] = card_version
 
             # Legacy feed updates immediately (even while staged) so old clients
             # see the update prompt + manual-download notice without in-app download.
@@ -811,10 +844,15 @@ def sync(output, releases=None):
                 feed_unchanged = (previous['packages'] == packages
                                   and previous.get('notes') == feed['notes']
                                   and all(previous.get(k) == v for k, v in optional_fields.items()))
+        card_version = version
         for suffix, package, q_key in cards_to_patch:
-            page = patch_card(page, suffix, package,
-                              quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
-        versions[platform] = version
+            if netdisk_ready(q_key, package, version):
+                page = patch_card(page, suffix, package,
+                                  quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
+            else:
+                print(f'{platform} {version}: card held until both netdisks confirm')
+                card_version = gated_version(q_key, version)
+        versions[platform] = card_version
         if not feed_now:
             print(f'{platform} {version} staged: card updated, '
                   'in-app feed waits for publication')

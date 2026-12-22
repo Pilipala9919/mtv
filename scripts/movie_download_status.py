@@ -58,12 +58,12 @@ def provider_state(platform, provider, version, digest, record):
 
 
 def render(page, manifests):
-    """Keep both providers independent, with correctly labeled older hashes.
+    """Normalize provider buttons without exposing sync progress.
 
-    Existing modern cards are identified by their stable data-platform/status
-    anchors. Run after the normal version patcher, including on failed uploads.
-    A ready pair retains the existing free-get modal; mixed states expose buttons
-    separately, so a user can choose the provider/version without ambiguity.
+    The card version only advances once both netdisk manifests confirm the
+    new package (see sync_platform_packages), so the public page never shows
+    a syncing badge or an older-version button: both buttons always read
+    plain 夸克下载 / 百度下载 and merge into the free-get modal.
     """
     def patch(match):
         platform, card = match[1], match[0]
@@ -74,38 +74,26 @@ def render(page, manifests):
             raise ValueError('Missing version/hash on Movie card: ' + platform)
         version, digest = version_match[1], digest_match[1]
         card = OLD_CHECKS.sub('', card)
-        states, old_checks, buttons = [], [], []
+        buttons = []
         for provider, (label, _) in PROVIDERS.items():
             record = (manifests.get(provider) or {}).get(platform)
             state = provider_state(platform, provider, version, digest, record)
-            states.append(state)
-            if state == 'pending':
-                button = (f'<span class="btn btn-half sync-unavailable" data-provider="{provider}" '
-                          f'data-sync-state="pending" aria-disabled="true">{label}同步中</span>')
-            else:
-                link = html.escape(record['share_url'], quote=True)
-                label_text = label + '下载' if state == 'ready' else f'{label}旧版 {record["version"]}'
-                button = (f'<a class="btn btn-half" data-provider="{provider}" data-sync-state="{state}" '
-                          f'href="{link}" target="_blank" rel="noopener">{label_text}</a>')
-                if state == 'older':
-                    old_checks.append(f'<br>{label}旧版 {record["version"]} SHA-256（旧版）：'
-                                      f'<code>{record["sha256"]}</code>')
-            buttons.append(button)
-        # Replace the complete provider-control row, not checksum links. The
-        # initial template and our generated spans/anchors both fit this shape.
+            if state == 'pending' and not (isinstance(record, dict)
+                    and isinstance(record.get('share_url'), str)
+                    and re.fullmatch(PROVIDERS[provider][1], record['share_url'])):
+                # No usable permanent link on record: keep the page's
+                # existing button rather than disabling the download.
+                return STATUS.sub(lambda m: m[1] + m[2], card)
+            link = html.escape(record['share_url'], quote=True)
+            buttons.append(f'<a class="btn btn-half" data-provider="{provider}" '
+                           f'data-sync-state="ready" href="{link}" '
+                           f'target="_blank" rel="noopener">{label}下载</a>')
         provider_control = r'(?:<a\b[^>]*(?:href="https://pan\.(?:quark\.cn|baidu\.com)/s/[^"]+"|data-provider="(?:quark|baidu)")[^>]*>[^<]*</a>|<span\b[^>]*data-provider="(?:quark|baidu)"[^>]*>[^<]*</span>)'
         pair = re.compile(provider_control + r'\s*' + provider_control)
         card, count = pair.subn(lambda _: ' '.join(buttons), card)
         if count != 1:
             raise ValueError('Expected provider controls on Movie card: ' + platform)
-        status = '' if all(s == 'ready' for s in states) else (
-            '新版同步中' if 'ready' not in states else '部分网盘同步中')
-        card = STATUS.sub(lambda m: m[1] + status + m[2], card)
-        if old_checks:
-            # Alternate hashes deliberately do not use the primary card's
-            # "SHA-256：" marker, which the release patcher rewrites.
-            checks = ''.join(old_checks)
-            card = card.replace('</details>', '<span data-provider-checks="1">' + checks + '</span></details>', 1)
+        card = STATUS.sub(lambda m: m[1] + m[2], card)
         return card
     return CARD.sub(patch, page)
 
