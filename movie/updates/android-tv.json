@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-tv",
-  "versionName": "0.7.32",
-  "versionCode": 144,
+  "versionName": "0.7.33",
+  "versionCode": 145,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T11:48:21Z -->\n\n# Marco Movie Android TV 0.7.32\n\n发布日期：2026-12-22 · 版本代码 `144` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复电视端应用内更新点击「立即安装」无法调起安装器并误报提示的问题**：\n  - 修复更新安装 Intent 误走插件外部应用兜底流程，导致弹出「设备未安装插件请求的外部应用」错误提示的问题，同时隔离安装请求码，避免系统回传陈旧取消结果提前中断安装流。\n  - 为 Android 6.0（API 23）电视与盒子补齐外部缓存可读临时 APK 的 `file://` 安装路径，在 API 24+ 保持标准 `FileProvider` `content://` 授权并保留 `ACTION_INSTALL_PACKAGE` 兜底；若系统仍静默拦截安装器，则自动切换至 `PackageInstaller.Session` 会话式安装兜底，升级完成后自动清理临时 APK。\n  - 在电视端安装确认弹窗新增「保存到本机下载」备用按钮（默认焦点仍保留在「确认安装」），方便受限电视盒子导出本地手动安装。\n- **新增首页海报来源切换（自动拉取 / 从订阅源中拉取）**：\n  - 在电视端「设置 → 界面与首页」与手机扫码配置中心同步新增「首页海报来源」选项，支持在「自动拉取（默认）」与「从订阅源中拉取」之间随时切换。\n  - 选择「从订阅源中拉取」后，首页大海报自动从当前生效订阅源片库中提取展示并随换源/换分类实时更新，点击海报可直接进入对应片源详情页。\n- **手机扫码配置中心全面集成多仓排序、源编辑与线路排序/编辑**：\n  - 「多仓管理」分区新增触控拖拽排序手柄、`置顶 / 上移 / 下移` 按钮与顺序保存，新增可视化「编辑订阅源」弹窗（修改源名称与远程地址并即时校验拉取）以及单订阅源独立站点启停列表。\n  - 「源管理」分区新增分组筛选标签、支持按分组局部触控拖拽与按钮排序并一键恢复默认顺序、支持分页展开更多线路，并将线路编辑升级为完整可视化弹窗表单（支持修改名称、分组及快捷预设、API 地址、解析 playUrl、多行 ext、搜索开关及一键重置覆写）。\n  - 电视端多仓与线路管理入口新增直达对应扫码管理页签的快捷跳转，实现遥控器与手机端无缝协同维护。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.32-preview/MarcoMovie-0.7.32-preview.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:06:43Z -->\n\n# Marco Movie Android TV 0.7.33\n\n发布日期：2026-12-22 · 版本代码 `145` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **彻底修复开启弹幕时快进 / 缓冲导致弹幕卡住不动的问题**：\n  - 修复 Media3/ExoPlayer 在快进、跳转或播中网络缓冲进入 `STATE_BUFFERING` 后，弹幕渲染循环停止却因播放意图状态未变化而无法自动重启的根本缺陷。\n  - 新增 `MoviePlayer.onIsPlayingChanged` 实时播放态回调与缓冲结束 / 寻址完成直连通知，确保快进缓冲结束的第一帧即可零延迟恢复弹幕滚动；同步为 `DanmakuView` 增加渲染循环存活追踪与 350ms 丢帧自愈兜底，即使出现短于单次心跳的缓冲抖动、暂停状态下快进后恢复播放、倍速快进或连点快进风暴，弹幕也能持续流畅滚动。\n  - 修复快进结算后 `SmoothClock` 未重置及 `lastDanmuTvSeeking` 未及时复位导致旧位置二次覆盖目标弹幕窗口的竞态问题，并补充 10 项全链路对抗性回归测试。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.33-preview/MarcoMovie-0.7.33-preview.apk",
   "size": 60108732,
-  "sha256": "aaf00448194a9733ea404bf48548e564db716babb9d8761a8a3d9d4b45602675",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.32-preview.apk",
+  "sha256": "fad985e81d420a07aea19ef841f260d4b63d80419528a0342168ea9416b3cfde",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.33-preview.apk",
   "packages": {
-    "MarcoMovie-0.7.32-preview.apk": {
+    "MarcoMovie-0.7.33-preview.apk": {
       "size": 60108732,
-      "sha256": "aaf00448194a9733ea404bf48548e564db716babb9d8761a8a3d9d4b45602675",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.32-preview.apk"
+      "sha256": "fad985e81d420a07aea19ef841f260d4b63d80419528a0342168ea9416b3cfde",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.33-preview.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.32"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.33"
 }

@@ -2,6 +2,19 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "android-tv-v0.7.33",
+      "version": "0.7.33",
+      "platforms": [
+        "android-tv"
+      ],
+      "published_at": "2026-12-22T14:11:25Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "6ae847a7c11349beb11ce97992bd73a824783db5",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:06:43Z -->\n\n# Marco Movie Android TV 0.7.33\n\n发布日期：2026-12-22 · 版本代码 `145` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **彻底修复开启弹幕时快进 / 缓冲导致弹幕卡住不动的问题**：\n  - 修复 Media3/ExoPlayer 在快进、跳转或播中网络缓冲进入 `STATE_BUFFERING` 后，弹幕渲染循环停止却因播放意图状态未变化而无法自动重启的根本缺陷。\n  - 新增 `MoviePlayer.onIsPlayingChanged` 实时播放态回调与缓冲结束 / 寻址完成直连通知，确保快进缓冲结束的第一帧即可零延迟恢复弹幕滚动；同步为 `DanmakuView` 增加渲染循环存活追踪与 350ms 丢帧自愈兜底，即使出现短于单次心跳的缓冲抖动、暂停状态下快进后恢复播放、倍速快进或连点快进风暴，弹幕也能持续流畅滚动。\n  - 修复快进结算后 `SmoothClock` 未重置及 `lastDanmuTvSeeking` 未及时复位导致旧位置二次覆盖目标弹幕窗口的竞态问题，并补充 10 项全链路对抗性回归测试。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.33"
+    },
+    {
       "tag": "android-tv-v0.7.32",
       "version": "0.7.32",
       "platforms": [
