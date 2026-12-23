@@ -2,6 +2,45 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "android-lite-v0.5.13",
+      "version": "0.5.13",
+      "platforms": [
+        "android-lite"
+      ],
+      "published_at": "2026-12-23T02:24:09Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "f4c2f1afd887b9d5a51498bd0ea7697efdb10716",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:24:14Z -->\n\n# Marco Movie Android Lite 0.5.13\n\n发布日期：2026-12-19 · 版本代码 `63` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存，沿用正式签名可无缝覆盖升级）。应用不内置任何影视资源。\n\n## 更新内容\n\n- **系统兼容性与运行稳定性维护（API 14+ 兼容）**：\n  - 持续优化老旧 Android 4.0+ 设备的网络请求与版本提示稳定性，保持纯 API 14 编译兼容与极简内存占用，不影响老电视冷启动与日常观影体验。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-lite-v0.5.13"
+    },
+    {
+      "tag": "android-mobile-v0.7.35",
+      "version": "0.7.35",
+      "platforms": [
+        "android-mobile"
+      ],
+      "published_at": "2026-12-23T01:20:47Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.35\n\n发布日期：2026-12-19 · 版本代码 `135` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-mobile-ota.json` + 官网代理直连），老版本（`≤ 0.7.34`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.35` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-mobile-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **多仓库源兼容、8 项手机端新特性与 MPV `sync_file` FD 泄漏修复**：\n  - 多仓库网盘凭据同步（支持 `config_center.json` / `tokenm.json` / `peizhi.json` / `TVBox` 沙盒路径与夸克/UC/百度/阿里凭据隔离）、HLS 切片广告智能过滤、真实解码参数播放详情面板与防伪造规格徽章。\n  - 支持免密钥剧集自动刮削（TMDB / TVMaze）、WebDAV / 网盘 / AList 备份与还原、弹幕字体样式/字重/多色渐变预设、MPV & Media3 PGS 字幕位置与缩放精细调节。\n  - 新增 MPV `libplacebo` / Adreno `sync_file` FD 泄漏看门狗（`/proc/self/fd` 实时探测 + 非 DV5 自动降级 `vo=gpu` / DV5 VO 回收防紫屏）与 30 秒站点隔离自动恢复。\n- **DLNA 无线投屏全面重构与加固**：\n  - 重构 DLNA 设备发现、SOAP 协议兼容与本地媒体中继（`DlnaCastClient` / `LanCastMediaRelay`），显著提升不同品牌电视/盒子投屏成功率与安全性。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.35"
+    },
+    {
+      "tag": "android-tv-v0.7.26",
+      "version": "0.7.26",
+      "platforms": [
+        "android-tv"
+      ],
+      "published_at": "2026-12-23T01:20:46Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android TV 0.7.26\n\n发布日期：2026-12-19 · 版本代码 `138` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-tv-ota.json` + 官网代理直连），老版本（`≤ 0.7.25`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.26` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-tv-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **播放 / 搜索 / 详情大屏交互全面改版**：\n  - 新增真实解码参数播放详情弹窗（`TvPlaybackDetailsDialog` / `TvPlaybackTelemetry`）、播放器「更多」整合面板（`TvPlayerMoreSheet`）、单色高清规格徽章包（`TvMediaBadgePacks`）、详情页侧滑选源抽屉（`TvDetailSourceDrawer`）、跨源观看历史智能合并（`TvCrossSourceHistoryMerger`）、在线搜索联想（`TvOnlineSuggest`）与软解缩略图预览帧提取（`TvSoftwareFrameExtractor`）。\n  - 支持首页片库自动展开，并增强硬件解码能力探测（`TvHardwareCapability`）。\n- **蓝光 ISO / BDAV M2TS 播放与直播收藏加固**：\n  - 新增蓝光/DVD ISO 本地代理挂载与 BDAV M2TS 流提取（`BlurayIsoProxy` / `BdavM2tsExtractor`），并在退出时自动释放未活跃租约。\n  - 全面加固直播收藏分组步进、数字键换台清除收藏上下文与退回聚焦恢复，以及模态弹窗/二维码气泡期间遥控器防按键穿透。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.26"
+    },
+    {
       "tag": "android-tv-v0.7.34",
       "version": "0.7.34",
       "platforms": [
@@ -275,45 +314,6 @@
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.8.20"
     },
     {
-      "tag": "android-lite-v0.5.13",
-      "version": "0.5.13",
-      "platforms": [
-        "android-lite"
-      ],
-      "published_at": "2026-12-20T01:24:44Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "f4c2f1afd887b9d5a51498bd0ea7697efdb10716",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:24:14Z -->\n\n# Marco Movie Android Lite 0.5.13\n\n发布日期：2026-12-19 · 版本代码 `63` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存，沿用正式签名可无缝覆盖升级）。应用不内置任何影视资源。\n\n## 更新内容\n\n- **系统兼容性与运行稳定性维护（API 14+ 兼容）**：\n  - 持续优化老旧 Android 4.0+ 设备的网络请求与版本提示稳定性，保持纯 API 14 编译兼容与极简内存占用，不影响老电视冷启动与日常观影体验。\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-lite-v0.5.13"
-    },
-    {
-      "tag": "android-tv-v0.7.26",
-      "version": "0.7.26",
-      "platforms": [
-        "android-tv"
-      ],
-      "published_at": "2026-12-20T01:21:09Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android TV 0.7.26\n\n发布日期：2026-12-19 · 版本代码 `138` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-tv-ota.json` + 官网代理直连），老版本（`≤ 0.7.25`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.26` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-tv-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **播放 / 搜索 / 详情大屏交互全面改版**：\n  - 新增真实解码参数播放详情弹窗（`TvPlaybackDetailsDialog` / `TvPlaybackTelemetry`）、播放器「更多」整合面板（`TvPlayerMoreSheet`）、单色高清规格徽章包（`TvMediaBadgePacks`）、详情页侧滑选源抽屉（`TvDetailSourceDrawer`）、跨源观看历史智能合并（`TvCrossSourceHistoryMerger`）、在线搜索联想（`TvOnlineSuggest`）与软解缩略图预览帧提取（`TvSoftwareFrameExtractor`）。\n  - 支持首页片库自动展开，并增强硬件解码能力探测（`TvHardwareCapability`）。\n- **蓝光 ISO / BDAV M2TS 播放与直播收藏加固**：\n  - 新增蓝光/DVD ISO 本地代理挂载与 BDAV M2TS 流提取（`BlurayIsoProxy` / `BdavM2tsExtractor`），并在退出时自动释放未活跃租约。\n  - 全面加固直播收藏分组步进、数字键换台清除收藏上下文与退回聚焦恢复，以及模态弹窗/二维码气泡期间遥控器防按键穿透。\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.26"
-    },
-    {
-      "tag": "android-mobile-v0.7.35",
-      "version": "0.7.35",
-      "platforms": [
-        "android-mobile"
-      ],
-      "published_at": "2026-12-20T01:16:52Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "1254c63e5f52c6a499d774d1ea2dec63703432ac",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:13:40Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.35\n\n发布日期：2026-12-19 · 版本代码 `135` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n> **重要升级说明**：本次版本切换至全新在线更新通道（`android-mobile-ota.json` + 官网代理直连），老版本（`≤ 0.7.34`）会收到升级提示但需前往官网通过夸克或百度网盘手动下载覆盖安装；覆盖升级至 `0.7.35` 后，自下个版本起恢复应用内与官网网盘同步直连更新，GitHub Release 延迟 72 小时同步公开。\n\n## 核心更新\n\n- **全新双通道 OTA 升级架构**：\n  - 应用内更新通道切换至 `android-mobile-ota.json` 与 `/movie/ota/` 官网代理路线，兼容后续应用内与官网网盘同步发布。\n- **多仓库源兼容、8 项手机端新特性与 MPV `sync_file` FD 泄漏修复**：\n  - 多仓库网盘凭据同步（支持 `config_center.json` / `tokenm.json` / `peizhi.json` / `TVBox` 沙盒路径与夸克/UC/百度/阿里凭据隔离）、HLS 切片广告智能过滤、真实解码参数播放详情面板与防伪造规格徽章。\n  - 支持免密钥剧集自动刮削（TMDB / TVMaze）、WebDAV / 网盘 / AList 备份与还原、弹幕字体样式/字重/多色渐变预设、MPV & Media3 PGS 字幕位置与缩放精细调节。\n  - 新增 MPV `libplacebo` / Adreno `sync_file` FD 泄漏看门狗（`/proc/self/fd` 实时探测 + 非 DV5 自动降级 `vo=gpu` / DV5 VO 回收防紫屏）与 30 秒站点隔离自动恢复。\n- **DLNA 无线投屏全面重构与加固**：\n  - 重构 DLNA 设备发现、SOAP 协议兼容与本地媒体中继（`DlnaCastClient` / `LanCastMediaRelay`），显著提升不同品牌电视/盒子投屏成功率与安全性。\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.35"
-    },
-    {
       "tag": "android-mobile-v0.7.34",
       "version": "0.7.34",
       "platforms": [
@@ -325,19 +325,6 @@
       "target_commitish": "main",
       "notes": "﻿# Marco Movie Android 手机 / 平板 0.7.34\n\n适用于 Android 6 及以上，版本代码 134。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **修复播放页左上角剧集小标题与实际集数错位**：修正 `PlayerChrome` 构造时硬编码回落下标 `0`（导致任意未命中集号正则的剧集永远拼接第 1 集刮削小标题）及 `switchEpisode` 克隆对象无法命中 `indexOf` 的问题，新增 `resolveEpisodeIndexInLine(...)` 按引用、`activeEpisode` 回退、唯一 URL、唯一原名顺序精确解析（并隔离跨片旧线路与重名歧义，`switchEpisode` 严防匹配到上一集）。\n- **增强常见网盘与资源命名的集号识别与标题净化**：在 `EpisodeNameCleaner` 中抽离共享的右锚定技术尾标剥离与 `extractTrailingEpisodeNumber(...)`，支持紧跟中文字符的 2–3 位集号（如 `[LIBVIO]求婚大作战日版02`、`日版11`）、技术尾标与压制组后缀（如 `太阳的后裔.02.1080p.AAC.HD-GROUP.mp4`、`太阳的后裔02.HD1080P.中韩双字.mp4`）、方括号集号（如 `[02][1080P]`）及前置画质词（如 `狂飙 4K 02.mp4`），同时严格排除 `SP`/花絮/预告、4 位年份、精确剧名（如 `速度与激情10`）、单项续集（如 `沙丘2`）与 `H.265`；`clean(...)` 先剥离尾标再归一化纯数字，避免左上角出现生硬的 `02` 或长文件名回退为 `第 1 集`。\n- **同步修复选集抽屉偏移与片头片尾跳过集号回退**：`PlaybackControls.formatEpisodePickerLabel` 同步应用 `boundWork` 的 `offset` 并传入 `video.title`，与刮削小标题保持一致；`MobilePlayerOverlay` 片头片尾跳过集号回退改为复用 `PlayerChrome.resolveEpisodeIndexInLine(...)`。\n\n---\n\n### 同时包含 0.7.33（未单独上架，已直接并入 0.7.34）的全部修复与改进\n\n适用于 Android 6 及以上，版本代码 133。沿用正式签名，可覆盖升级此前的手机版并保留本地配置与收藏；本次更新仅面向 Android 手机和平板，不更改电视端或其他平台。\n\n- **电视直播多线路卡顿自动换源与自定义超时**：新增「卡顿自动换源超时」配置项（支持自定义 `2–60 秒` 或关闭，默认 `5 秒`），可在设置页、全屏直播线路面板及直播小窗线路面板快捷调整；移除原先仅尝试前 3 条线路的限制，升级为全线路循环去重轮询，覆盖建连超时、播中缓冲卡顿（同步支持 Media3、MPV `paused-for-cache` 与系统播放器 `OnInfo` 缓冲回调）及异常断流自动切换。\n- **电视直播小窗返回桌面自动系统画中画（PiP）**：在「直播」标签页小窗播放时返回手机桌面，可自动进入系统画中画悬浮窗播放（适配 Android 8–11 `onUserLeaveHint` 与 Android 12+ 自动 PiP、瞬时缓冲态保活及后台播放偏好），进入 PiP 时自动铺满纯黑无圆角画面并清除横屏挖孔边距，返回应用后无损还原原界面与画面比例。\n- **剧集详情页剧名防错乱与非影视源过滤**：详情竞速自动剔除酷我/酷狗/QQ音乐 MV、斗鱼/虎牙/B 站直播间、电台听书等非影视爬虫，完善双向续集序号校验、年份片名识别、同系列冒号副标题前缀校验及播后一致性校验，防止 MV 歌名、游戏直播间、解说标题或原始线路文件名（如 `视频2`、`.mkv` 标签）覆写正确剧名。\n- **MPV 长时间播放缓存视频画面卡死排查与修复**：打通 `TextureView` 真实帧呈现计数与 API 23+ 窗口可见性同步，`VideoFreezeWatchdog` 可精准捕获 `estimated-vf-fps` 滞留与零延迟帧下的真实画面停滞，同时排除后台熄屏、封面静图及 `framedrop=vo` 正常降帧误报；恢复阶段自动执行关键帧重同步，关闭自动切核时亦支持 MPV 原地单步降级 `hwdec` 续播。\n- **安卓平板首页卡片自适应宽度填满**：横屏平板与大折叠屏下，「热门分类片单」「影业档案室」「口碑典藏馆」「近期热榜策划」根据实际有效舞台宽度（扣除侧边栏与挖孔边距）与系统字体缩放自动等宽填满整行，消除右侧大面积留白并拓宽影业卡片片数显示区，同时防止稀疏卡片过度拉伸并在旋转或分屏缩放时实时重排。\n- **MPV / 在线 / 本地外挂字幕全面修复**：修正 `MpvPlayer` 未设置 `config=yes` 与 `load-scripts=no` 导致 `libmpv` 清空 `config-dir` 无法加载 `subfont.ttf` 的根本原因，扩展全厂商 CJK 字体动态扫描（过滤拉丁字体与 `CarroisGothicSC`）并同步 `sub-font` 及轨列表回调；在线外挂字幕统一复用本地字幕暂存管线（GBK/Big5/UTF-16 转 UTF-8、ZIP 解包、6MB 越界保护与 SRT 时间戳补零规范化，兼容 AI 双语翻译）；外挂字幕持久化回写剧集并在 Media3 切核时优先挂载，同时为详情页内联播放器补齐 `SubtitleOverlayView` 绑定与底栏避让。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.34"
-    },
-    {
-      "tag": "android-tv-v0.7.25",
-      "version": "0.7.25",
-      "platforms": [
-        "android-tv"
-      ],
-      "published_at": "2026-12-18T17:00:38Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "befe06c1a4eefa73c53544779063b7f69a0b767d",
-      "notes": "> 国内下载请去官网 https://marco.pilipala9919.com/movie/ （夸克 / 百度网盘，完全免费；收费的都是二开冒充，请勿付费）。GitHub 只放源码与校验文件。\n<!-- publish-after: 2026-12-21T17:00:00Z -->\n\n# Marco Movie Android TV 0.7.25\n\n版本代码 137，适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n### Android 9 / 低内存电视点击播放防闪退加固\n- **修复 Android 8–10 点击播放底层崩溃风险**：将 Media3 `MediaCodec` 异步入队限制恢复至官方默认的 Android 12+（API 31+），避免 Android 8–10 联发科/瑞昱等电视芯片 OMX 硬件解码在异步回调线程中触发底层崩溃；修复 `VideoOutput.readEpisodePicture()` 遗漏 TV `SurfaceView` `PixelCopy` 守卫的问题。\n- **消除默认内核进播前多余原生库加载与内存峰值**：修正 `MpvPlayer.isAvailable()` 短路顺序，使用默认 Media3 内核（`engine=0`）点击播放时不再于主线程提前加载 40+ MiB `libmpv`/`libavcodec` 动态库；将进播前缓存清理分级覆盖至 192 MB / 256 MB 堆上限电视，收敛 192 MB 机型 ExoPlayer 缓冲上限至 24 MiB / 20 秒，并提前释放详情退场与首次导览的 `LAYER_TYPE_HARDWARE` 离屏图层。\n- **补齐 Android 6–10 崩溃诊断留痕与 OOM 兜底**：为无系统 `ApplicationExitInfo` 的 Android 6–10 设备新增隐私空间隔离、按 PID 隔离的 `PLAYER_OPENING` 轻量阶段埋点与 OOM 精简写盘兜底，正常返回/失败/切后台自动清理无误报。\n\n### 首页大屏流畅度全面优化\n- **首页横移、跨屏与顶部 Hero 切换提速**：优化 `ImageLoader` 低内存线程池与解码预算、消除 Hero 重复解码与终帧丢失、修正减速插值提前结束问题，并错峰执行顶部 Hero 切换文字动画与背景交叉淡入，显著降低连续遥控器移动与跨屏滚动掉帧率。\n- **冷启动与推荐补图稳定性提升**：串行化冷启动后台任务并避免滚动中触发整页重载，恢复推荐海报加载失败后 10 秒重新聚焦重试机制。\n\n### 直播多线路合并与自动直达续播\n- **单源同名多线路合并与独立开关**：新增单源同名频道自动合并多线路开关（含混合分辨率与隔行/逐行标注识别，保留原有跨源智能聚合开关，两者独立工作），直播设置与系统设置提供统一入口；修复同 URL 不同请求头/播放器/DRM/回看参数被错误去重的问题，并实现逐线路回看天数校验与手选线路独立记忆。\n- **自动直达上次播放频道与收藏连续性**：完善「点击直播自动进入上次成功播放频道」开关，仅在确认出画成功后写回记录，从播放器返回列表不再重复自动起播，严格校验频道身份杜绝误播，并修复合并开关切换、线路重排与增删时的收藏连续性及 2000 频道查找性能。\n\n### 搜索联想、历史续播与 Emby 体验升级\n- **离线影视首拼联想与 4×4 选源网格**：扩充独立影视片名词库并采用预构建首拼索引，冷启动/断网即可支持完整首拼优先联想与数字首拼自动提交；新增 4×4 选源网格与卡片来源标识，完整修复退出播放后搜索选源栏消失与状态丢失的问题。\n- **Emby 多版本切换与手机一键扫码配置**：支持 Emby 剧集多分辨率/多格式/多音轨版本自由选择、缺失集数跨线路严格按服务端原始 `ItemId` 顺序连播与跨季历史匹配；新增电视专用 Emby 配置界面，默认提供短时一次性手机扫码全字段配置（支持粘贴完整地址自动解析协议/端口/路径，凭据不入二维码与明文日志）并保留完整遥控器手动填写。\n- **观看历史旧缓存修复与冷启提速**：详情缓存记录真实网络获取时间，杜绝焦点预取把过期磁盘缓存误标为新鲜数据；历史续播优先直连上次播放来源并安全复用已初始化引擎，显著缩短历史记录首次打开耗时。\n\n### 夸克网盘与双栈 HTTPS / DoH 网络加固\n- **夸克登录凭据严格配对与跨重开复用**：统一单条账号记录的网页 Cookie 与移动端票据配对、隔离跨来源/跨请求失效判定与延迟弹窗来源，消除并发锁序死锁与有效授权期内的重复扫码。\n- **双栈 HTTPS / DoH 保真 SNI 握手**：通过 OkHttp 自定义 `Dns` 保留原始域名与端口进行双栈连接和 IPv6 回退，彻底解决 Android 9 电视 IP 直连丢失 TLS SNI 的问题，全程保持严格证书链与域名校验并补充脱敏网络错误分类。\n\n### 校验信息\n- 提交：befe06c1a4eefa73c53544779063b7f69a0b767d\n- MarcoMovie-0.7.25-android-tv.apk（59,198,930 B）：a1825a02b983cd9037796e5dd603cef29b0e78bbc649b84efc3204b68f7230fd\n- MarcoMovie-0.7.25-android-tv.apk.idsig（468,390 B）：912ea743f4c3371345e176a679beab2ca2fbdd48f8543b97b1b37deae765ff57\n- MarcoMovie-0.7.25-preview.apk（59,198,930 B）：a1825a02b983cd9037796e5dd603cef29b0e78bbc649b84efc3204b68f7230fd\n- MarcoMovie-android-tv-v0.7.25-source.zip（65,609,087 B）：78d6dccbf165c41926c04ea2198e516c48c75f2c3a99a3c7762925fae54ad9bb\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.25"
     },
     {
       "tag": "ios-v0.8.17",
