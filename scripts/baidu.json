@@ -3,10 +3,10 @@
     "folder": "/MarcoMovie/iOS14",
     "share_url": "https://pan.baidu.com/s/1HqDyU3IJ1nIqNOLYTOFZgQ?pwd=4fe8",
     "code": "4fe8",
-    "file": "MarcoMovie-0.8.20-ios14-unsigned.ipa",
-    "version": "0.8.20",
-    "sha256": "9dff922f6e1b78539c9082bb0fa5d63d57b723846ab07ae782e89ba3ca63b426",
-    "note_version": "0.8.20"
+    "file": "MarcoMovie-0.9.0-ios14-unsigned.ipa",
+    "version": "0.9.0",
+    "sha256": "262b269c09d1c2f23c6d2d77fd65f829ae9d2f38dec5dcc6cad7cad891f04475",
+    "note_version": "0.9.0"
   },
   "wp-pet-panda": {
     "folder": "/MarcoTV/壁纸-熊猫",
@@ -70,10 +70,10 @@
     "folder": "/MarcoMovie/电视版",
     "share_url": "https://pan.baidu.com/s/1-QoTi6SB6kgROyUp4uKk2g?pwd=5dc7",
     "code": "5dc7",
-    "file": "MarcoMovie-0.7.36-android-tv.apk",
-    "version": "0.7.36",
-    "sha256": "48e2b779b058fbcfaa0442bb70ee0ad5cbf50bf0eed0e2a04e10eedd530728f6",
-    "note_version": "0.7.36"
+    "file": "MarcoMovie-0.7.37-android-tv.apk",
+    "version": "0.7.37",
+    "sha256": "4841ece2de347f51ff4c577aa092351549c4021fe6efd81549bfc92cf14f7ed5",
+    "note_version": "0.7.37"
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
@@ -88,10 +88,10 @@
     "folder": "/MarcoMovie/iOS",
     "share_url": "https://pan.baidu.com/s/1rj7ew3mFNk-JewosYWb4Jw?pwd=ic9r",
     "code": "ic9r",
-    "file": "MarcoMovie-0.8.20-ios-iphone-ipad-unsigned.ipa",
-    "version": "0.8.20",
-    "sha256": "35dc44af2285f1064ea4013bbf05ae806a35d54c26fb0e467f29af42de448da5",
-    "note_version": "0.8.20"
+    "file": "MarcoMovie-0.9.0-ios-iphone-ipad-unsigned.ipa",
+    "version": "0.9.0",
+    "sha256": "b3d2871d7d319435db02ebe744cf82d8842a04372ec4f421d54e6769fcf9a775",
+    "note_version": "0.9.0"
   },
   "harmonyos": {
     "folder": "/MarcoMovie/鸿蒙版",
