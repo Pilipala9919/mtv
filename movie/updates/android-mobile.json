@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.7.39",
-  "versionCode": 139,
+  "versionName": "0.7.40",
+  "versionCode": 140,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T04:39:53Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.39\n\n发布日期：2026-12-22 · 版本代码 `139` · 适用于 Android 6.0 及以上的手机与平板（`armeabi-v7a` + `arm64-v8a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全局搜索升级为「订阅源搜索 / 盘搜」双模式**：\n  - 搜索页新增「订阅源搜索」与「盘搜」双模式切换，并在搜索页与设置页同步提供统一的「盘搜配置」管理入口，将普通影视站点检索与网盘资源检索清晰分离。\n  - **支持 PanSou 与自定义盘搜接口**：可自由配置多个 PanSou（`/api/search`）服务地址，也可新增自定义网盘搜索接口（支持 GET/POST 请求、JSON/HTML 抽取与常见网盘分享链接及提取码自动解析）。\n  - **自动提取订阅源中的盘搜站点**：自动识别已添加订阅源内的网盘搜索类站点并归类到盘搜结果中，去重聚合夸克、UC、百度、阿里云盘、115、123、天翼、移动等网盘资源，点击即可直达网盘详情与选集播放。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.39-preview/MarcoMovie-0.7.39-mobile.apk",
-  "size": 103821981,
-  "sha256": "6ccd10018a960319ccd5eb8c21750b098d6a0a605c0155582fc1297096b67d60",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.39-mobile.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ 。应用免费，支持覆盖升级。\n\n<!-- publish-after: 2026-12-26T09:50:20Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.40\n\n2026 年 12 月 23 日发布，版本代码 `140`。适用于 Android 6.0 及以上手机和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 搜索与界面\n\n- 重新排布搜索栏、订阅源搜索、盘搜和筛选入口，按可用宽度调整布局。缩小按钮的视觉高度，同时保留触控空间。\n- 统一常用按钮、底部弹窗和灵动丸的圆角、间距与明暗层次。移除小窗播放页剧名背后的深色遮罩，让海报自然衔接。\n\n## 网盘播放\n\n- 修复部分百度网盘分享在已登录时仍提示扫码超时或加载超时的问题。可用时直接在应用内播放原文件，优化起播、拖动进度和续播。\n- UC 优先核验原文件，过滤占位视频和短片预览。只能转码时优先播放当前授权可用的最高清晰度，能读取原文件分辨率时一并显示。普通账号可能仅有标清权限，转存不会提升账号权益。\n- 改进夸克及其他网盘分享的文件识别和选集匹配。支持直连时优先免转存播放，实际可用性取决于网盘授权和分享状态。\n- 对支持转存的资源，无法直连时可确认转存本集再播放。默认播完后清理本次新转存的文件，可在转存前关闭。中途退出、文件不匹配或账号变化时不会自动删除，已有文件和选择保留的文件不受影响。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.7.40-preview/MarcoMovie-0.7.40-mobile.apk",
+  "size": 103924490,
+  "sha256": "1c838eead617027a0a1d31ca212be95809d2a3b1361acc799f5702eb87c91ee0",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.40-mobile.apk",
   "packages": {
-    "MarcoMovie-0.7.39-mobile.apk": {
-      "size": 103821981,
-      "sha256": "6ccd10018a960319ccd5eb8c21750b098d6a0a605c0155582fc1297096b67d60",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.39-mobile.apk"
+    "MarcoMovie-0.7.40-mobile.apk": {
+      "size": 103924490,
+      "sha256": "1c838eead617027a0a1d31ca212be95809d2a3b1361acc799f5702eb87c91ee0",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.7.40-mobile.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.39"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.40"
 }
