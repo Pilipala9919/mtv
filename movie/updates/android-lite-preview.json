@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "platform": "android-lite",
-  "versionName": "0.5.13",
-  "versionCode": 63,
+  "versionName": "0.5.14",
+  "versionCode": 64,
   "minSdk": 14,
   "prerelease": false,
-  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-23T01:24:14Z -->\n\n# Marco Movie Android Lite 0.5.13\n\n发布日期：2026-12-19 · 版本代码 `63` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的超轻量单 DEX 独立版本（包名 `com.pilipala.marcomovie.lite`，可与正式版共存，沿用正式签名可无缝覆盖升级）。应用不内置任何影视资源。\n\n## 更新内容\n\n- **系统兼容性与运行稳定性维护（API 14+ 兼容）**：\n  - 持续优化老旧 Android 4.0+ 设备的网络请求与版本提示稳定性，保持纯 API 14 编译兼容与极简内存占用，不影响老电视冷启动与日常观影体验。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-lite-v0.5.13/MarcoMovie-0.5.13-android-lite.apk",
-  "size": 1823904,
-  "sha256": "01c0e4374e269a9c8b06ce0d6d6b73bd7f39e3100dd5abeb90ccb10843c2e8a4",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.5.13-android-lite.apk",
+  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-27T05:06:51Z -->\n\n# Marco Movie Android Lite 0.5.14\n\n版本代码 `64` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的独立轻量版。包名不变，不内置任何影视资源。\n\n## 更新内容\n\n- 加固本地媒体代理与会话隔离，防止未授权请求进入插件回调。\n- 优化代理关闭时的连接回收及播放列表路由稳定性。\n- 保持旧系统编译兼容；依赖非标准、未授权的插件回调可能需要插件方适配。\n\n请通过官方渠道获取应用，核对安装包校验值与原正式签名。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/android-lite-v0.5.14/MarcoMovie-0.5.14-android-lite.apk",
+  "size": 1832096,
+  "sha256": "27b368ce25f2b87a4c9438aa317ec66f5b131e703a461bd0123a0d47155d9626",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.5.14-android-lite.apk",
   "packages": {
-    "MarcoMovie-0.5.13-android-lite.apk": {
-      "size": 1823904,
-      "sha256": "01c0e4374e269a9c8b06ce0d6d6b73bd7f39e3100dd5abeb90ccb10843c2e8a4",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.5.13-android-lite.apk"
+    "MarcoMovie-0.5.14-android-lite.apk": {
+      "size": 1832096,
+      "sha256": "27b368ce25f2b87a4c9438aa317ec66f5b131e703a461bd0123a0d47155d9626",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.5.14-android-lite.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-lite-v0.5.13"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-lite-v0.5.14"
 }
