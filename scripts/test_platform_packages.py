@@ -747,6 +747,30 @@ class IosDualOtaChannelTests(unittest.TestCase):
             ota = json.loads((self.out / 'updates/macos-ota.json').read_text(encoding='utf-8'))
             self.assertEqual(ota['versionName'], '0.7.4')
 
+    def test_delayed_publish_does_not_jump_changelog_top(self):
+        # 0.7.27 draft created Dec 20, published 72h later on Dec 23,
+        # after 0.7.37 already shipped: it must stay dated/sorted by
+        # creation, not resurface above the newer version.
+        def rel(tag, created, published, draft=False):
+            return {'tag_name': tag, 'draft': draft, 'prerelease': False,
+                    'created_at': created, 'published_at': published,
+                    'body': 'notes ' + tag,
+                    'assets': [{'name': 'MarcoMovie-' + tag.split('-v')[1] + '-android-tv.apk'}]}
+        out = Path(self.temp.name) / 'movie'
+        (out / 'updates').mkdir(parents=True, exist_ok=True)
+        (out / 'updates/history.json').write_text(json.dumps({'schema': 1, 'releases': [
+            {'tag': 'android-tv-v0.7.27', 'version': '0.7.27',
+             'platforms': ['android-tv'], 'published_at': '2026-12-23T16:21:59Z',
+             'prerelease': False, 'draft': False, 'notes': 'old',
+             'release_url': 'https://example.invalid'}]}), encoding='utf-8')
+        records, _ = m.release_history(out, [
+            rel('android-tv-v0.7.37', '2026-12-23T14:11:02Z', None, draft=True),
+            rel('android-tv-v0.7.27', '2026-12-20T16:21:59Z', '2026-12-23T16:21:59Z'),
+        ])
+        self.assertEqual([r['tag'] for r in records],
+                         ['android-tv-v0.7.37', 'android-tv-v0.7.27'])
+        self.assertEqual(records[1]['published_at'], '2026-12-20T16:21:59Z')
+
 
 if __name__ == '__main__':
     unittest.main()

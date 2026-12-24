@@ -76,9 +76,11 @@ def note_record(release):
     """Keep the published text verbatim; filenames/tags establish platform scope.
 
     A staged draft (72-hour official-site-first window) also records
-    its notes, dated by creation; publishing later overwrites the
-    same tag with the real published_at. Only platform-tagged stable
-    drafts count -- test/unified/preview drafts stay invisible.
+    its notes. Entries are always dated by creation (the site-first
+    release moment), never by the delayed GitHub published_at:
+    otherwise an old version publishing 72h late jumps to the top of
+    the changelog above much newer versions. Only platform-tagged
+    stable drafts count -- test/unified/preview drafts stay invisible.
     """
     tag = release.get('tag_name', '')
     match = re.fullmatch(r'(?:(ios|windows|macos|appletv|harmonyos|android-tv|android-mobile|android-lite)-)?v(\d+\.\d+\.\d+)(-preview)?', tag)
@@ -88,7 +90,7 @@ def note_record(release):
     draft = bool(release.get('draft'))
     if draft and (not platform or preview or release.get('prerelease')):
         return None
-    published_at = release.get('published_at') or (release.get('created_at') if draft else None)
+    published_at = release.get('created_at') or release.get('published_at')
     if not published_at:
         return None
     names = {asset.get('name') for asset in release.get('assets', [])}
@@ -117,6 +119,11 @@ def release_history(output, releases):
     for release in releases:
         item = note_record(release)
         if item is not None:
+            # Keep the earliest known date per tag so records archived
+            # with a delayed published_at heal back to creation time.
+            existing = by_tag.get(item['tag'])
+            if existing and existing.get('published_at', '') < item['published_at']:
+                item['published_at'] = existing['published_at']
             by_tag[item['tag']] = item
     # A staged draft only leads while it is newer than everything
     # published for its platform; once a newer (or the same) version
