@@ -3,10 +3,10 @@
     "folder": "/MarcoMovie/iOS14",
     "share_url": "https://pan.baidu.com/s/1HqDyU3IJ1nIqNOLYTOFZgQ?pwd=4fe8",
     "code": "4fe8",
-    "file": "MarcoMovie-0.9.1-ios14-unsigned.ipa",
-    "version": "0.9.1",
-    "sha256": "f02df1750b9cc95c57630bf5be305614b9f1338bc068e0ad6909b941cd34b414",
-    "note_version": "0.9.1"
+    "file": "MarcoMovie-0.9.3-ios14-unsigned.ipa",
+    "version": "0.9.3",
+    "sha256": "bf9578a5d15e29250cd545ac677bbd224c97649527ed2c056af5ff3b76b2a8c9",
+    "note_version": "0.9.3"
   },
   "wp-pet-panda": {
     "folder": "/MarcoTV/壁纸-熊猫",
@@ -70,28 +70,28 @@
     "folder": "/MarcoMovie/电视版",
     "share_url": "https://pan.baidu.com/s/1-QoTi6SB6kgROyUp4uKk2g?pwd=5dc7",
     "code": "5dc7",
-    "file": "MarcoMovie-0.7.37-android-tv.apk",
-    "version": "0.7.37",
-    "sha256": "4841ece2de347f51ff4c577aa092351549c4021fe6efd81549bfc92cf14f7ed5",
-    "note_version": "0.7.37"
+    "file": "MarcoMovie-0.7.38-android-tv.apk",
+    "version": "0.7.38",
+    "sha256": "e0e5c19c9bccbc34fea375f465d6bad7fc7d3578c59e37739a4ba1e6fe46c263",
+    "note_version": "0.7.38"
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
     "share_url": "https://pan.baidu.com/s/17ZJU3P6aok-3Rm5vBwsa0Q?pwd=ber2",
     "code": "ber2",
-    "file": "MarcoMovie-0.7.40-android-mobile.apk",
-    "version": "0.7.40",
-    "sha256": "1c838eead617027a0a1d31ca212be95809d2a3b1361acc799f5702eb87c91ee0",
-    "note_version": "0.7.40"
+    "file": "MarcoMovie-0.7.41-android-mobile.apk",
+    "version": "0.7.41",
+    "sha256": "04a93e5fe8f7a059d97920b20bb30f4608f8a94b0fc6690f29a5a13f520f12dc",
+    "note_version": "0.7.41"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
     "share_url": "https://pan.baidu.com/s/1rj7ew3mFNk-JewosYWb4Jw?pwd=ic9r",
     "code": "ic9r",
-    "file": "MarcoMovie-0.9.1-ios-iphone-ipad-unsigned.ipa",
-    "version": "0.9.1",
-    "sha256": "f38efe83d108899c3815f9c9b8a165e5d166b01f50c81ec730d0bc4ec4d5d869",
-    "note_version": "0.9.1"
+    "file": "MarcoMovie-0.9.3-ios-iphone-ipad-unsigned.ipa",
+    "version": "0.9.3",
+    "sha256": "dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f",
+    "note_version": "0.9.3"
   },
   "harmonyos": {
     "folder": "/MarcoMovie/鸿蒙版",

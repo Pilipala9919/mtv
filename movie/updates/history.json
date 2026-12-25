@@ -2,6 +2,19 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "ios-v0.9.3",
+      "version": "0.9.3",
+      "platforms": [
+        "ios"
+      ],
+      "published_at": "2026-12-25T17:21:44Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "0cc930c395b32a04860b1fd4a4c0cb4edc97c5d4",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n# Marco Movie iOS / iPadOS 0.9.3（构建号 131）\n\n发布日期：2026-12-25。\n\n## 主要修复与优化\n\n- **全内核通用画中画（4 层解码器全覆盖）与无画中画切后台极速秒恢复**：\n  - 新增 `MarcoSampleBufferPiPEngine` 与 `MMMpvNativeBridge` 纯 CPU 帧提取管线，为 `AVPlayer`、`libmpv` 硬解、`libmpv` 软解及增强管线全部打通系统级画中画（PiP）；后台自动停用 Metal GPU 呈现并切换至纯 CPU `vImage` BGRA 缩放与双语精译字幕烧录，彻底杜绝 iOS 后台 GPU `0xdeadfa11` 强杀。\n  - 未开启画中画切到其他 App 再返回时，新增 `<40ms` 本地代理回环健康探测、`35s` 短暂退后台瞬断保护窗口与 `<0.25s` `fastReopenCurrentResolvedStream` 原流精准定位快重连，消除切回前台长时间缓冲或连接失败问题。\n- **起播速度、缓冲吞吐与解码能力全面跃升**：\n  - `LocalHeaderProxyServer` 升级 `k+1..k+3` 并行分片预取窗口、主分片 `1.0` 最高优先级抢占与 `12` 路主机连接复用；`NetdiskRangeProxyServer` 并发流控与首包响应全面提速。\n  - `libmpv` 启用独立异步音视频解码预读队列（`vd-queue-enable=yes` / `ad-queue-enable=yes`）、A17 Pro / M3+ 硬件 AV1 解码识别及 `videotoolbox,videotoolbox-copy,auto-safe` 零延迟无缝回退，大幅缩短起播耗时并提升高码率 4K / HDR / 60FPS 吞吐。\n- **全新按需「模块管理」中心（3 大核心引擎调度 + 12 项扩展模块）**：\n  - 新增纯 Foundation `MarcoModuleManager` 与设置中心「模块管理」页面（同时打通源配置中心与播放器报错页一键直达），内置 MPV 多源协议防断流包、CAS / Deband / 暗部清晰 GLSL 着色器包、多声道人声动态压缩 DSP 包、非标 HDR 映射校准包、Python 高阶爬虫兼容库、防盗链请求头伪装包、JS / DRPY / CatVod 语法补丁包、TVBox CSP JSON / MacCMS 免网关本地转译包、HLS 去广告增强指纹库、深度嗅探蜜罐过滤包、港台字幕地道简体转换包及 IPTV 直播多协议与频道归并包。\n  - 支持「一键安装推荐套件」、SHA-256 完整性校验、原子落盘热生效、预设档位切换、自定义 JSON 模块导入与第三方 HTTPS 模块仓库订阅。\n- **实时 AI 双语精译引擎、可拖拽悬浮 AI 伴侣窗与多场景一键 AI 工具集**：\n  - 新增 `RealtimeAiSubtitleTranslator` 非取消并发微批队列与播放进度滑动窗口抢占调度，实现真正的播放中实时双语精译与日语/中文字幕地道润色。\n  - 将播放页 AI 导览、情绪策展等全屏遮挡弹窗重做为可自由拖拽、可展开、可贴边收纳的悬浮窗 `CinemaFloatingAiWindowView`（窗外点击 100% 穿透回视频控制层），并在播放页、详情页与搜索页新增剧情速览、同好片单、播放故障诊断及自然语言智能搜片等一键实用能力。\n- **软件更新「版本更新日志」独立精排子页面、首页无缝下拉刷新与 iPad 日间模式对比度修复**：\n  - 将软件更新页原先的原始文本弹窗升级为原生推入式子页面 `ReleaseChangelogViewController`，内置 `ReleaseChangelogDocument` 结构化解析器、日/夜间 WCAG AAA/AA 高对比度色板、真实悬挂缩进特性卡片、行内代码芯片、自适应流式版本徽章与 SHA-256 一键复制资产卡片。\n  - 修复首页下拉刷新时大屏沉浸式海报与 ClearLogo 艺术字闪烁丢失再重载的问题，实现新旧内容就地平滑过渡；修复 iPad 日间模式下收藏按钮与毛玻璃胶囊变白看不清的问题。\n\n## 包信息与下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.9.3-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.9.3-ios14-unsigned.ipa`。\n\n## 验证范围\n\n<!-- publish-after: 2026-12-28T17:20:00Z -->\n\n- CI 构建提交：[`a8c10df5`](https://github.com/Pilipala9919/MarcoMovie/commit/a8c10df56c541e93d16463277f99e7ffa2cbffce)\n- CI 全量验证记录：[Run #51815679898](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51815679898)（4/4 全部通过：离线护栏与 50 项 iOS Python 工程及打包测试、429 项 `MarcoIOSCore` Swift 单测 + iPhone / iPad 横竖屏三形态模拟器 38/38 全量实测、Xcode 27 主包构建与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 文件校验（SHA-256）\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.9.3-ios-iphone-ipad-unsigned.ipa` | 68079101（iOS 15.0+ 主包，推荐） | `dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f` |\n| `MarcoMovie-0.9.3-ios-unsigned.ipa` | 68079101（iOS 15.0+ 主包，同字节兼容文件名） | `dbd3b2af2b06e858b830e72cafb27825625affb457535a91b0a8cad73295a68f` |\n| `MarcoMovie-0.9.3-ios14-unsigned.ipa` | 70647694（iOS 14.0+ 兼容包） | `bf9578a5d15e29250cd545ac677bbd224c97649527ed2c056af5ff3b76b2a8c9` |\n| `MarcoMovie-ios-v0.9.3-source.zip` | 68175791 | `62049e290bd6318c361a9a3405fa283e30a162c840ce22f3c625493ffac9049c` |\n\n> 发布目标主线提交：[`0cc930c3`](https://github.com/Pilipala9919/MarcoMovie/commit/0cc930c395b32a04860b1fd4a4c0cb4edc97c5d4)\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.9.3"
+    },
+    {
       "tag": "android-tv-v0.7.38",
       "version": "0.7.38",
       "platforms": [
@@ -111,9 +124,9 @@
       "platforms": [
         "android-tv"
       ],
-      "published_at": "2026-12-22T17:22:56Z",
+      "published_at": "2026-12-22T17:15:00Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "c21cc764be2bb3337ec6e5ac331ae69d171db11a",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T17:16:13Z -->\n\n# Marco Movie Android TV 0.7.34\n\n发布日期：2026-12-23 · 版本代码 `146` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **新增自定义「搜索分组管理」与按分组搜索（电视端 + 手机扫码双端同步）**：\n  - 支持把已添加的任意多个订阅源与站点线路按需自由归入自定义分组（如「主力4K」「高速秒播」「国漫专线」等），支持新建、重命名、排序、增删线路成员及设为默认搜索分组；在全局搜索与详情页全源搜索中选择该分组时，仅在该分组包含的站点线路范围内精准拉取资源（空分组严格不回退全源）。\n  - 在全局搜索顶部范围按钮、详情全源搜索、片源管理顶栏与设置页「片源与直播」均提供直达入口；分组列表与「管理搜索分组」入口置前展示，遥控器一键可达，且分组数据随隐私空间隔离并接入配置备份导出/导入。\n  - 手机扫码配置中心同步集成搜索分组管理卡片、多选线路弹窗与 `/api/groups` 局域网接口，手机端新增、编辑或删除分组后，电视端搜索页实时无感刷新生效。\n- **修复盘搜多网盘 Cookie 未同步导致除夸克外频繁要求重新扫码的问题**：\n  - 将盘搜、`push_agent` 与 PanSou 站点统一纳入本地网盘凭据库可信同步范围（第三方普通站点仍保持原有显式授权隔离），在盘搜调用与扫码登录完成后自动将夸克、UC / UC TV、百度、阿里云盘、115、天翼、移动、123、迅雷、PikPak 凭据实时镜像到 `files/TV`、`cloud-drive.json`、`tokenm.json`、`DuoDuo`、Wex、CatPaw 与 DRPY/Python 运行态缓存并刷新空闲引擎。\n  - 完善 UC 分享目录递归展开、Cookie 预刷新与单 UC Web Cookie 直连解析，抑制已登录全网盘的插件重复弹码；修复阿里云盘刷新 token 轮换时误撤销站点授权的问题。\n- **优化盘搜谐音 / 符号 / 首字母片名的详情页与播放页艺术字（ClearLogo）拉取**：\n  - 增强剧名反混淆规则，自动清理 Emoji、书名号、全半角混用括号、字间插入符号与单字拆词，并识别 `push_agent` 返回的原始分享链接或通用网盘占位名，避免播放页片名被链接覆盖。\n  - 全链路透传搜索关键词（含跨二级网盘目录进入）并结合内置片名拼音词典与模糊音节/叠字首字母容错校验，让谐音、首字母与防屏蔽变体片名也能稳定拉取高清剧照背景与透明艺术字。\n- **修复播放个人网盘资源频繁触发 HTTP 412 错误的问题**：\n  - 统一夸克 / UC 个人网盘登录预热与媒体拉流客户端 UA，剥离媒体流中多余 API 请求头，并实时捕获合并下载接口下发的最新 `Set-Cookie`（含 `__puus`）。\n  - 为个人网盘代理新增跨关联域名 Cookie 透传（如 `baidupcs.com`、`115cdn.net`、`ucweb.com`）以及 HTTP 412 触发后的直链与 Cookie 原子刷新及单连接降级自愈，并在极端失效时提供清晰中文提示。\n- **修复 MPV 播放偶发黑屏（进度条有总时长但未出画）的问题**：\n  - 改为 Surface-First 加载顺序：等待原生 `Surface` 附着并完成 `android-surface-size`、`force-window=yes` 与 `vo=gpu/gpu-next` 切换后再执行 `loadfile`，规避 `mpv 0.39` `vo=null -> vo=gpu` 热切黑屏竞态；显式选择 MPV 时改用 `SurfaceView` 并消除首帧前外挂音轨/字幕队头阻塞。\n  - 修复 `vo-configured` 空值误判、黑名单硬解编码未实时生效及短暂音频焦点恢复逻辑；新增原生日志监听与真实进度推进检测，在硬解卡死无帧时按「`mediacodec-copy` → 软解 + `video-sync=desync` → 平滑回落 Media3」逐级自愈。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.34"
