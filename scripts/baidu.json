@@ -52,10 +52,10 @@
     "folder": "/MarcoTV/电视版",
     "share_url": "https://pan.baidu.com/s/1EtaYNIGyjJlLGqvCaE5lRQ?pwd=qaw5",
     "code": "qaw5",
-    "file": "MarcoTV-0.26.1.apk",
-    "version": "0.26.1",
-    "sha256": "775f78519ee541a257897d1cbad1a325e036aafc41739c200a27afa4edf4dfb3",
-    "note_version": "0.26.1"
+    "file": "MarcoTV-0.26.3.apk",
+    "version": "0.26.3",
+    "sha256": "4e55b8e4caa975ff58b258e84877fcc450fc4f4ce4bd1660a92791ec4e395f13",
+    "note_version": "0.26.3"
   },
   "tv-lite": {
     "folder": "/MarcoTV/Lite版",
