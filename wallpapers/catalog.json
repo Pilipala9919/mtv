@@ -1,7 +1,39 @@
 {
   "schema": 1,
-  "updated": "2026-11-27T23:43:08+08:00",
+  "updated": "2026-12-25T20:45:51+08:00",
   "items": [
+    {
+      "id": "christmas-sister-forest",
+      "type": "image",
+      "title": "圣诞松林 · 圣诞姐姐",
+      "subtitle": "皮克斯半写实 · 4K 原画 · 金铃麋鹿与飘雪松林",
+      "credit": "Pilipala · Marco TV 原创渲染",
+      "license": "GPL-3.0-only",
+      "width": 3840,
+      "height": 2160,
+      "size": 1099376,
+      "sha256": "2ac3129d8db99d056b13826fa1c00c49a212543d7c6d098e2e6748bcb7964af9",
+      "url": "https://marcotv.wlj9919.top/wallpapers/full/christmas-sister-forest.jpg",
+      "thumbUrl": "https://marcotv.wlj9919.top/wallpapers/thumbs/christmas-sister-forest.jpg",
+      "thumbSize": 97764,
+      "thumbSha256": "ef2db0688c887c7b207d3bf3bdfe7476be6c45f1d2411807d27878d61a8e6cf1"
+    },
+    {
+      "id": "christmas-sister-cabin",
+      "type": "image",
+      "title": "暖灯木屋 · 圣诞姐姐",
+      "subtitle": "皮克斯半写实 · 4K 原画 · 暖灯木屋与金铃麋鹿",
+      "credit": "Pilipala · Marco TV 原创渲染",
+      "license": "GPL-3.0-only",
+      "width": 3840,
+      "height": 2160,
+      "size": 1316065,
+      "sha256": "59bd90d6567439e5ed12e5810c8c6d4efe3033fa4cea2ffed88276f883562fc2",
+      "url": "https://marcotv.wlj9919.top/wallpapers/full/christmas-sister-cabin.jpg",
+      "thumbUrl": "https://marcotv.wlj9919.top/wallpapers/thumbs/christmas-sister-cabin.jpg",
+      "thumbSize": 119554,
+      "thumbSha256": "16acec5fbe6437c94d501de31d53794693688d68a25b83a1339ba5d6dff723a0"
+    },
     {
       "id": "pixar-squirrel",
       "type": "video",
