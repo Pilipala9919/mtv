@@ -1,5 +1,24 @@
 {
   "schema": 1,
-  "enabled": false,
-  "notices": []
+  "enabled": true,
+  "notices": [
+    {
+      "id": "christmas-thanks-2026",
+      "enabled": true,
+      "blocking": false,
+      "kind": "christmas_thanks",
+      "platforms": [
+        "android-tv",
+        "android-tv-restricted"
+      ],
+      "expiresAt": "2026-12-27T15:59:59Z",
+      "title": "圣诞快乐 · 感谢每一位陪伴 MarcoTV 的你",
+      "message": "从第一行代码到客厅亮起的每一块屏幕，感谢你的信任、包容与真诚反馈。\n\n因为有你们的陪伴，这方纯净、流畅、免费的电视桌面才有了温度。\n愿今夜飘雪与暖光常伴左右，祝你与家人圣诞快乐、平安喜乐、万事胜意！\n\n—— Pilipala · MarcoTV 敬上",
+      "primaryActionLabel": "升级观看圣诞飘雪动效",
+      "primaryActionType": "update",
+      "dismissLabel": "收下圣诞祝福",
+      "allowRetryCheck": false,
+      "cacheOffline": false
+    }
+  ]
 }
