@@ -72,9 +72,9 @@
       "platforms": [
         "android-tv"
       ],
-      "published_at": "2026-12-23T14:11:02Z",
+      "published_at": "2026-12-23T14:02:31Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "feb3743c4e8269403d961379763c5d7fc0c75816",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-26T14:03:46Z -->\n\n# Marco Movie Android TV 0.7.37\n\n发布日期：2026-12-23 · 版本代码 `149` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **全面修复跨源网盘（夸克 / UC / 百度等）MKV 在 Exo (Media3) 内核无法起播、无声或卡顿的问题**：\n  - 修复 Media3 `MediaCodecAudioRenderer` 在未开启 HDMI 源码直通时擅自抢占 AC-3 / E-AC-3 / Atmos / DTS / DTS-HD / TrueHD 源码直通导致音频起播报错（`5001`）或时钟卡死（`1003`）的问题；默认将明文多声道影院音轨路由至内置 FFmpeg 软件解码 PCM，保持视频 100% 硬件解码并兼容老款电视与机顶盒（含 Rockchip / Realtek / HiSilicon / Allwinner 音频解码器过滤）；在「设置 · 播放」与远程控制台开放「HDMI 音频源码直通（Exo / MPV）」开关供功放/回音壁用户按需开启。\n  - 修复音频解码失败或起播卡死在显式「硬解」模式下无法单次降级至「硬解视频 + FFmpeg 音频」的问题（含杜比视界 P5 渲染路径），并优先于网络重连立即触发，避免历史续播时无效等待。\n  - 对全网盘域名、重定向 CDN、网盘线路名与本机回环代理（含 `/kcache/`、`/proxy` 及 `127.0.0.1` 本地代理）关闭 2–4 MiB 大块预读卡顿与重型 UHD 5 秒复播门槛，同时拉齐 Exo 与 IJK 的 HTTP 超时（20s 连接 / 45s 读取）、TS/MKV 解析与 M3U8 误判直链回退策略，并将 `QuarkRangeReadAhead` 2 路并发预读扩展至夸克 / UC 全系本地代理路由。\n- **全面修复跨源网盘 MKV 在 MPV 内核无法播放、频繁卡顿与误判降级的问题**：\n  - 修复 MPV 访问本地回环代理 `/proxy` 时直传 `Origin`/`Host` 触发 `LocalProxy` HTTP `403` 拒接的问题（统一改写为 `X-Movie-Origin`/`X-Movie-Host`、剥离冲突头并过滤换行符、补齐夸克/UC/百度默认 UA），以及 `PlaybackController` 接入 `/kcache/`、`/hls` 后残留上游请求头的问题。\n  - 为 MPV 开启 FFmpeg 流媒体断线与 `429/5xx` 自动重连（`reconnect_on_http_error`、`reconnect_delay_total_max=15`）、将网络超时提升至 40s、点播缓冲垫提升至 3s；网络缓冲（`paused-for-cache`）期间不再误将健康的 `hevc`/`h264` 拉黑降级至 CPU `mediacodec-copy`，并随本版一次性自动清理旧版误拉黑记录以恢复零拷贝硬解流畅度。\n  - 区分 MPV `keep-open=no` 正常播完与中途异常断流：正常片尾稳妥触发自动连播下一集，中途断流主动触发断点续播重连。\n- **加固本地代理 `LocalProxy` 与磁盘缓存 `MediaDiskCache` 的全源网盘分片传输**：\n  - 统一 `LocalProxy` 请求头键小写规范（兼容复制 `params` 到区分大小写 `HashMap` 的第三方爬虫）、钳制爬虫在 `206` 分片响应中误填整文件 `Content-Length` 引发的截断异常、阻止分片续传中将未切片 `200 OK` 从第 0 字节错误拼接到文件中段，并为 MPV 非分块客户端补齐 3 次退避重试与夸克/UC 小分片 2 路并发预读（支持 `RequestScope` 秒级取消）。\n  - 扩展 `MediaDiskCache` 多路并发预读至夸克（6 路）/ UC（3 路）/ 百度（2 路），遇到源站宽 `206` 响应不再卡死在单路冷连接，遇到 `403/412` 快速退避并在整个播放会话内持久化串行回退，遇到中途瞬时 `503` 自动重试。\n- **修复手机远程控制台设置项映射并净化电视端运行诊断日志**：\n  - 修正网页控制台「播放器内核」「视频渲染」「音量增益」「预缓冲秒数」枚举值与电视端配置不一致的问题（原网页端选「ExoPlayer」实际写入系统播放器），并新增「HDMI 音频源码直通（Exo / MPV）」开关。\n  - 排除 18 项电视端内置 `SharedPreferences` 读写日志对 `CspEngine` 诊断缓冲区的刷屏污染，并在播放打开、路由分类、音频降级与代理异常时写入不含片源链接与凭证的脱敏关键诊断事件。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.37"
@@ -85,9 +85,9 @@
       "platforms": [
         "android-mobile"
       ],
-      "published_at": "2026-12-23T09:52:21Z",
+      "published_at": "2026-12-23T09:48:13Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "a017d77c3cef08c7df9524903bb35c824b3e5a7e",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ 。应用免费，支持覆盖升级。\n\n<!-- publish-after: 2026-12-26T09:50:20Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.40\n\n2026 年 12 月 23 日发布，版本代码 `140`。适用于 Android 6.0 及以上手机和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 搜索与界面\n\n- 重新排布搜索栏、订阅源搜索、盘搜和筛选入口，按可用宽度调整布局。缩小按钮的视觉高度，同时保留触控空间。\n- 统一常用按钮、底部弹窗和灵动丸的圆角、间距与明暗层次。移除小窗播放页剧名背后的深色遮罩，让海报自然衔接。\n\n## 网盘播放\n\n- 修复部分百度网盘分享在已登录时仍提示扫码超时或加载超时的问题。可用时直接在应用内播放原文件，优化起播、拖动进度和续播。\n- UC 优先核验原文件，过滤占位视频和短片预览。只能转码时优先播放当前授权可用的最高清晰度，能读取原文件分辨率时一并显示。普通账号可能仅有标清权限，转存不会提升账号权益。\n- 改进夸克及其他网盘分享的文件识别和选集匹配。支持直连时优先免转存播放，实际可用性取决于网盘授权和分享状态。\n- 对支持转存的资源，无法直连时可确认转存本集再播放。默认播完后清理本次新转存的文件，可在转存前关闭。中途退出、文件不匹配或账号变化时不会自动删除，已有文件和选择保留的文件不受影响。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.40"
@@ -98,9 +98,9 @@
       "platforms": [
         "android-tv"
       ],
-      "published_at": "2026-12-23T09:27:23Z",
+      "published_at": "2026-12-23T09:12:54Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "64ddc0f6cb00d6a096b9160a2ada6c9df7a721ac",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-26T09:21:42Z -->\n\n# Marco Movie Android TV 0.7.36\n\n发布日期：2026-12-23 · 版本代码 `148` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **4K 电视输出模式自动切换、自适应 4K 选流与真实物理面板探测**：\n  - 支持多显示模式切换的 4K 电视与盒子播放 4K/2K 影片时自动匹配高分辨率 `Display.Mode`（优先保持当前刷新率，保护 60fps 影片不被误降至 30Hz，并在 `AndroidManifest` 补齐 `density` 配置变更避免切模式重建界面），退出播放自动还原默认模式；非低内存电视放行 Media3 自适应 HLS/DASH 视口限制，避免 1080p UI 电视误选 1080p 变体流。\n  - 播放详情页新增 `vendor.display-size` / `sys.display-size` 与 Sony Bravia 4K 面板探测，如实区分 **4K 硬件视频图层直出（UI 1080P）**、**GPU 渲染 / UI 合成（面板 4K）**、**多模式设备支持 4K** 与 **UI 1080P（硬件视频图层直出）**，不再误将 MediaTek 等 1080p UI 4K 电视的硬件直出显示为纯 1080P 输出。\n- **重设计电视端换源弹窗布局，更符合遥控器操作逻辑**：\n  - 将换源弹窗升级为「左侧固定功能侧栏 + 右侧高密度 4 列站点网格」双栏布局（同屏可展示 28–32 个片源站点，较原先 4–6 个显著提升浏览密度）；在任意一行按左键即可直达侧栏全部管理按钮（扫码管理、媒体库、一键核验、一键清理、分组管理、添加新源等），在侧栏按右键直达右侧站点网格。\n- **修复原生 `SIGABRT` 崩溃隐患并完善 Android 11+ 原生崩溃诊断**：\n  - 修复内置 CPython 桥接 `python_bridge.c` 初始化阶段 `PyEval_SaveThread()` 与 `g_initialized` 标志位的并发 GIL 竞态（改用 C11 原子内存序）及重复初始化保护，加固 WebView 销毁顺序（先停载解绑并摘除父容器再 `destroy()`）。\n  - `CrashReportStore` 新增 Android 11 文本与 Android 12+ 二进制 Protobuf Tombstone 脱敏解析，自动提取信号、线程名、中止原因与 `.so` 帧信息。\n- **详情页图文横卡视图补全清晰度与文件大小信息**：\n  - 横卡规格区改用自动折行布局，置顶优先展示清晰度/分辨率（`4K`/`2K`/`1080P`/`720P`/`蓝光原盘`/`REMUX` 等，杜绝 `DTS-HD`/URL 误判与重复徽章）与文件大小（完整支持点号/中点/斜杠分隔与 `TB`/`GB`/`MB`/`G`/`M` 写法，过滤时长与 `4G/5G` 干扰词）。\n- **自定义壁纸自动关闭详情页剧集海报，并统一覆盖多页面背景**：\n  - 在设置页、扫码上传或手机远程配置启用自定义壁纸时自动关闭「详情页剧集海报」，并由主舞台统一为首页、详情页、搜索页、历史/收藏/分类、设置页与 NAS 媒体库挂载和刷新壁纸背景层，消除重复图层与切换残留。\n- **修复手动搜索匹配弹幕与弹幕设置弹窗内容滚动越界遮挡的问题**：\n  - 为 `TvDanmuSearchDialog` 双列滚动容器与 `DanmuSettingsPanel` 滚动视口启用严格裁剪与圆角轮廓裁剪，并固定状态提示两行高度，滚动选集时不再遮挡顶部状态文字、扫码按钮与弹窗边框。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.36"
