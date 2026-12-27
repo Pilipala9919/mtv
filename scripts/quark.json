@@ -2,18 +2,18 @@
   "android-tv": {
     "folder": "/MarcoMovie/电视版",
     "share_url": "https://pan.quark.cn/s/b9207bfb5e53",
-    "file": "MarcoMovie-0.7.38-android-tv.apk",
-    "version": "0.7.38",
-    "sha256": "e0e5c19c9bccbc34fea375f465d6bad7fc7d3578c59e37739a4ba1e6fe46c263",
-    "note_version": "0.7.38"
+    "file": "MarcoMovie-0.7.39-android-tv.apk",
+    "version": "0.7.39",
+    "sha256": "3b24e96aee6847f705bb667b3697c88adee46e2efbb7bd33d6a1936909fd7e6e",
+    "note_version": "0.7.39"
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
     "share_url": "https://pan.quark.cn/s/370912cb6556",
-    "file": "MarcoMovie-0.7.41-android-mobile.apk",
-    "version": "0.7.41",
-    "sha256": "04a93e5fe8f7a059d97920b20bb30f4608f8a94b0fc6690f29a5a13f520f12dc",
-    "note_version": "0.7.41"
+    "file": "MarcoMovie-0.7.42-android-mobile.apk",
+    "version": "0.7.42",
+    "sha256": "4addea46fafc0ceee6eb27bcd785b1642fe7684f8cb3888ea066490088ed3606",
+    "note_version": "0.7.42"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
@@ -29,7 +29,7 @@
     "file": "MarcoMovie-0.7.12-windows-x64-setup.exe",
     "version": "0.7.12",
     "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
-    "note_version": "0.7.11"
+    "note_version": "0.7.12"
   },
   "windows-zip": {
     "folder": "/MarcoMovie/Windows绿色版",
@@ -37,7 +37,7 @@
     "file": "MarcoMovie-0.7.12-windows-x64-portable.zip",
     "version": "0.7.12",
     "sha256": "fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582",
-    "note_version": "0.7.11"
+    "note_version": "0.7.12"
   },
   "macos": {
     "folder": "/MarcoMovie/macOS",
