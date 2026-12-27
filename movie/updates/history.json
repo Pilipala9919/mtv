@@ -2,6 +2,19 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "windows-v0.7.12",
+      "version": "0.7.12",
+      "platforms": [
+        "windows"
+      ],
+      "published_at": "2026-12-27T07:19:39Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "476124688ce64bf6664b41fff01fd186df83c699",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/\n\n<!-- publish-after: 2026-12-30T07:19:36Z -->\n\n# Marco Movie Windows x64 0.7.12\n\n2026 年 12 月 27 日发布，构建号 89。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。\n\n## 播放与画质\n\n- 改进 MPV 的 D3D11 硬解与共享纹理传递。支持的设备在原生 4K 输出时可省去一次整帧复制，并给视频渲染预留准备时间。优化窗口缩放、切换全屏和退出时的纹理回收。\n- 在「设置 → 播放 → 显卡与 4K 输出」选择自动、原生或节能。自动档优先按显示尺寸输出，低配置设备可使用节能档。要保留显示范围内的原始细节，请选原生。节能档将 4K 视频纹理长边限制至 2560 像素。\n- 根据显卡能力和内存开放不同的超分与画质档位，超分需手动开启。播放 4K 及更高分辨率片源时自动暂停超分。\n- 支持可拖动的画中画小窗。连续播放时可提前准备下一集，缩短换集等待，预加载失败时可重新解析。\n\n## 界面与模块\n\n- 统一有片源的首页、搜索、详情和播放页的布局与按钮样式，调整浅色主题按钮的边缘、高光和禁用状态。\n- 「设置 → 模块管理」支持按需安装 Python、Node.js 及七组 Python 扩展。使用特定脚本源时请按提示安装所需模块。首次下载需要联网，请仅添加信任的源。\n\n## 验证范围\n\n本版在 RTX 4060 Ti 上验证了原生 3840 × 2160 窗口输出及 2560 × 1440 显示器全屏播放，完成 48 次窗口切换。不同核显、驱动、物理 4K 屏及 HDR 片源的表现仍可能有差异。如遇卡顿，请反馈显卡型号、驱动版本、屏幕分辨率、播放内核和片源规格。\n\n## 验证记录与安装包 SHA-256\n\n- 构建提交 [47612468](https://github.com/Pilipala9919/MarcoMovie/commit/476124688ce64bf6664b41fff01fd186df83c699)\n- Windows 本地 Release 构建及 319 项回归通过。\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.12-windows-setup.exe` | 64335602 | `f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64` |\n| `MarcoMovie-0.7.12-windows-x64-portable.zip` | 86001601 | `fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582` |\n| `MarcoMovie-0.7.12-windows-x64-setup.exe` | 64335602 | `f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64` |\n| `MarcoMovie-0.7.12-windows-x64.zip` | 86001601 | `fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582` |\n| `MarcoMovie-windows-v0.7.12-source.zip` | 68280693 | `0556c497f370f52a083d5f2df38aa9da65be6214d05ed881490b1b398a335947` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.12"
+    },
+    {
       "tag": "ios-v0.9.3",
       "version": "0.9.3",
       "platforms": [
@@ -54,14 +67,27 @@
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.9.2"
     },
     {
+      "tag": "ios-v0.9.1",
+      "version": "0.9.1",
+      "platforms": [
+        "ios"
+      ],
+      "published_at": "2026-12-24T07:37:57Z",
+      "prerelease": false,
+      "draft": false,
+      "target_commitish": "7701447049929fcfcd4a5d7cc587ea97eeba6325",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n# Marco Movie iOS / iPadOS 0.9.1（构建号 129）\n\n发布日期：2026-12-24。\n\n## 主要修复与优化\n\n- **60FPS 倍速播放画面平滑与跨 API 同步加固**：\n  - 恢复 libmpv 渲染预留时间窗（`video-timing-offset = 0.025`），将 `IOSurface` 渲染环缓冲升级为 4 槽并引入逐槽 Metal GPU 采样租约追踪与 GLES 3.0 `glFenceSync` / `glClientWaitSync` 同步（支持弱链接回退 `glFinish`），彻底消除 60FPS 倍速播放下的逐帧闪动、帧撕裂及连续切集/换台后的租约耗尽卡死。\n  - 为 `MarcoMpvMetalView` 引入自适应 `CADisplayLink`（120Hz ProMotion 设备在有效帧率 > 62fps 时主动拉升至 80–120Hz，并锁定单 vsync 最多提交 1 个 `CAMetalLayer` drawable），结合 `MPV_RENDER_PARAM_SKIP_RENDERING` 均匀节拍跳帧与漏帧自恢复，兼顾高刷丝滑感与 60Hz / 低电量模式稳定输出。\n  - 同步优化原生 `AVPlayer` 倍速链路：按速率动态切换 `.timeDomain` / `.spectral` 音高算法，在 iOS 16+ 统一同步 `player.defaultRate` 并修复音频中断恢复与首帧就绪时的瞬时倍速回弹。\n- **播放器按钮触摸可靠性与横竖屏返回错位彻底修复**：\n  - 加固 `CinemaPlayerViewController` 退场流程（`dismissPlayerSafely`）：严格等待自身、子弹窗及父控制器的 `transitionCoordinator` 与展示/退场过渡完全结束后，由 `presentingViewController` 统一关闭，并将横屏 iPhone 返回（含点播返回小窗及直播全屏退场）全部收敛为「先隐藏 HUD 并安全转竖屏、待过渡卸载后再退场并校对根方向」，根治点击返回偶发 90° 旋转半黑屏错位与残留子弹窗导致的退场卡死。\n  - 为底部工具栏、规格徽章栏与桌面模式控制条引入可取消按钮触摸的 `CinemaHudActionScrollView`（`delaysContentTouches = false` 且允许在按钮上起手横向拖动），升级手势识别器祖先链 `UIControl` 拦截、行内调节面板代际保护及前后台/控制中心瞬态手势自愈；同时在大屏 iPhone 横屏下以 `.pageSheet` 替代溢出 `.popover`，消除播放中按钮偶发点不动的问题。\n\n## 包信息与下载\n\n- iOS 15.0 及以上（含 iPhone Duo / iPad）选择 `MarcoMovie-0.9.1-ios-iphone-ipad-unsigned.ipa`。\n- iOS 14 选择 `MarcoMovie-0.9.1-ios14-unsigned.ipa`。\n\n## 验证范围\n\n<!-- publish-after: 2026-12-27T07:37:00Z -->\n\n- CI 构建提交：[`76cec4dd`](https://github.com/Pilipala9919/MarcoMovie/commit/76cec4dd59ce8305a957d220a3abcc237f18797c)\n- CI 全量验证记录：[Run #51531788456](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51531788456)（4/4 全部通过：离线护栏与 66 项 iOS Python 回归测试、iPhone/iPad 横竖屏模拟器实测含 `testSim33` 对抗性触摸/退场测试与全套 `MarcoIOSCore` Swift 单测、Xcode 27 主包与 Duo 姿态旋转测试、Xcode 16 iOS 14.0+ 兼容包构建验包）\n\n## 文件校验（SHA-256）\n\n| 文件 | 大小 / 说明 | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.9.1-ios-iphone-ipad-unsigned.ipa` | 67491618（iOS 15.0+ 主包，推荐） | `f38efe83d108899c3815f9c9b8a165e5d166b01f50c81ec730d0bc4ec4d5d869` |\n| `MarcoMovie-0.9.1-ios-unsigned.ipa` | 67491618（iOS 15.0+ 主包，同字节兼容文件名） | `f38efe83d108899c3815f9c9b8a165e5d166b01f50c81ec730d0bc4ec4d5d869` |\n| `MarcoMovie-0.9.1-ios14-unsigned.ipa` | 70042582（iOS 14.0+ 兼容包） | `f02df1750b9cc95c57630bf5be305614b9f1338bc068e0ad6909b941cd34b414` |\n| `MarcoMovie-ios-v0.9.1-source.zip` | 67840731 | `698f74bdc347803d327fa80f62ae1c66d2622e8e6baa0060abea077f42a50326` |\n\n> 发布目标主线提交：[`77014470`](https://github.com/Pilipala9919/MarcoMovie/commit/7701447049929fcfcd4a5d7cc587ea97eeba6325)\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/ios-v0.9.1"
+    },
+    {
       "tag": "android-lite-v0.5.14",
       "version": "0.5.14",
       "platforms": [
         "android-lite"
       ],
-      "published_at": "2026-12-24T05:07:23Z",
+      "published_at": "2026-12-24T05:05:03Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "d489c198dc870d30bf53d9ffb3fa7aa28ac24938",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-27T05:06:51Z -->\n\n# Marco Movie Android Lite 0.5.14\n\n版本代码 `64` · 适用于 Android 4.0+（API 14+）老旧电视、机顶盒与老手机的独立轻量版。包名不变，不内置任何影视资源。\n\n## 更新内容\n\n- 加固本地媒体代理与会话隔离，防止未授权请求进入插件回调。\n- 优化代理关闭时的连接回收及播放列表路由稳定性。\n- 保持旧系统编译兼容；依赖非标准、未授权的插件回调可能需要插件方适配。\n\n请通过官方渠道获取应用，核对安装包校验值与原正式签名。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-lite-v0.5.14"

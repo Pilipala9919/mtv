@@ -1,30 +1,35 @@
 {
   "schema": 1,
   "platform": "windows",
-  "versionName": "0.7.11",
+  "versionName": "0.7.12",
   "prerelease": false,
-  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-25T14:23:23Z -->\n\n# Marco Movie Windows x64 0.7.11\n\n发布日期：2026-12-22。应用版本 `0.7.11`（构建号 `88`）；支持 Windows 10 / 11（64 位安装版与绿色便携版）。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复 Windows 首页多个精选专题板块未正常显示的问题**：\n  - Windows 首页现完整接入「首页板块与排序」配置，正常展示并按顺序排布「最近在看」「光影风向标」「月度策划」「热播剧影榜」「灵感片单」「影业档案室」「口碑典藏馆」与「为你呈现（片源最新更新）」。\n  - 隐私空间保持严格隔离（解锁隐私空间时自动隐藏公开精选专题与公开观看历史），当前片源暂无首页推荐片单时仍可正常浏览已开启的专题板块。\n- **首页专题桌面端体验与排序设置完善**：\n  - 「设置 → 首页与排版 → 首页板块与排序」新增上下箭头调整展示顺序与「恢复默认排序与显示」，开关与排序变更即时同步至首页。\n  - 各专题板块与专题海报墙全面适配 Windows 温润陶瓷深/浅色主题、大字体缩放与宽屏多列网格（支持 `Esc` 键返回及入场动画防误触）；横向专题行支持鼠标悬停翻页箭头、拖拽与 `Shift + 滚轮` 横向滚动，普通垂直滚轮顺畅滚动首页不被拦截。\n  - 补全 Windows 详情页从精选专题进入时的「匹配已添加片源」状态提示、跨源聚合及无匹配资源引导卡片。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`4bbaa38e`](https://github.com/Pilipala9919/MarcoMovie/commit/4bbaa38e60a6e2e85923975658ede79d4e802deb)\n- CI 全量验证记录：[Run #51075602066](https://github.com/Pilipala9919/MarcoMovie/actions/runs/51075602066)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.11-windows-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64-setup.exe` | 73491993 | `444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4` |\n| `MarcoMovie-0.7.11-windows-x64.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-0.7.11-windows-x64-portable.zip` | 105167531 | `9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c` |\n| `MarcoMovie-windows-v0.7.11-source.zip` | 67260731 | `9c3c9eb2a6221b90a8a6ca439acc8f8d60f0beda4ccb64efb58be64a5669f34e` |\n",
+  "staged": true,
+  "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/\n\n<!-- publish-after: 2026-12-30T07:19:36Z -->\n\n# Marco Movie Windows x64 0.7.12\n\n2026 年 12 月 27 日发布，构建号 89。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。\n\n## 播放与画质\n\n- 改进 MPV 的 D3D11 硬解与共享纹理传递。支持的设备在原生 4K 输出时可省去一次整帧复制，并给视频渲染预留准备时间。优化窗口缩放、切换全屏和退出时的纹理回收。\n- 在「设置 → 播放 → 显卡与 4K 输出」选择自动、原生或节能。自动档优先按显示尺寸输出，低配置设备可使用节能档。要保留显示范围内的原始细节，请选原生。节能档将 4K 视频纹理长边限制至 2560 像素。\n- 根据显卡能力和内存开放不同的超分与画质档位，超分需手动开启。播放 4K 及更高分辨率片源时自动暂停超分。\n- 支持可拖动的画中画小窗。连续播放时可提前准备下一集，缩短换集等待，预加载失败时可重新解析。\n\n## 界面与模块\n\n- 统一有片源的首页、搜索、详情和播放页的布局与按钮样式，调整浅色主题按钮的边缘、高光和禁用状态。\n- 「设置 → 模块管理」支持按需安装 Python、Node.js 及七组 Python 扩展。使用特定脚本源时请按提示安装所需模块。首次下载需要联网，请仅添加信任的源。\n\n## 验证范围\n\n本版在 RTX 4060 Ti 上验证了原生 3840 × 2160 窗口输出及 2560 × 1440 显示器全屏播放，完成 48 次窗口切换。不同核显、驱动、物理 4K 屏及 HDR 片源的表现仍可能有差异。如遇卡顿，请反馈显卡型号、驱动版本、屏幕分辨率、播放内核和片源规格。\n\n## 验证记录与安装包 SHA-256\n\n- 构建提交 [47612468](https://github.com/Pilipala9919/MarcoMovie/commit/476124688ce64bf6664b41fff01fd186df83c699)\n- Windows 本地 Release 构建及 319 项回归通过。\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.12-windows-setup.exe` | 64335602 | `f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64` |\n| `MarcoMovie-0.7.12-windows-x64-portable.zip` | 86001601 | `fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582` |\n| `MarcoMovie-0.7.12-windows-x64-setup.exe` | 64335602 | `f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64` |\n| `MarcoMovie-0.7.12-windows-x64.zip` | 86001601 | `fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582` |\n| `MarcoMovie-windows-v0.7.12-source.zip` | 68280693 | `0556c497f370f52a083d5f2df38aa9da65be6214d05ed881490b1b398a335947` |\n",
   "packages": {
-    "MarcoMovie-0.7.11-windows-x64-setup.exe": {
-      "size": 73491993,
-      "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.11-windows-x64-setup.exe"
+    "MarcoMovie-0.7.12-windows-x64-setup.exe": {
+      "size": 64335602,
+      "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.12-windows-x64-setup.exe",
+      "github_asset_id": 950905322
     },
-    "MarcoMovie-0.7.11-windows-x64-portable.zip": {
-      "size": 105167531,
-      "sha256": "9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.11-windows-x64-portable.zip"
+    "MarcoMovie-0.7.12-windows-x64-portable.zip": {
+      "size": 86001601,
+      "sha256": "fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.12-windows-x64-portable.zip",
+      "github_asset_id": 950905338
     },
-    "MarcoMovie-0.7.11-windows-setup.exe": {
-      "size": 73491993,
-      "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.11-windows-setup.exe"
+    "MarcoMovie-0.7.12-windows-setup.exe": {
+      "size": 64335602,
+      "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.12-windows-setup.exe",
+      "github_asset_id": 950905325
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.11",
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.12",
   "windows": {
-    "size": 73491993,
-    "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
-    "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.11-windows-setup.exe"
+    "size": 64335602,
+    "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
+    "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.12-windows-setup.exe",
+    "github_asset_id": 950905325
   }
 }
