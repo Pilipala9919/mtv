@@ -133,9 +133,9 @@
     "folder": "/MarcoMovie/Windows绿色版",
     "share_url": "https://pan.baidu.com/s/1MV4aEnKNsh_6Qg1Pwsai6A?pwd=53e4",
     "code": "53e4",
-    "file": "MarcoMovie-0.7.11-windows-x64-portable.zip",
-    "version": "0.7.11",
-    "sha256": "9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c",
+    "file": "MarcoMovie-0.7.12-windows-x64-portable.zip",
+    "version": "0.7.12",
+    "sha256": "fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582",
     "note_version": "0.7.11"
   },
   "android-lite": {
