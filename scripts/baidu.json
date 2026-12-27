@@ -106,9 +106,9 @@
     "folder": "/MarcoMovie/Windows安装版",
     "share_url": "https://pan.baidu.com/s/1hj9IEgNkwYkqlkdxS0fSDw?pwd=q728",
     "code": "q728",
-    "file": "MarcoMovie-0.7.11-windows-x64-setup.exe",
-    "version": "0.7.11",
-    "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
+    "file": "MarcoMovie-0.7.12-windows-x64-setup.exe",
+    "version": "0.7.12",
+    "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
     "note_version": "0.7.11"
   },
   "macos": {

@@ -26,17 +26,17 @@
   "windows-setup": {
     "folder": "/MarcoMovie/Windows安装版",
     "share_url": "https://pan.quark.cn/s/340eb49a4242",
-    "file": "MarcoMovie-0.7.11-windows-x64-setup.exe",
-    "version": "0.7.11",
-    "sha256": "444162c7ad752321192ded20633b764f638aae08a89c7fe2aff4d31479a5d1e4",
+    "file": "MarcoMovie-0.7.12-windows-x64-setup.exe",
+    "version": "0.7.12",
+    "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
     "note_version": "0.7.11"
   },
   "windows-zip": {
     "folder": "/MarcoMovie/Windows绿色版",
     "share_url": "https://pan.quark.cn/s/097b525e7317",
-    "file": "MarcoMovie-0.7.11-windows-x64-portable.zip",
-    "version": "0.7.11",
-    "sha256": "9cc071d6df86cd2d1989fb662ccb7a345eb544222fd943f0d7ff24993e82123c",
+    "file": "MarcoMovie-0.7.12-windows-x64-portable.zip",
+    "version": "0.7.12",
+    "sha256": "fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582",
     "note_version": "0.7.11"
   },
   "macos": {
