@@ -202,6 +202,26 @@ class PackageTests(unittest.TestCase):
         self.assertEqual((self.out/names[2]).read_bytes(), body)
         self.assertEqual((self.out/(names[2]+'.sha256')).read_text().split(), [digest, names[2]])
 
+    def test_windows_staged_checksums_follow_live_ota_until_publication(self):
+        names = ['MarcoMovie-0.7.12-windows-' + suffix
+                 for suffix in ('x64-setup.exe', 'x64-portable.zip', 'setup.exe')]
+        assets = self.assets(*names)
+        for i, asset in enumerate(assets, 1):
+            asset['id'] = i
+        draft = dict(self.release, draft=True, published_at=None, tag_name='windows-v0.7.12',
+                     created_at='2026-12-27T07:19:36Z', assets=assets)
+        (self.out / 'updates/windows-ota.json').write_text('{"versionName":"0.7.11"}')
+        base = 'https://github.com/Pilipala9919/MarcoMovie/releases/download/windows-v0.7.12/'
+        def asset_info(rel, name, output):
+            return base + name, 123456, 'b' * 64, None
+        with patch.object(m, 'platform_asset', side_effect=asset_info), patch.object(m, 'refresh_stars', lambda s: s):
+            for staged in (True, False):
+                m.sync(self.out, [dict(draft, draft=staged, published_at=None if staged else '2026-12-30T08:00:00Z')])
+                page = (self.out / 'index.html').read_text(encoding='utf-8')
+                for name in names[:2]:
+                    self.assertIn('href="' + (m.BASE + 'ota/' if staged else base) + name + '.sha256"', page)
+                self.assertNotIn(names[2] + '.sha256', page)
+
     def test_missing_or_different_windows_updater_alias_prevents_all_writes(self):
         names = ['MarcoMovie-0.5.1-windows-x64-setup.exe', 'MarcoMovie-0.5.1-windows-x64-portable.zip']
         legacy = 'MarcoMovie-0.5.1-windows-setup.exe'

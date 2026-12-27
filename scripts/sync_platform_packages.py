@@ -790,16 +790,6 @@ def sync(output, releases=None):
                         and all(prev_ota.get(k) == v for k, v in ota_optional_fields.items())
                     )
 
-            card_version = version
-            for suffix, package, q_key in cards_to_patch:
-                if netdisk_ready(q_key, package, version):
-                    page = patch_card(page, suffix, package,
-                                      quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
-                else:
-                    print(f'{platform} {version}: card held until both netdisks confirm')
-                    card_version = gated_version(q_key, version)
-            versions[platform] = card_version
-
             # Legacy feed updates immediately (even while staged) so old clients
             # see the update prompt + manual-download notice without in-app download.
             if not legacy_unchanged:
@@ -829,6 +819,20 @@ def sync(output, releases=None):
             ota_feed_now = (not staged) or (
                 past_cutover and not manual_only_marker and not missing_staged_asset_id
             )
+            card_version = version
+            for suffix, package, q_key in cards_to_patch:
+                if netdisk_ready(q_key, package, version):
+                    # GitHub draft checksum URLs return 404 during the site-first window.
+                    if platform == 'windows' and staged and ota_feed_now:
+                        name = package['url'].rsplit('/', 1)[-1]
+                        package = ota_packages[name]
+                    page = patch_card(page, suffix, package,
+                                      quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))
+                else:
+                    print(f'{platform} {version}: card held until both netdisks confirm')
+                    card_version = gated_version(q_key, version)
+            versions[platform] = card_version
+
             if not ota_feed_now:
                 print(f'{platform} {version} staged: card and legacy manual-notice feed updated, '
                       f'{platform}-ota.json waits for publication')
