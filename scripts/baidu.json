@@ -106,9 +106,9 @@
     "folder": "/MarcoMovie/Windows安装版",
     "share_url": "https://pan.baidu.com/s/1hj9IEgNkwYkqlkdxS0fSDw?pwd=q728",
     "code": "q728",
-    "file": "MarcoMovie-0.7.12-windows-x64-setup.exe",
-    "version": "0.7.12",
-    "sha256": "f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64",
+    "file": "MarcoMovie-0.7.13-windows-x64-setup.exe",
+    "version": "0.7.13",
+    "sha256": "69aef2b6febc74a77c11d401c21f5a228c2c92e04d26f1579f1917c1e93551b9",
     "note_version": "0.7.11"
   },
   "macos": {
@@ -133,9 +133,9 @@
     "folder": "/MarcoMovie/Windows绿色版",
     "share_url": "https://pan.baidu.com/s/1MV4aEnKNsh_6Qg1Pwsai6A?pwd=53e4",
     "code": "53e4",
-    "file": "MarcoMovie-0.7.12-windows-x64-portable.zip",
-    "version": "0.7.12",
-    "sha256": "fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582",
+    "file": "MarcoMovie-0.7.13-windows-x64-portable.zip",
+    "version": "0.7.13",
+    "sha256": "4abda8c0e7785249347c3eb275a93897b907e3e1e2281fb538d5985d4a61de30",
     "note_version": "0.7.11"
   },
   "android-lite": {
