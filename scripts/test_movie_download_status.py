@@ -41,8 +41,8 @@ class DownloadStatusTests(unittest.TestCase):
         self.assertNotIn('同步中', result)
         self.assertNotIn('旧版', result)
         self.assertIn('夸克下载', result)
-        self.assertIn('百度下载', result)
-        self.assertEqual(result.count('data-sync-state="ready"'), 2)
+        self.assertNotIn('百度下载', result)
+        self.assertEqual(result.count('data-sync-state="ready"'), 1)
         self.assertEqual(HASH.findall(result), ['a'*64])
         self.assertEqual(result, self.apply(result))
 
@@ -53,7 +53,7 @@ class DownloadStatusTests(unittest.TestCase):
         self.assertNotIn('旧版', one)
         self.b.update(entry('baidu', '0.7.28', 'android-tv.apk', 'a'*64))
         both = self.apply(one)
-        self.assertEqual(both.count('data-sync-state="ready"'), 2)
+        self.assertEqual(both.count('data-sync-state="ready"'), 1)
         self.assertEqual(both, self.apply(both))
 
     def test_invalid_record_keeps_existing_buttons(self):
@@ -61,7 +61,7 @@ class DownloadStatusTests(unittest.TestCase):
         self.b['share_url'] = 'https://evil.invalid/'
         result = self.apply()
         self.assertIn('夸克下载', result)
-        self.assertIn('百度下载', result)
+        self.assertNotIn('百度下载', result)
         self.assertNotIn('同步中', result)
 
     def test_next_release_repatches_card_without_hash_collision(self):
@@ -83,7 +83,7 @@ class DownloadStatusTests(unittest.TestCase):
         result = render(page, manifests)
         self.assertNotIn('同步中', result)
         self.assertNotIn('旧版', result)
-        self.assertEqual(result.count('data-sync-state="ready"'), 4)
+        self.assertEqual(result.count('data-sync-state="ready"'), 2)
 
     def test_real_page_is_idempotent_all_cards_are_covered(self):
         root = Path(__file__).resolve().parents[1]
@@ -91,7 +91,7 @@ class DownloadStatusTests(unittest.TestCase):
         rendered = refresh(page, root/'scripts')
         self.assertEqual(rendered, refresh(rendered, root/'scripts'))
         self.assertEqual(len(list(CARD.finditer(rendered))), 10)
-        self.assertEqual(rendered.count('data-sync-state='), 20)
+        self.assertEqual(rendered.count('data-sync-state='), 10)
 
 
 if __name__ == '__main__':

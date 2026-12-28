@@ -15,9 +15,11 @@ SUFFIXES = {
 }
 LEGACY = {'android-tv': 'preview.apk', 'android-mobile': 'mobile.apk',
           'android-lite': 'lite.apk'}
+# Baidu was removed from the public site on 2026-12-29 (one-week revenue
+# test; Baidu sync keeps running for a future mini-program entry).
+# Only Quark buttons are rendered.
 PROVIDERS = {
     'quark': ('夸克', r'https://pan\.quark\.cn/s/[A-Za-z0-9_-]+'),
-    'baidu': ('百度', r'https://pan\.baidu\.com/s/[A-Za-z0-9_-]+(?:\?pwd=[A-Za-z0-9]+)?'),
 }
 CARD = re.compile(r'<div class="dl" data-platform="([^"]+)">.*?</div>', re.S)
 STATUS = re.compile(r'(<span class="card-status">)[^<]*(</span>)')
@@ -60,10 +62,10 @@ def provider_state(platform, provider, version, digest, record):
 def render(page, manifests):
     """Normalize provider buttons without exposing sync progress.
 
-    The card version only advances once both netdisk manifests confirm the
+    The card version only advances once the Quark manifest confirms the
     new package (see sync_platform_packages), so the public page never shows
-    a syncing badge or an older-version button: both buttons always read
-    plain 夸克下载 / 百度下载 and merge into the free-get modal.
+    a syncing badge or an older-version button: the button always reads
+    plain 夸克下载 and the free-get script renames it to 免费获取.
     """
     def patch(match):
         platform, card = match[1], match[0]
@@ -82,14 +84,18 @@ def render(page, manifests):
                     and isinstance(record.get('share_url'), str)
                     and re.fullmatch(PROVIDERS[provider][1], record['share_url'])):
                 # No usable permanent link on record: keep the page's
-                # existing button rather than disabling the download.
+                # existing Quark button rather than disabling the
+                # download; drop any leftover Baidu control.
+                card = re.sub(r'\s*<a\b[^>]*href="https://pan\.baidu\.com/s/[^"]*"[^>]*>[^<]*</a>', '', card)
                 return STATUS.sub(lambda m: m[1] + m[2], card)
             link = html.escape(record['share_url'], quote=True)
-            buttons.append(f'<a class="btn btn-half" data-provider="{provider}" '
+            buttons.append(f'<a class="btn" data-provider="{provider}" '
                            f'data-sync-state="ready" href="{link}" '
                            f'target="_blank" rel="noopener">{label}下载</a>')
         provider_control = r'(?:<a\b[^>]*(?:href="https://pan\.(?:quark\.cn|baidu\.com)/s/[^"]+"|data-provider="(?:quark|baidu)")[^>]*>[^<]*</a>|<span\b[^>]*data-provider="(?:quark|baidu)"[^>]*>[^<]*</span>)'
-        pair = re.compile(provider_control + r'\s*' + provider_control)
+        # One Quark control now; a leftover Baidu control from an older
+        # page is consumed and dropped by the optional second match.
+        pair = re.compile(provider_control + r'(?:\s*' + provider_control + r')?')
         card, count = pair.subn(lambda _: ' '.join(buttons), card)
         if count != 1:
             raise ValueError('Expected provider controls on Movie card: ' + platform)

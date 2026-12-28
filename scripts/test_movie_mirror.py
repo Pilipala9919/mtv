@@ -346,8 +346,8 @@ class MirrorTests(unittest.TestCase):
         self.assertIn('https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.5.9-android-tv/MarcoMovie-0.5.9-android-tv.apk', page)
         self.assertIn('1.2 MB', page)
         self.assertIn('a' * 64, page)
-        self.assertIn('<a class="btn btn-half" href="https://pan.quark.cn/s/tv123" target="_blank" rel="noopener">夸克下载</a>', page)
-        self.assertIn('<a class="btn btn-half" href="https://pan.baidu.com/s/baidu1?pwd=ab12" target="_blank" rel="noopener">百度下载</a>', page)
+        self.assertIn('<a class="btn" href="https://pan.quark.cn/s/tv123" target="_blank" rel="noopener">夸克下载</a>', page)
+        self.assertNotIn('>百度下载</a>', page)
         self.assertNotIn('baidu-code', page)
         self.assertNotIn('百度提取码', page)
 
@@ -416,9 +416,9 @@ class MirrorTests(unittest.TestCase):
         with patch.object(m, 'load_quark_links', return_value=links), patch.object(m, 'load_baidu_links', return_value=baidu):
             self.sync()
         page = (self.out / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('<a class="btn btn-half" href="https://pan.baidu.com/s/baidu1?pwd=ab12" target="_blank" rel="noopener">百度下载</a>', page)
-        self.assertIn('<a class="btn btn-half" href="https://pan.baidu.com/s/baidu2?pwd=cd34" target="_blank" rel="noopener">百度下载</a>', page)
-        self.assertIn('<a class="btn btn-half" href="https://pan.quark.cn/s/tv123" target="_blank" rel="noopener">夸克下载</a>', page)
+        # 2026-12-29: Baidu removed from the public site; Quark only.
+        self.assertNotIn('>百度下载</a>', page)
+        self.assertIn('<a class="btn" href="https://pan.quark.cn/s/tv123" target="_blank" rel="noopener">夸克下载</a>', page)
         self.assertNotIn('btn-baidu', page)
         self.assertNotIn('baidu-code', page)
         self.assertNotIn('百度提取码', page)
@@ -443,8 +443,9 @@ class MirrorTests(unittest.TestCase):
         self.assertIn('href="' + mobile_gh + '.sha256"', page)
         self.assertIn('https://pan.quark.cn/s/tv123', page)
         self.assertIn('https://pan.quark.cn/s/mo456', page)
-        self.assertIn('https://pan.baidu.com/s/baidu1?pwd=ab12', page)
-        self.assertIn('https://pan.baidu.com/s/baidu2?pwd=cd34', page)
+        # 2026-12-29: Baidu removed from the public site.
+        self.assertNotIn('https://pan.baidu.com/s/baidu1?pwd=ab12', page)
+        self.assertNotIn('https://pan.baidu.com/s/baidu2?pwd=cd34', page)
         self.assertNotIn('百度提取码', page)
         self.assertTrue((self.out / 'MarcoMovie-0.4.12-preview.apk').exists())
         self.assertTrue((self.out / 'MarcoMovie-0.4.12-mobile.apk').exists())

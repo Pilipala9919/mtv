@@ -564,16 +564,17 @@ def sync(output, releases=None):
     baidu_manifest = load_manifest('baidu.json')
 
     def netdisk_ready(q_key, package, version):
-        # The public card only advances to a new version once BOTH netdisk
-        # manifests confirm that exact package (version + sha256). The
-        # workflow runs this patcher again after the Quark/Baidu uploads,
-        # so a gated card moves on the second pass. Missing manifests or
+        # The public card only advances to a new version once the Quark
+        # manifest confirms that exact package (version + sha256); Baidu
+        # left the public site on 2026-12-29 so it no longer gates.
+        # The workflow runs this patcher again after the uploads, so a
+        # gated card moves on the second pass. Missing manifests or
         # records (tests, brand-new platform) do not gate.
-        if not quark_manifest or not baidu_manifest:
+        if not quark_manifest:
             return True
-        for manifest in (quark_manifest, baidu_manifest):
+        for manifest in (quark_manifest,):
             record = manifest.get(q_key)
-            if not isinstance(record, dict):
+            if not isinstance(record, dict) or not record.get('version') or not record.get('sha256'):
                 return True
             if record.get('version') != version or record.get('sha256') != package['sha256']:
                 return False
