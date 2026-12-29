@@ -158,6 +158,30 @@ class PackageTests(unittest.TestCase):
         upgraded = (self.out / 'index.html').read_text(encoding='utf-8')
         self.assertIn('href="https://pan.quark.cn/s/tvosshare1" target="_blank" rel="noopener">夸克下载</a>', upgraded)
 
+    def test_harmonyos_sync_without_public_download_card(self):
+        # 2026-12-29: HarmonyOS native build is in filing review; the
+        # website shows a standalone notice instead of a download card.
+        # Sync must still succeed (feeds/OTA keep updating) and must not
+        # resurrect a HarmonyOS download button.
+        import re as _re
+        page = _re.sub(r'<div class="dl"><h3>harmonyos\.hap</h3>.*?</div>', '', self.page, flags=_re.S)
+        page = page.replace('<section class="block"',
+            '<div class="harmony-status" role="status"><strong>HarmonyOS 原生版本正在备案审核中</strong></div>'
+            '<section class="block"')
+        (self.out / 'index.html').write_text(page, encoding='utf-8')
+        name = 'MarcoMovie-0.2.3-harmonyos-universal.hap'
+        rel = dict(tag_name='harmonyos-v0.2.3', published_at='2026-12-19T00:00:00Z',
+                   draft=False, prerelease=False, body='HarmonyOS 0.2.3',
+                   assets=self.assets(name, 'MarcoMovie-0.2.3-harmonyos.hap'))
+        with patch.object(m, 'platform_asset', side_effect=lambda rel, n, out: ('https://fixture.invalid/' + n, 2097152, 'd'*64, None)):
+            versions = m.sync(self.out, [rel])
+        self.assertEqual(versions, {'harmonyos': '0.2.3'})
+        written = (self.out / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('HarmonyOS 原生版本正在备案审核中', written)
+        self.assertNotIn('data-platform="harmonyos"', written)
+        self.assertNotIn(name + '.sha256', written)
+        self.assertTrue((self.out / 'updates/harmonyos-ota.json').exists())
+
     def test_baidu_button_survives_sync_and_quark_rewrite_uses_half_width(self):
         # 2026-12-05: a card that already has a Baidu button keeps it
         # through a sync, and a Quark button rewritten from a mirror link

@@ -204,6 +204,9 @@ PAGE_CSS = """
     font-size:12px;line-height:1.6;color:var(--text);word-break:break-all;
   }
   .package-check .check-link{display:inline-block;margin-top:8px;font-size:13px}
+  .harmony-status{margin-top:20px;border:1px solid rgba(255,179,64,.45);border-radius:18px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+  .harmony-status strong{font-size:17px;font-weight:700}
+  .harmony-status span{color:var(--muted);font-size:15px}
 
   /* ---------- 步骤（编号行，与 TV 一致） ---------- */
   .steps{margin-top:40px}
@@ -1010,11 +1013,15 @@ def sync(output):
     <div class="dl-grid reveal" style="--d:0.3s">
 {''.join(download_cards)}
     </div>
+    <div class="harmony-status reveal" role="status">
+      <strong>HarmonyOS 原生版本正在备案审核中</strong>
+      <span>审核通过后将在官网开放下载。</span>
+    </div>
     {fallback_link}
     <div class="steps reveal">
       <ol>
         <li><strong>下载核对</strong><br><span>按设备选对应安装包，下载后核对 SHA-256 再安装。</span></li>
-        <li><strong>安装</strong><br><span>Android 电视 / 手机直接安装；Apple TV 自签或巨魔安装 IPA；鸿蒙 NEXT 签名安装 HAP；Windows 运行向导或解压；macOS 拖入应用程序。</span></li>
+        <li><strong>安装</strong><br><span>Android 电视 / 手机直接安装；Apple TV 自签或巨魔安装 IPA；Windows 运行向导或解压；macOS 拖入应用程序。</span></li>
         <li><strong>导入配置</strong><br><span>按应用内提示导入自己的配置，自行合法获取内容与配置。</span></li>
       </ol>
     </div>

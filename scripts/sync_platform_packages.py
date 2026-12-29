@@ -24,6 +24,12 @@ SUFFIXES = {
 OPTIONAL_SUFFIXES = {
     'ios': ('ios14-unsigned.ipa',),
 }
+# 2026-12-29: the HarmonyOS native build is in filing review, so its
+# public website download was removed and replaced by a standalone
+# status notice. Feeds, OTA and netdisk sync keep running; only the
+# public download-card patch is skipped, otherwise patch_card would
+# fail on the missing card and block every other platform.
+PUBLIC_DOWNLOAD_SUSPENDED = {'harmonyos'}
 # Unified OTA channel cutover across all non-Android MarcoMovie OTA platforms:
 # - Pre-cutover baselines below represent the last release on the legacy feed.
 # - First release strictly > baseline (cutover version):
@@ -822,6 +828,8 @@ def sync(output, releases=None):
             )
             card_version = version
             for suffix, package, q_key in cards_to_patch:
+                if platform in PUBLIC_DOWNLOAD_SUSPENDED:
+                    continue
                 if netdisk_ready(q_key, package, version):
                     # GitHub draft checksum URLs return 404 during the site-first window.
                     if platform == 'windows' and staged and ota_feed_now:
@@ -870,6 +878,8 @@ def sync(output, releases=None):
                                   and all(previous.get(k) == v for k, v in optional_fields.items()))
         card_version = version
         for suffix, package, q_key in cards_to_patch:
+            if platform in PUBLIC_DOWNLOAD_SUSPENDED:
+                continue
             if netdisk_ready(q_key, package, version):
                 page = patch_card(page, suffix, package,
                                   quark_url=(quark_manifest.get(q_key) or {}).get('share_url'))

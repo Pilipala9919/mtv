@@ -90,8 +90,13 @@ class DownloadStatusTests(unittest.TestCase):
         page = (root/'movie/index.html').read_text(encoding='utf-8')
         rendered = refresh(page, root/'scripts')
         self.assertEqual(rendered, refresh(rendered, root/'scripts'))
-        self.assertEqual(len(list(CARD.finditer(rendered))), 10)
-        self.assertEqual(rendered.count('data-sync-state='), 10)
+        self.assertEqual(len(list(CARD.finditer(rendered))), 9)
+        self.assertEqual(rendered.count('data-sync-state='), 9)
+        # 2026-12-29: HarmonyOS download removed while the native build
+        # is in filing review; only the standalone notice remains.
+        self.assertNotIn('data-platform="harmonyos"', rendered)
+        self.assertNotIn('pan.quark.cn/s/fb5983e623c9', rendered)
+        self.assertIn('HarmonyOS 原生版本正在备案审核中', rendered)
 
 
 if __name__ == '__main__':

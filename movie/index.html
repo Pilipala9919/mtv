@@ -139,6 +139,9 @@
     font-size:12px;line-height:1.6;color:var(--text);word-break:break-all;
   }
   .package-check .check-link{display:inline-block;margin-top:8px;font-size:13px}
+  .harmony-status{margin-top:20px;border:1px solid rgba(255,179,64,.45);border-radius:18px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+  .harmony-status strong{font-size:17px;font-weight:700}
+  .harmony-status span{color:var(--muted);font-size:15px}
 
   /* ---------- 步骤（编号行，与 TV 一致） ---------- */
   .steps{margin-top:40px}
@@ -331,13 +334,6 @@
         <a class="btn" data-provider="quark" data-sync-state="ready" href="https://pan.quark.cn/s/1b944e395566" target="_blank" rel="noopener">夸克下载</a>
         <details class="package-check"><summary>校验</summary><code>SHA-256：98bf35c341e3d0bee4565cf6cdcd30050649b2cd447e8120e6d571b56338336e</code><a class="check-link" href="https://marcotv.wlj9919.top/movie/MarcoMovie-0.2.2-tvos-appletv-unsigned.ipa.sha256" target="_blank" rel="noopener">校验文件</a></details>
       </div>
-      <div class="dl" data-platform="harmonyos">
-        <h3>HarmonyOS NEXT 通用版 (HAP) <!-- 状态标签：自动根据两个网盘同步记录更新 --><span class="card-status"></span></h3>
-        <p class="card-meta"><span class="package-version">0.2.3</span> · 53.1 MB</p>
-        <p class="card-note">HarmonyOS NEXT API 12+ · 手机 / 平板 / 智慧屏单包自适应 · 需签名后安装</p>
-        <a class="btn" data-provider="quark" data-sync-state="ready" href="https://pan.quark.cn/s/fb5983e623c9" target="_blank" rel="noopener">夸克下载</a>
-        <details class="package-check"><summary>校验</summary><code>SHA-256：b885807a0a9f45bd6a9fbd163fd4e5f8abe510386980f27f6adcb3c9dbe57651</code><a class="check-link" href="https://github.com/Pilipala9919/MarcoMovie/releases/download/harmonyos-v0.2.3/MarcoMovie-0.2.3-harmonyos-universal.hap.sha256" target="_blank" rel="noopener">校验文件</a></details>
-      </div>
       <div class="dl" data-platform="windows-setup">
         <h3>Windows 安装版（推荐） <!-- 状态标签：自动根据两个网盘同步记录更新 --><span class="card-status"></span></h3>
         <p class="card-meta"><span class="package-version">0.7.13</span> · 61.4 MB</p>
@@ -367,10 +363,14 @@
         <details class="package-check"><summary>校验</summary><code>SHA-256：27b368ce25f2b87a4c9438aa317ec66f5b131e703a461bd0123a0d47155d9626</code><a class="check-link" href="https://marcotv.wlj9919.top/movie/MarcoMovie-0.5.14-android-lite.apk.sha256" target="_blank" rel="noopener">校验文件</a></details>
       </div>
     </div>
+    <div class="harmony-status reveal" role="status">
+      <strong>HarmonyOS 原生版本正在备案审核中</strong>
+      <span>审核通过后将在官网开放下载。</span>
+    </div>
     <div class="steps reveal">
       <ol>
         <li><strong>下载核对</strong><br><span>按设备选对应安装包，下载后核对 SHA-256 再安装。</span></li>
-        <li><strong>安装</strong><br><span>Android 电视 / 手机直接安装；Apple TV 自签或巨魔安装 IPA；鸿蒙 NEXT 签名安装 HAP；Windows 运行向导或解压；macOS 拖入应用程序。</span></li>
+        <li><strong>安装</strong><br><span>Android 电视 / 手机直接安装；Apple TV 自签或巨魔安装 IPA；Windows 运行向导或解压；macOS 拖入应用程序。</span></li>
         <li><strong>导入配置</strong><br><span>按应用内提示导入自己的配置，自行合法获取内容与配置。</span></li>
       </ol>
     </div>

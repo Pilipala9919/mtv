@@ -200,6 +200,11 @@ class MirrorTests(unittest.TestCase):
         self.assertIn('src="/assets/donate-wechat.jpg"', page)
         self.assertIn('src="/assets/donate-alipay.jpg"', page)
         self.assertIn("document.getElementById('release-platform')", page)
+        # 2026-12-29: no HarmonyOS download card; standalone filing
+        # review notice below the download grid instead.
+        self.assertNotIn('data-platform="harmonyos"', page)
+        self.assertIn('HarmonyOS 原生版本正在备案审核中', page)
+        self.assertNotIn('鸿蒙 NEXT 签名安装 HAP', page)
 
     def test_changelog_numbered_items_render_as_list(self):
         body = ('\ufeff### Marco Movie 0.4.12 正式版更新内容\n\n'

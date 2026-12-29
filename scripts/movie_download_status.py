@@ -21,6 +21,10 @@ LEGACY = {'android-tv': 'preview.apk', 'android-mobile': 'mobile.apk',
 PROVIDERS = {
     'quark': ('夸克', r'https://pan\.quark\.cn/s/[A-Za-z0-9_-]+'),
 }
+# 2026-12-29: HarmonyOS native build is in filing review; the public
+# download card was replaced by a standalone status notice, so there
+# is no provider button to render for it.
+PUBLIC_DOWNLOAD_SUSPENDED = {'harmonyos'}
 CARD = re.compile(r'<div class="dl" data-platform="([^"]+)">.*?</div>', re.S)
 STATUS = re.compile(r'(<span class="card-status">)[^<]*(</span>)')
 VERSION = re.compile(r'<span class="package-version">(\d+\.\d+\.\d+)</span>')
@@ -69,6 +73,8 @@ def render(page, manifests):
     """
     def patch(match):
         platform, card = match[1], match[0]
+        if platform in PUBLIC_DOWNLOAD_SUSPENDED:
+            return card
         if platform not in SUFFIXES or not STATUS.search(card):
             return card
         version_match, digest_match = VERSION.search(card), HASH.search(card)
