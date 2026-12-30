@@ -13,7 +13,7 @@
     "file": "MarcoMovie-0.8.6-android-mobile.apk",
     "version": "0.8.6",
     "sha256": "ea45e6018fe760b5e5560e265ab50ae9bd8c9b8bc3769f5421e6b3a3e4f89442",
-    "note_version": "0.8.5"
+    "note_version": "0.8.6"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
