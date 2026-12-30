@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.8.5",
-  "versionCode": 148,
+  "versionName": "0.8.6",
+  "versionCode": 149,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T03:39:47Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.5\n\n2026 年 12 月 30 日发布，版本代码 `148`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 播放信息与弹幕设置弹窗横竖屏尺寸及滚动修复\n\n- **修复播放信息弹窗底部内容无法上滑的问题**：改为基于 `MainActivity` 实时窗口尺寸而非缓存 `DisplayMetrics` 判定横竖屏与弹窗宽高，彻底解决自定义显示缩放下横屏全屏打开「播放信息」时弹窗仍按竖屏高度（超出现有横屏高度）撑出屏幕底部、导致第 5 张「设备与屏幕」卡片始终无法滑到底的问题。\n- **横屏播放信息完整 Bento 视图与底部留白保障**：横屏全屏下正确启用双栏 Bento 布局并将实时指标行并入可滚动区域，补充弹窗显示后的 `Window.setLayout` 尺寸锁定与底部安全留白，确保横屏、竖屏短剧模式及分屏小窗下均能顺畅滑到最底部并完整显示全部硬件与屏幕参数。\n- **同步修正弹幕设置横屏标题栏排布判定**：将「弹幕设置」顶栏标签内联判断同步改为读取实时窗口宽高，避免横屏切换后误沿用竖屏尺寸导致顶栏布局错位。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.5-preview/MarcoMovie-0.8.5-mobile.apk",
-  "size": 104301302,
-  "sha256": "aa60dfa6965d3c5a3b44729c0831ffef2a8ed0568e1d1b4d73272636ab07ddb3",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.5-mobile.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T04:38:45Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.6\n\n2026 年 12 月 30 日发布，版本代码 `149`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 杜比视界 MPV 蓝屏有声无画修复与卡包弹窗边缘裁剪修正\n\n- **修复 MPV 播放杜比视界蓝屏（有声无画、HDR10 正常）的问题**：移除 `DolbyVision_P5_ForceIPT.glsl` 中仅 `vo=gpu-next` (`libplacebo`) 才支持的 `linearize()` 宏调用与 `textureLod()`，拆分为纯 GLSL ES 兼容的 PQ 与 SDR 两套强制 IPT 转换着色器并升级缓存文件名，彻底消除在 `vo=gpu`（如 Android 16+ Mali / 天玑 / 麒麟保护路径或 VO 回退路径）下着色器编译失败触发的纯蓝清屏（`RGB(0,13,128)`）；同步修正 `vo=gpu` 路由，避免对携带标准 HDR10 基层的杜比 Profile 7 / 8 误挂 Profile 5 IPT 着色器，并在切换 `vo` 时于 `vo=null` 阶段完成着色器同步。\n- **修复源与资源卡包拉起网盘等卡片时左右边缘按钮被裁剪的问题**：重构拉起卡片详情面板的水平宽度与内边距计算（`computePopupPanelMetrics`），使滚动视口严格宽于 4 枚快捷按钮与内容卡片并保留安全侧边留白，彻底消除「扫码授权」「一键同步」等左右两端按钮圆角与描边被裁平的现象。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.6-preview/MarcoMovie-0.8.6-mobile.apk",
+  "size": 104301395,
+  "sha256": "ea45e6018fe760b5e5560e265ab50ae9bd8c9b8bc3769f5421e6b3a3e4f89442",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.6-mobile.apk",
   "packages": {
-    "MarcoMovie-0.8.5-mobile.apk": {
-      "size": 104301302,
-      "sha256": "aa60dfa6965d3c5a3b44729c0831ffef2a8ed0568e1d1b4d73272636ab07ddb3",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.5-mobile.apk"
+    "MarcoMovie-0.8.6-mobile.apk": {
+      "size": 104301395,
+      "sha256": "ea45e6018fe760b5e5560e265ab50ae9bd8c9b8bc3769f5421e6b3a3e4f89442",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.6-mobile.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.5"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.6"
 }
