@@ -14,10 +14,8 @@
     "MarcoMovie-0.7.40-android-tv.apk": {
       "size": 60452884,
       "sha256": "d03d4856b47bff2c0f1ecbff0be3a7e3c6d280ee142a5a626f19117ab4d8dc7c",
-      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.40-android-tv.apk",
-      "github_asset_id": 953355808
+      "url": "https://marcotv.wlj9919.top/movie/ota/MarcoMovie-0.7.40-android-tv.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.40",
-  "staged": true
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.40"
 }

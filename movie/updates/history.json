@@ -137,9 +137,9 @@
       "platforms": [
         "android-tv"
       ],
-      "published_at": "2026-12-27T16:55:37Z",
+      "published_at": "2026-12-27T16:42:17Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "b2aafe4d710ef689cfd63a05d787ca40130d3d9d",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-30T16:43:37Z -->\n\n# Marco Movie Android TV 0.7.40\n\n发布日期：2026-12-28 · 版本代码 `152` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **修复海信 VIDAA 等电视外接 eARC / ARC / 光纤回音壁被误判「未接功放」的问题**：\n  - 重构并统一电视端音频源码直通能力探测（`TvHardwareCapability.probePassthrough`），兼容独立 `HDMI` / `ARC` / `eARC`、光纤/同轴 `S/PDIF`（`TYPE_LINE_DIGITAL`）以及海信 `VIDAA_TV` 等通过电视扬声器通道（`TYPE_BUILTIN_SPEAKER`）透传 AC3 / E-AC3 / DD+ Atmos / DTS / TrueHD 码流的音频 HAL，普通纯 PCM 电视扬声器仍保持默认锁定不误判。\n  - 接入 Android Direct Playback 平台探测（API 33+ `getDirectProfilesForAttributes`、API 29–32 `AudioTrack.isDirectPlaybackSupported`）、老盒子 `ACTION_HDMI_AUDIO_PLUG` 粘性广播、系统环绕声手动格式及 `persist.tv.sound_output` / `persist.sys.arc_connect` 路由提示；播放期间若当前路由仅为蓝牙或有线耳机则自动抑制扬声器通道码流透传。\n- **MPV 与 ExoPlayer (Media3) 源码直通链路全端打通与设置页状态透出**：\n  - `MpvPlayer` 复用统一探测结果下发 `--audio-spdif`（如 `ac3,eac3`），消除此前仅认独立 HDMI 设备的重复过滤逻辑。\n  - `DecoderRenderersFactory` 在开启直通且未开音效 DSP 时，当 Media3 内置 `AudioCapabilities` 漏判国产电视 ROM 或老版本系统上已验证的音频 API 码流格式时自动补齐直通能力，让 ExoPlayer 与 MPV 均能正常向回音壁/功放直出源码。\n  - 设置页顶部硬件探测摘要与「HDMI 音频源码直通（Exo / MPV）」开关副标题实时展示已探测到的直通通道与编码格式（如 `HDMI eARC · AC3/E-AC3`）。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.40"
@@ -195,19 +195,6 @@
       "target_commitish": "121b4e33665f1b23ab2caeb2ba7b733331090f64",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-30T12:17:11Z -->\n\n# Marco Movie Android 手机 / 平板 0.7.42\n\n2026 年 12 月 27 日发布，版本代码 `142`。适用于 Android 6.0 及以上手机和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 界面交互焕新与源卡包视图\n\n- 重构全局触控界面、底部灵动丸与弹窗交互：首页下滑时底部导航自动收缩为悬浮品牌标识与柔和渐变过渡，上滑恢复完整灵动丸；支持在设置中切换灵动丸历史卡片的自动轮换或上下滑动翻卡交互。\n- 新增独立「卡包」管理视图：集中呈现订阅源、网盘账号与媒体库卡片，支持弹簧阻尼滑动翻阅与双指捏合调节卡片堆叠间距，跨端体验与桌面及移动端保持一致。\n- 重构详情页顶部操作栏、按钮层级与片库筛选栏对齐布局，收敛重复换源入口，消除长标题与线路名称越界截断问题。\n- 修复 720p 等高分辨率缩放小尺寸平板被误判为手机形态的问题，采用物理真实屏幕指标准确启用平板布局。\n\n## 连续剧无感换集、60 帧插帧、倍速滑杆与网页直播\n\n- 支持连续剧集无感换集预加载：播放临近片尾或片尾跳过节点时提前后台解析并预热下一集媒体流，联动片头片尾自动跳过实现顺滑连播，并修复偶发单集循环不自动切集的问题。\n- 新增 60fps 动态插帧增强开关（默认关闭，可按机型性能在播放设置中按需开启），提升 24/25 帧片源在手机高刷屏上的运动流畅度。\n- 播放倍速面板升级为连续滑动无级调节交互，最高支持 `5.0x` 倍速播放与常用档位快捷点选。\n- 新增官方网页直播源内嵌播放与自适应画面提取支持，扩展直播频道兼容面与稳定性。\n- 新增同源多线路最快响应竞速选路机制，并发探测候选播放链接首包延迟并优先拉起最快可用源，缩短点播与直播起播等待。\n\n## 性能流畅度与稳定性修复\n\n- 修复「我的 → 下载」标签页在后台开始缓存或持续下载期间实时进度刷新停滞的问题，保持当前标签页下进度、速率与完成状态实时同步。\n- 优化全局底部菜单首次切入「设置」一级页及各类视频播放页点击左上角返回时的主线程布局与播放器异步释放路径，消除页面切换与退出播放时的卡顿延迟。\n- 修复详情页异步海报/控件在快速进出或重建时的父容器重复挂载闪退（`IllegalStateException: The specified child already has a parent`）。\n- 修复扩展插件缓存读取 SHA-256 指纹时的特定前缀编码误判问题，提升离线缓存回退可靠性。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.7.42"
-    },
-    {
-      "tag": "android-tv-v0.7.39",
-      "version": "0.7.39",
-      "platforms": [
-        "android-tv"
-      ],
-      "published_at": "2026-12-27T10:47:55Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "2241287b3b75f4029405080d672fccb47dbb9814",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-30T10:35:03Z -->\n\n# Marco Movie Android TV 0.7.39\n\n发布日期：2026-12-27 · 版本代码 `151` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **秒出快进 / 后退预览小窗与原生 FFmpeg 7.1 纯 CPU 取帧引擎**：\n  - 全新内置 `libmarco_preview_ffmpeg.so` 原生纯 CPU 取帧引擎与 EBML 内联字体附件虚拟跳过机制（自动绕过动辄数十 MB 的 MKV 内封中文字体段），配合 64 KiB 单 RTT 范围对齐与双层后台预采样缓存（48 帧 LRU），点击或连按快进 / 后退即可毫秒级直出对应时刻画面，彻底告别「始终提取画面中」与争抢单路硬件解码器导致的主画面黑屏。\n- **无感连播换集、艺术字精准手动刮削与播放页 ClearLogo 稳定显示**：\n  - 新增「无感换集」独立开关：尾声自动提前预加载下一集并衔接至 Media3 无缝播放队列，启用时换集过程不弹出 HUD 遮挡画面、大幅压缩集间黑屏等待；支持同剧连播片头片尾联动跳过与 GoProxy 尾段预热。\n  - 重新设计电视端手动刮削与艺术字选择体验：支持类似手机端的候选条目与多套艺术字 / 海报手动点选切换（解决如《哈利·波特》系列跨部误匹配艺术字问题），并修复播放页换集与内存回收后艺术字丢失的问题。\n- **高码率网盘快进 / 续播防跳回 `00:00`、Media3 闪退防护与字幕 API 接入**：\n  - 根治高码率网盘片源快进、后退及续播跳回 `00:00` 问题：点播 TS/M2TS 时间戳搜索窗口扩展至约 6 MB、HLS / 渐进式重试保留原进度、修复 `MediaDiskCache` 在 `416` 或上游忽略中段 `Range` 时误降级回 0 字节 `200 OK`、放宽慢起播 4K 续播窗口至 30 秒，并优化 `MpvPlayer` 起播 `start` 定位与短步长前跳策略防长 GOP 倒跳。\n  - 强化 Android 9 等老设备 Media3 快进 / 后退稳定性与无日志崩溃保护，同时修复盘搜搜索无结果问题，并新增在线字幕 API 配置入口（支持射手网 / OpenSubtitles 等拉取外挂字幕）。\n- **首页片库秒切、分类点击直开筛选与全面 tvOS 液态玻璃交互升级**：\n  - 首页片库上线按分类原子磁盘缓存 + SWR 后台保鲜、低优先级邻居分类预拉取与单飞请求合并，切换电影 / 剧集 / 动漫等分类由数秒等待提速至毫秒级直出首屏海报。\n  - 在 TV 端点击顶部可筛选分类可直接展开 / 收起内联筛选面板，并在筛选首行新增与顶栏双向联动的「分类」切换行；按遥控器返回键优先收起筛选并返回顶栏，不误触退出确认。\n  - 全面焕新电视端弹窗、气泡与片库顶栏 / 筛选焦点为 tvOS 半透明烟熏液态玻璃视觉，消除刺眼纯白焦点块并完整适配「减少透明效果」高对比度模式。\n- **模块管理中心全面升级（国内镜像直下 + SHA-256 校验）与 Android 6 WebView 防闪退保护**：\n  - 升级「模块管理中心」：展示本机硬件探测摘要与分级适配徽章（推荐安装 / 兼容可用 / 内存紧张慎装 / 本机不支持），新增 5 套经 SHA-256 校验的国内镜像直下扩展包（`html5lib`、`jsonpath_ng/jmespath`、`m3u8/xmltodict/chardet` 纯 Python 扩展轮子、`Anime4K v4.0.1` 进阶超分着色器包、以及解决 MPV 缺字显示方块的 `霞鹜文楷精简` 中文字幕字体包），并修复滚动穿透标题栏与隐私空间路径隔离问题。\n  - 新增 `TvWebViewCompat` Android 6（API 23）低版本 WebView 防闪退层：精准探测 API 23–25 系统 WebView Chromium 主版本号，低版本或触发原生崩溃保护时自动停用 WebView JS 兜底，WebView 脚本宿主全面兼容 ES5 并在 API < 26 强制软件渲染层与安全 Activity 上下文。\n- **架构底层加固与蓝光 / MPV / B 站线路优化**：\n  - 引入爬虫生命周期回收器（`TvSpiderReaper`）、会话级并发闸门（`TvSpiderHttpGate`）、JAR 崩溃隔离启动保护（`TvSpiderBootGuard`）与播放请求代际序列化（`TvPlayRequestSequencer`），配合蓝光 `.iso` 双层杜比视界 Profile 7 转 Profile 8.1 直通、MPV MKV `mediacodec-copy` 防黑屏卡死与 B 站线路会话保活及外部解析器兜底，整体运行更稳更流畅。\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.39"
     },
     {
       "tag": "ios-v0.9.3",
