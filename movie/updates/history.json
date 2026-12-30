@@ -2,6 +2,32 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "windows-v0.7.14",
+      "version": "0.7.14",
+      "platforms": [
+        "windows"
+      ],
+      "published_at": "2026-12-30T16:02:38Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "ba875574c62457e0c2aca914d5337d31cc6f117e",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T16:02:37Z -->\n\n# Marco Movie Windows x64 0.7.14\n\n2026 年 12 月 30 日发布，构建号 91。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。\n\n## Emby / Jellyfin `.strm` 302 直链播放修复\n\n- **修复 Emby / Jellyfin `.strm` 302 直链资源误走 NAS 转码导致服务端 CPU 满载问题**：在 `PlaybackInfo` 请求中将 `MaxStreamingBitrate` 提高至 `1000000000`，为 `DirectPlayProfiles` 补充 `strm`、主流音视频编码及兜底 Video Profile，并补充内封与外挂字幕 `SubtitleProfiles`，从源头避免服务端因未探测 `.strm` 媒体信息而下发转码流。\n- **统一 Emby 与 Jellyfin 客户端直连地址解析与鉴权隔离**：优先使用外部 `DirectStreamUrl`、客户端可达的 HTTP(S) `Path`（自动跳过回环与容器内网单标签主机）、保留反代前缀并剥离凭据参数的同源 `DirectStreamUrl` 与 `/Videos/{id}/stream?Static=true` 直链，仅在命中转码分支时才退回同源 `TranscodingUrl`；同时严格按同源规则附带认证请求头，防止向外部 302 直链透传服务器 Token。\n\n## 验证记录与安装包 SHA-256\n\n- CI 构建提交：[`ba875574`](https://github.com/Pilipala9919/MarcoMovie/commit/ba875574c62457e0c2aca914d5337d31cc6f117e)\n- CI 全量验证记录：[Run #52783134540](https://github.com/Pilipala9919/MarcoMovie/actions/runs/52783134540)\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.14-windows-setup.exe` | 64396940 | `364c579143c2a01c08dc9a69576bd29363e5c374a761eca58e4e14dc4c3662ff` |\n| `MarcoMovie-0.7.14-windows-x64-setup.exe` | 64396940 | `364c579143c2a01c08dc9a69576bd29363e5c374a761eca58e4e14dc4c3662ff` |\n| `MarcoMovie-0.7.14-windows-x64.zip` | 88040372 | `e035a15df21b7fdc26b315117850f426b966b6c95d59f99f1deb4be2abf95f95` |\n| `MarcoMovie-0.7.14-windows-x64-portable.zip` | 88040372 | `e035a15df21b7fdc26b315117850f426b966b6c95d59f99f1deb4be2abf95f95` |\n| `MarcoMovie-windows-v0.7.14-source.zip` | 69381597 | `5b879983e724c2e7a1eb4b60b7f52d23bee9a695c222e11e89980a7dac3f17bc` |\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.14"
+    },
+    {
+      "tag": "android-mobile-v0.8.8",
+      "version": "0.8.8",
+      "platforms": [
+        "android-mobile"
+      ],
+      "published_at": "2026-12-30T15:25:42Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "e31269ee46e0f1930caee5e533081bfd2609fa52",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T15:21:50Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.8\n\n2026 年 12 月 30 日发布，版本代码 `151`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## Emby / Jellyfin `.strm` 302 直链播放修复、单剧片头片尾 0 秒记忆与后台生命周期稳定性修复\n\n- **修复 Emby / Jellyfin `.strm` 302 直链资源回退 NAS 转码导致服务端 CPU 高占用问题**：将非旧版播放器的 `PlaybackInfo` `MaxStreamingBitrate` 放宽至 `1000000000`，在 `DirectPlayProfiles` 补充 `strm`、主流音视频编码及兜底 Video Profile，并补充 `SubtitleProfiles`（`Embed` / `External`）；解析播放地址时按「外部直链 `DirectStreamUrl` → 客户端可达的 HTTP(S) `Path`（即使服务器未探测而返回 `SupportsDirectPlay: false`，同时过滤回环与单标签容器内网主机）→ 同源 `DirectStreamUrl`（保留反代子路径并剥离 URL 凭据参数）→ `/Videos/{id}/stream?Static=true` → 转码流」顺序直连，且仅对同源媒体服务器携带鉴权请求头，避免跨域 302 鉴权头泄露。\n- **支持单部影片独立关闭自动跳过片头/片尾且不污染全局设置（关联 #364 / PR #405）**：新增 `VideoSkipStore.EXPLICIT_ZERO` 持久化标记，在开启全局片头/片尾时长或 TheIntroDB 自动跳过时，将单部影片设为 `0 秒` 即可在跨集与重启后持续生效并同步屏蔽该剧的 TheIntroDB 自动跳过与无缝切集预跳，不影响其他影片；点击「恢复默认」可随时恢复继承默认跳过策略。\n- **修复 Activity 销毁后延迟触发标题词库学习引发的线程池拒绝异常（修复 #326 / PR #399）**：在 `SourceController.learnTitles` / `learnPendingTitles` 与 `TvCuratedHome` 补齐 `isDestroyed()` / `isFinishing()` / `phoneticWork.isShutdown()` 防护及 `RejectedExecutionException` 兜底，并为 `pendingTitles` 读写与清空补齐同步锁保护。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.8"
+    },
+    {
       "tag": "android-mobile-v0.8.7",
       "version": "0.8.7",
       "platforms": [
@@ -137,9 +163,9 @@
       "platforms": [
         "macos"
       ],
-      "published_at": "2026-12-27T14:17:46Z",
+      "published_at": "2026-12-27T14:16:56Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "1362470e5ae174b15334a3d4f067efbd6ed30bcc",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-30T14:17:00Z -->\n\n# Marco Movie macOS 0.7.6\n\n发布日期：2026-12-27。应用版本 `0.7.6`（构建号 `82`）；Apple Silicon（`arm64`）与 Intel（`x86_64`）通用纯原生桌面应用（`.app` ZIP，最低系统要求 macOS 14.0 Sonoma）。应用不内置任何影视资源。\n\n## 本次更新\n\n- **跨源同剧历史合并续播与收藏追更**：\n  - 观看历史支持跨源同剧智能合并展示与无缝切换源续播，对齐移动端与桌面端跨端 WebDAV 进度及扩展项同步策略，启动与退出应用时自动增量同步。\n  - 新增收藏剧集自动检测更新提醒，优化首页巨幕推荐策略、小封面占位视觉与多季续集海报匹配准确度。\n- **在线字幕挂载、评分聚合与融合追番日历**：\n  - 播放器支持在线搜索并直接挂载外挂字幕（含流式体积上限、内网地址拦截与压缩包解压安全保护），修复弹幕搜索浮窗候选结果点击焦点抢占问题，提升弹幕自动匹配准确度。\n  - 详情页聚合展示多平台影视评分与演员头像，支持按文件名与 TMDB 精准刮削及单集校准，修复开启隐藏特典/预告后播放选集顺序对齐，并新增融合追番日历视图。\n\n## 包信息与构建记录\n\n- **macOS 桌面应用包**：`MarcoMovie-0.7.6-macos-desktop.zip`（`148585199` B，兼容别名 `MarcoMovie-0.7.6-macos.zip`），SHA-256：`24a6a025da692ca64da55184fca9aae29ba9d9a482529f79801a8c64d7570b81`。\n- **对应源码包**：`MarcoMovie-macos-v0.7.6-source.zip`（精确体积与 SHA-256 见对应 GitHub Release 发布页）。\n- **构建提交与 CI 记录**：精确构建 `macos/` 提交 [`63e743f4`](https://github.com/Pilipala9919/MarcoMovie/commit/63e743f4f6d15a344d3dc6f7cba28aef8a09aea8)（合并后 `macos/` 零差异）。[Build macOS Desktop (Run #52114498181)](https://github.com/Pilipala9919/MarcoMovie/actions/runs/52114498181)（公开合规守卫、14/14 macOS Runner 回归、全量 1600+ Flutter 单测、Universal `arm64 + x86_64` 与未修改 `.app` `Mpv.framework` / `codesign --verify --deep --strict` / Intel 启动冒烟全部通过，`CFBundleShortVersionString = 0.7.6` / `CFBundleVersion = 82`）。\n- **公证与已知限制**：应用采用 ad-hoc 签名未做 Apple 公证，首次运行如遇系统拦截请右键点击应用选择“打开”或核对官方 `.sha256` 校验和。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/macos-v0.7.6"
@@ -150,9 +176,9 @@
       "platforms": [
         "windows"
       ],
-      "published_at": "2026-12-27T12:39:11Z",
+      "published_at": "2026-12-27T12:38:23Z",
       "prerelease": false,
-      "draft": true,
+      "draft": false,
       "target_commitish": "96077d559d674026cf258b650f888d64559dc179",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/\n\n<!-- publish-after: 2026-12-30T12:38:57Z -->\n\n# Marco Movie Windows x64 0.7.13\n\n2026 年 12 月 27 日发布，构建号 90。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。\n\n## 弹幕播放与匹配\n\n- 减少切换弹幕开关时的重复写入，把 Windows 配置写盘和大批量弹幕解析移到后台。调整样式时保留已加载的弹幕。\n- 按屏幕刷新节奏滚动弹幕，减少密集场景下重复排版。滚动速度可选 0.5× 至 1.5×，调速时屏幕上的文字会从当前位置继续移动。\n- 识别片名末尾的来源标记，例如「心诉(2026)【国产剧】from iqiyi」。保留原始标题供核对，仍会检查剧集与季数。\n- 在播放栏弹幕按钮旁打开设置，或从「更多」进入「弹幕设置与手动匹配」，可以修改片名和集数，手动选择弹幕。普通模式会在加载成功后记住选择。\n\n## 模块管理\n\n- 修复 Windows 短暂占用文件导致模块下载完成后安装失败的问题。网络异常时可自动切换到 npmmirror 或阿里云镜像，所有安装包仍需通过内置 SHA-256 校验。\n- 区分网络、文件占用、权限与校验失败提示。安装 Python 扩展前，请先在「设置 → 模块管理」中安装并启用 Python。\n\n## 构建与校验\n\n- 构建提交 [96077d55](https://github.com/Pilipala9919/MarcoMovie/commit/96077d559d674026cf258b650f888d64559dc179)\n- 已在 Windows x64 验证 9 个模块安装与运行，主站不可用时也已通过备用源安装测试。\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.13-windows-setup.exe` | 64354094 | `69aef2b6febc74a77c11d401c21f5a228c2c92e04d26f1579f1917c1e93551b9` |\n| `MarcoMovie-0.7.13-windows-x64-portable.zip` | 86023622 | `4abda8c0e7785249347c3eb275a93897b907e3e1e2281fb538d5985d4a61de30` |\n| `MarcoMovie-0.7.13-windows-x64-setup.exe` | 64354094 | `69aef2b6febc74a77c11d401c21f5a228c2c92e04d26f1579f1917c1e93551b9` |\n| `MarcoMovie-0.7.13-windows-x64.zip` | 86023622 | `4abda8c0e7785249347c3eb275a93897b907e3e1e2281fb538d5985d4a61de30` |\n| `MarcoMovie-windows-v0.7.13-source.zip` | 68918571 | `7847e88085432094408599c21c387ef7d70fd81f8df857dee7a626f37a63d9eb` |\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.13"
@@ -182,19 +208,6 @@
       "target_commitish": "2241287b3b75f4029405080d672fccb47dbb9814",
       "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2026-12-30T10:35:03Z -->\n\n# Marco Movie Android TV 0.7.39\n\n发布日期：2026-12-27 · 版本代码 `151` · 适用于 Android 6.0 及以上的 32 位 ARM 安卓电视与盒子（`armeabi-v7a`）。沿用正式签名，可从现有正式版无缝覆盖升级并保留本地配置、账号与收藏；安卓手机和平板不使用此安装包。应用不内置任何影视资源。\n\n## 核心更新\n\n- **秒出快进 / 后退预览小窗与原生 FFmpeg 7.1 纯 CPU 取帧引擎**：\n  - 全新内置 `libmarco_preview_ffmpeg.so` 原生纯 CPU 取帧引擎与 EBML 内联字体附件虚拟跳过机制（自动绕过动辄数十 MB 的 MKV 内封中文字体段），配合 64 KiB 单 RTT 范围对齐与双层后台预采样缓存（48 帧 LRU），点击或连按快进 / 后退即可毫秒级直出对应时刻画面，彻底告别「始终提取画面中」与争抢单路硬件解码器导致的主画面黑屏。\n- **无感连播换集、艺术字精准手动刮削与播放页 ClearLogo 稳定显示**：\n  - 新增「无感换集」独立开关：尾声自动提前预加载下一集并衔接至 Media3 无缝播放队列，启用时换集过程不弹出 HUD 遮挡画面、大幅压缩集间黑屏等待；支持同剧连播片头片尾联动跳过与 GoProxy 尾段预热。\n  - 重新设计电视端手动刮削与艺术字选择体验：支持类似手机端的候选条目与多套艺术字 / 海报手动点选切换（解决如《哈利·波特》系列跨部误匹配艺术字问题），并修复播放页换集与内存回收后艺术字丢失的问题。\n- **高码率网盘快进 / 续播防跳回 `00:00`、Media3 闪退防护与字幕 API 接入**：\n  - 根治高码率网盘片源快进、后退及续播跳回 `00:00` 问题：点播 TS/M2TS 时间戳搜索窗口扩展至约 6 MB、HLS / 渐进式重试保留原进度、修复 `MediaDiskCache` 在 `416` 或上游忽略中段 `Range` 时误降级回 0 字节 `200 OK`、放宽慢起播 4K 续播窗口至 30 秒，并优化 `MpvPlayer` 起播 `start` 定位与短步长前跳策略防长 GOP 倒跳。\n  - 强化 Android 9 等老设备 Media3 快进 / 后退稳定性与无日志崩溃保护，同时修复盘搜搜索无结果问题，并新增在线字幕 API 配置入口（支持射手网 / OpenSubtitles 等拉取外挂字幕）。\n- **首页片库秒切、分类点击直开筛选与全面 tvOS 液态玻璃交互升级**：\n  - 首页片库上线按分类原子磁盘缓存 + SWR 后台保鲜、低优先级邻居分类预拉取与单飞请求合并，切换电影 / 剧集 / 动漫等分类由数秒等待提速至毫秒级直出首屏海报。\n  - 在 TV 端点击顶部可筛选分类可直接展开 / 收起内联筛选面板，并在筛选首行新增与顶栏双向联动的「分类」切换行；按遥控器返回键优先收起筛选并返回顶栏，不误触退出确认。\n  - 全面焕新电视端弹窗、气泡与片库顶栏 / 筛选焦点为 tvOS 半透明烟熏液态玻璃视觉，消除刺眼纯白焦点块并完整适配「减少透明效果」高对比度模式。\n- **模块管理中心全面升级（国内镜像直下 + SHA-256 校验）与 Android 6 WebView 防闪退保护**：\n  - 升级「模块管理中心」：展示本机硬件探测摘要与分级适配徽章（推荐安装 / 兼容可用 / 内存紧张慎装 / 本机不支持），新增 5 套经 SHA-256 校验的国内镜像直下扩展包（`html5lib`、`jsonpath_ng/jmespath`、`m3u8/xmltodict/chardet` 纯 Python 扩展轮子、`Anime4K v4.0.1` 进阶超分着色器包、以及解决 MPV 缺字显示方块的 `霞鹜文楷精简` 中文字幕字体包），并修复滚动穿透标题栏与隐私空间路径隔离问题。\n  - 新增 `TvWebViewCompat` Android 6（API 23）低版本 WebView 防闪退层：精准探测 API 23–25 系统 WebView Chromium 主版本号，低版本或触发原生崩溃保护时自动停用 WebView JS 兜底，WebView 脚本宿主全面兼容 ES5 并在 API < 26 强制软件渲染层与安全 Activity 上下文。\n- **架构底层加固与蓝光 / MPV / B 站线路优化**：\n  - 引入爬虫生命周期回收器（`TvSpiderReaper`）、会话级并发闸门（`TvSpiderHttpGate`）、JAR 崩溃隔离启动保护（`TvSpiderBootGuard`）与播放请求代际序列化（`TvPlayRequestSequencer`），配合蓝光 `.iso` 双层杜比视界 Profile 7 转 Profile 8.1 直通、MPV MKV `mediacodec-copy` 防黑屏卡死与 B 站线路会话保活及外部解析器兜底，整体运行更稳更流畅。\n",
       "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-tv-v0.7.39"
-    },
-    {
-      "tag": "windows-v0.7.12",
-      "version": "0.7.12",
-      "platforms": [
-        "windows"
-      ],
-      "published_at": "2026-12-27T07:19:39Z",
-      "prerelease": false,
-      "draft": true,
-      "target_commitish": "476124688ce64bf6664b41fff01fd186df83c699",
-      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/\n\n<!-- publish-after: 2026-12-30T07:19:36Z -->\n\n# Marco Movie Windows x64 0.7.12\n\n2026 年 12 月 27 日发布，构建号 89。支持 Windows 10 / 11 64 位，提供安装版与绿色便携版。应用不内置影视资源。\n\n## 播放与画质\n\n- 改进 MPV 的 D3D11 硬解与共享纹理传递。支持的设备在原生 4K 输出时可省去一次整帧复制，并给视频渲染预留准备时间。优化窗口缩放、切换全屏和退出时的纹理回收。\n- 在「设置 → 播放 → 显卡与 4K 输出」选择自动、原生或节能。自动档优先按显示尺寸输出，低配置设备可使用节能档。要保留显示范围内的原始细节，请选原生。节能档将 4K 视频纹理长边限制至 2560 像素。\n- 根据显卡能力和内存开放不同的超分与画质档位，超分需手动开启。播放 4K 及更高分辨率片源时自动暂停超分。\n- 支持可拖动的画中画小窗。连续播放时可提前准备下一集，缩短换集等待，预加载失败时可重新解析。\n\n## 界面与模块\n\n- 统一有片源的首页、搜索、详情和播放页的布局与按钮样式，调整浅色主题按钮的边缘、高光和禁用状态。\n- 「设置 → 模块管理」支持按需安装 Python、Node.js 及七组 Python 扩展。使用特定脚本源时请按提示安装所需模块。首次下载需要联网，请仅添加信任的源。\n\n## 验证范围\n\n本版在 RTX 4060 Ti 上验证了原生 3840 × 2160 窗口输出及 2560 × 1440 显示器全屏播放，完成 48 次窗口切换。不同核显、驱动、物理 4K 屏及 HDR 片源的表现仍可能有差异。如遇卡顿，请反馈显卡型号、驱动版本、屏幕分辨率、播放内核和片源规格。\n\n## 验证记录与安装包 SHA-256\n\n- 构建提交 [47612468](https://github.com/Pilipala9919/MarcoMovie/commit/476124688ce64bf6664b41fff01fd186df83c699)\n- Windows 本地 Release 构建及 319 项回归通过。\n\n| 文件 | 大小（字节） | SHA-256 |\n|---|---|---|\n| `MarcoMovie-0.7.12-windows-setup.exe` | 64335602 | `f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64` |\n| `MarcoMovie-0.7.12-windows-x64-portable.zip` | 86001601 | `fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582` |\n| `MarcoMovie-0.7.12-windows-x64-setup.exe` | 64335602 | `f0135f90472fa33452c24a1f2e3960d8fa9404d7ce3a0f0d683ca4b05481ee64` |\n| `MarcoMovie-0.7.12-windows-x64.zip` | 86001601 | `fbb3721deac7440fe7ad72f2cf160c92a236d834cb7582366eeb4ae11354f582` |\n| `MarcoMovie-windows-v0.7.12-source.zip` | 68280693 | `0556c497f370f52a083d5f2df38aa9da65be6214d05ed881490b1b398a335947` |\n",
-      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/windows-v0.7.12"
     },
     {
       "tag": "ios-v0.9.3",

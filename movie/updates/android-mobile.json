@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.8.7",
-  "versionCode": 150,
+  "versionName": "0.8.8",
+  "versionCode": 151,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T09:48:30Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.7\n\n2026 年 12 月 30 日发布，版本代码 `150`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 继续观看海报错配修复、全屏弹幕搜索键盘适配与画中画稳定性修复\n\n- **修复删除最近播放记录后主页「继续观看」海报与剧名不匹配的问题**：在观看历史跨端合并、复用数字 `vod_id` 写入、跨源进度匹配及 WebDAV 云同步回填路径统一加入作品一致性校验（`areEntriesSameWork`，支持同一 `tmdbKey` / 剧名连载后缀变更且阻断跨作品串联），收紧豆瓣 / TMDB / Bangumi 缺省海报兜底匹配规则防止无关封面污染；同步修复删除最近播放后主页历史条与历史画廊视图重绘前的图片解绑（含清空 `tag`）、转场返回定位 Home 槽位原地刷新，以及灵动胶囊在清空历史或切换至空海报剧集时的旧封面残留。\n- **修复全屏横屏播放时手动匹配弹幕被软键盘挤占高度的问题**：优化 `MobileBottomSheet` 在全屏播放与软键盘弹出场景下的紧凑布局策略（收起冗余底部外边距、隐藏全屏状态栏同时保持 Android 6–10 的 `adjustResize` 兼容、紧凑视口下隐藏拖拽条并收紧头部间距、修正 `MaxHeightScrollView` 最小高度下限避免溢出裁切头部），并为手动弹幕匹配输入行补充横屏精简间距与键盘「搜索」键直达提交并自动收起软键盘。\n- **修复返回桌面未进入系统画中画及双击应用内悬浮小窗闪退的问题**：放宽 `onUserLeaveHint` 自动画中画兜底策略至 Android 12–17（API 31+）并校验/降级重试 `sourceRectHint`，解决部分机型与系统手势返回桌面未触发系统画中画的问题；同步修复双击应用内悬浮小窗在第二次按下触发 `onDoubleTap` 关闭销毁浮窗后继续调用 `cardView.animate().cancel()` 导致的空指针闪退，并补齐贴边/入场动画结束后的 `syncAutoPip` 状态同步。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.7-preview/MarcoMovie-0.8.7-mobile.apk",
-  "size": 104338368,
-  "sha256": "91adc7cadcd54c45161a1a6aecde5e96d675ecf140090fa6506aa31d90acf8e4",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.7-mobile.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T15:21:50Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.8\n\n2026 年 12 月 30 日发布，版本代码 `151`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## Emby / Jellyfin `.strm` 302 直链播放修复、单剧片头片尾 0 秒记忆与后台生命周期稳定性修复\n\n- **修复 Emby / Jellyfin `.strm` 302 直链资源回退 NAS 转码导致服务端 CPU 高占用问题**：将非旧版播放器的 `PlaybackInfo` `MaxStreamingBitrate` 放宽至 `1000000000`，在 `DirectPlayProfiles` 补充 `strm`、主流音视频编码及兜底 Video Profile，并补充 `SubtitleProfiles`（`Embed` / `External`）；解析播放地址时按「外部直链 `DirectStreamUrl` → 客户端可达的 HTTP(S) `Path`（即使服务器未探测而返回 `SupportsDirectPlay: false`，同时过滤回环与单标签容器内网主机）→ 同源 `DirectStreamUrl`（保留反代子路径并剥离 URL 凭据参数）→ `/Videos/{id}/stream?Static=true` → 转码流」顺序直连，且仅对同源媒体服务器携带鉴权请求头，避免跨域 302 鉴权头泄露。\n- **支持单部影片独立关闭自动跳过片头/片尾且不污染全局设置（关联 #364 / PR #405）**：新增 `VideoSkipStore.EXPLICIT_ZERO` 持久化标记，在开启全局片头/片尾时长或 TheIntroDB 自动跳过时，将单部影片设为 `0 秒` 即可在跨集与重启后持续生效并同步屏蔽该剧的 TheIntroDB 自动跳过与无缝切集预跳，不影响其他影片；点击「恢复默认」可随时恢复继承默认跳过策略。\n- **修复 Activity 销毁后延迟触发标题词库学习引发的线程池拒绝异常（修复 #326 / PR #399）**：在 `SourceController.learnTitles` / `learnPendingTitles` 与 `TvCuratedHome` 补齐 `isDestroyed()` / `isFinishing()` / `phoneticWork.isShutdown()` 防护及 `RejectedExecutionException` 兜底，并为 `pendingTitles` 读写与清空补齐同步锁保护。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.8-preview/MarcoMovie-0.8.8-mobile.apk",
+  "size": 104309587,
+  "sha256": "06ffd6c3fb5995c094642c4afb95f9e175b8177fb1eb3c12ad3c96d76fd126ef",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.8-mobile.apk",
   "packages": {
-    "MarcoMovie-0.8.7-mobile.apk": {
-      "size": 104338368,
-      "sha256": "91adc7cadcd54c45161a1a6aecde5e96d675ecf140090fa6506aa31d90acf8e4",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.7-mobile.apk"
+    "MarcoMovie-0.8.8-mobile.apk": {
+      "size": 104309587,
+      "sha256": "06ffd6c3fb5995c094642c4afb95f9e175b8177fb1eb3c12ad3c96d76fd126ef",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.8-mobile.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.7"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.8"
 }
