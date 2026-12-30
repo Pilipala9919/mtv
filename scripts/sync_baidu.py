@@ -1065,15 +1065,30 @@ def sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run, prune=
         raise BaiduError("Local package failed verification before upload")
     before = list_folder_entries(folder)
     if any(row["name"] == name for row in before):
-        if entry.get("file") != name or entry.get("sha256") != digest:
+        # The folder is the truth; the manifest may lag behind it
+        # (2026-12-30: iOS 0.9.4 had been uploaded on 12-28 but the
+        # manifest still said 0.9.3, and requiring the entry to match
+        # first deadlocked every run — FAILED, manifest never updated).
+        # The local package was verified by size+sha256 above, so a
+        # same-name remote file with the exact published size is that
+        # package already in place. A wrong-size copy still refuses
+        # replacement: keep-old semantics are not weakened.
+        try:
+            checked_remote_file(folder, name, size)
+        except BaiduError:
             raise BaiduError("Same-name package already exists; keep-old mode refuses replacement")
-        checked_remote_file(folder, name, size)
+        stale_manifest = (entry.get("file") != name
+                          or entry.get("sha256") != digest)
+        note = " (manifest was stale)" if stale_manifest else ""
         if prune:
-            print(f"[{key}] verified package is already present; pruning older versions")
+            print(f"[{key}] verified package is already present{note}; "
+                  "pruning older versions")
             prune_stale_files(folder, name)
         else:
-            print(f"[{key}] verified package is already present; no upload or deletion")
-        return entry
+            print(f"[{key}] verified package is already present{note}; "
+                  "no upload or deletion")
+        return {**entry, "folder": folder, "file": name,
+                "version": version, "sha256": digest}
     upload_file(local, folder)
     after = list_folder_entries(folder)
     checked_remote_file(folder, name, size)

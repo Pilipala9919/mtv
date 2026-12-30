@@ -542,6 +542,56 @@ assert text.count(old_doc) == 1
 text = text.replace(old_doc, new_doc, 1)
 
 
+# --- preserving path: stale manifest must not deadlock ---------------------
+# 2026-12-30: iOS 0.9.4 was already in the Baidu folder (uploaded
+# 12-28) but scripts/baidu.json still said 0.9.3. The same-name branch
+# required the manifest entry to match before accepting the remote
+# file, so every run FAILED and the manifest never caught up. The
+# folder is the truth (same lesson as the normal path's stale-manifest
+# handling): a same-name remote file with the exact published size is
+# the verified package already in place; only a wrong-size copy still
+# refuses replacement.
+old_same_name = '''    before = list_folder_entries(folder)
+    if any(row["name"] == name for row in before):
+        if entry.get("file") != name or entry.get("sha256") != digest:
+            raise BaiduError("Same-name package already exists; keep-old mode refuses replacement")
+        checked_remote_file(folder, name, size)
+        if prune:
+            print(f"[{key}] verified package is already present; pruning older versions")
+            prune_stale_files(folder, name)
+        else:
+            print(f"[{key}] verified package is already present; no upload or deletion")
+        return entry'''
+new_same_name = '''    before = list_folder_entries(folder)
+    if any(row["name"] == name for row in before):
+        # The folder is the truth; the manifest may lag behind it
+        # (2026-12-30: iOS 0.9.4 had been uploaded on 12-28 but the
+        # manifest still said 0.9.3, and requiring the entry to match
+        # first deadlocked every run — FAILED, manifest never updated).
+        # The local package was verified by size+sha256 above, so a
+        # same-name remote file with the exact published size is that
+        # package already in place. A wrong-size copy still refuses
+        # replacement: keep-old semantics are not weakened.
+        try:
+            checked_remote_file(folder, name, size)
+        except BaiduError:
+            raise BaiduError("Same-name package already exists; keep-old mode refuses replacement")
+        stale_manifest = (entry.get("file") != name
+                          or entry.get("sha256") != digest)
+        note = " (manifest was stale)" if stale_manifest else ""
+        if prune:
+            print(f"[{key}] verified package is already present{note}; "
+                  "pruning older versions")
+            prune_stale_files(folder, name)
+        else:
+            print(f"[{key}] verified package is already present{note}; "
+                  "no upload or deletion")
+        return {**entry, "folder": folder, "file": name,
+                "version": version, "sha256": digest}'''
+assert text.count(old_same_name) == 1
+text = text.replace(old_same_name, new_same_name, 1)
+
+
 # --- sanity -----------------------------------------------------------------
 assert "Quark" not in text and "quark" not in text, "leftover quark reference"
 assert "BaiduError" in text and "pan.baidu.com" in text
@@ -549,5 +599,6 @@ assert "validate_profile_shape" not in text and "safe_cli_failure" not in text
 assert 'entry.get("share_url")' not in text and 'get("code")' not in text
 assert "new permanent share link" not in text
 assert "_SHARE_CACHE" in text and "line_buffering=True" in text
+assert "manifest was stale" in text
 DST.write_text(text, encoding="utf-8", newline="\n")
 print(f"wrote {DST} ({len(text.splitlines())} lines)")

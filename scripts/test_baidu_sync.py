@@ -117,6 +117,71 @@ class IosPreservingPathTests(unittest.TestCase):
         self.assertEqual(entry, manifest["ios"])
         find_share.assert_not_called()
 
+    def _stale_ios_manifest(self):
+        # 2026-12-30 deadlock: the folder already held the current
+        # package (uploaded 12-28) but the manifest still recorded
+        # the previous version, so the same-name guard FAILED every
+        # run and the manifest never caught up.
+        return {"ios": {"folder": "/MarcoMovie/iOS",
+                        "file": "MarcoMovie-0.7.9-ios-iphone-ipad-unsigned.ipa",
+                        "version": "0.7.9", "sha256": "0" * 64}}
+
+    def test_stale_manifest_same_name_right_size_is_accepted(self):
+        """Remote same-name file with exact published size wins over a
+        stale manifest entry; the returned entry catches up."""
+        manifest = self._stale_ios_manifest()
+        with tempfile.TemporaryDirectory() as tmpdir, \
+                patch.object(m, "published_bytes", side_effect=fake_published_bytes), \
+                patch.object(m, "find_share",
+                             return_value=("https://pan.baidu.com/s/EXAMPLE",
+                                           "abcd")), \
+                patch.object(m, "download_with_fallback",
+                             side_effect=lambda key, source, local: Path(local).write_bytes(CONTENT)), \
+                patch.object(m, "list_folder_entries",
+                             return_value=[{"name": NAME, "type": "file", "size": SIZE}]), \
+                patch.object(m, "checked_remote_file") as checked, \
+                patch.object(m, "prune_stale_files") as prune, \
+                patch.object(m, "upload_file") as upload:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                entry = m.sync_platform("ios", "/MarcoMovie/iOS", SOURCE,
+                                        manifest, tmpdir, dry_run=False)
+        checked.assert_called_once_with("/MarcoMovie/iOS", NAME, SIZE)
+        prune.assert_called_once_with("/MarcoMovie/iOS", NAME)
+        upload.assert_not_called()
+        self.assertEqual(entry["file"], NAME)
+        self.assertEqual(entry["version"], VERSION)
+        self.assertEqual(entry["sha256"], DIGEST)
+        self.assertNotIn("share_url", entry)
+        self.assertNotIn("code", entry)
+        self.assertIn("manifest was stale", out.getvalue())
+        self.assertNotIn("pan.baidu.com/s/", out.getvalue())
+
+    def test_stale_manifest_same_name_wrong_size_still_refused(self):
+        """Keep-old semantics: a same-name remote file whose size does
+        not match the published package is never replaced."""
+        manifest = self._stale_ios_manifest()
+        with tempfile.TemporaryDirectory() as tmpdir, \
+                patch.object(m, "published_bytes", side_effect=fake_published_bytes), \
+                patch.object(m, "find_share",
+                             return_value=("https://pan.baidu.com/s/EXAMPLE",
+                                           "abcd")), \
+                patch.object(m, "download_with_fallback",
+                             side_effect=lambda key, source, local: Path(local).write_bytes(CONTENT)), \
+                patch.object(m, "list_folder_entries",
+                             return_value=[{"name": NAME, "type": "file", "size": SIZE - 1}]), \
+                patch.object(m, "checked_remote_file",
+                             side_effect=m.BaiduError(
+                                 "Uploaded package size was not confirmed")), \
+                patch.object(m, "prune_stale_files") as prune, \
+                patch.object(m, "upload_file") as upload:
+            with self.assertRaises(m.BaiduError) as ctx:
+                m.sync_platform("ios", "/MarcoMovie/iOS", SOURCE,
+                                manifest, tmpdir, dry_run=False)
+        self.assertIn("refuses replacement", str(ctx.exception))
+        upload.assert_not_called()
+        prune.assert_not_called()
+
     def test_no_baidu_cn_host_in_script(self):
         """Static pin: the .cn host that broke the workflow must not return,
         and no recorded share_url may be read back."""
