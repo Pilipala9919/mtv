@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.8.4",
-  "versionCode": 147,
+  "versionName": "0.8.5",
+  "versionCode": 148,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-01T16:15:06Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.4\n\n2026 年 12 月 29 日发布，版本代码 `147`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 短剧返回详情页渲染修复、小窗 HUD 自动隐藏与片头片尾跳过校准\n\n- **短剧模式返回详情页内容清晰显示**：修复竖屏全屏短剧模式返回详情页内嵌小窗时，下方剧集面板因动画帧前二次排版残留半透明与缩放状态导致海报透底模糊的问题，并保证收起小窗回到海报详情态时导航栏与内容区透明度完整还原。\n- **详情页内嵌小窗 HUD 自动隐藏**：内嵌小窗在正常播放 3.5 秒后自动隐藏顶部栏、底部进度栏、中央按钮组与上下渐变遮罩；拖动进度条、暂停、缓冲加载或播放失败时自动保持显示，操作更清爽且绝不遮挡画面或困住返回按钮。\n- **小窗转全屏进度稳定与片头片尾精准跳过**：修复配置了手动跳过片头后从小窗切换至全屏时误触发社区片头段二次跳转（如跳到 `20:00`）的问题；同步放宽全屏片头片尾阈值上限至 20 分钟并增加片头片尾重叠保护与预加载剧集元数据透传，彻底解决未到片尾位置便提前自动切集的问题。\n\n## 蓝光 ISO 原盘正片时长识别、内封字幕语种与样式自定义\n\n- **蓝光原盘 ISO 完整正片时长与无缝拼接播放**：修正 BD-ROM `.mpls` 播放列表 `IN_time` / `OUT_time` 偏移解析、静态帧判定与防伪循环列表过滤，并对多段无缝拼接 `.m2ts` 流执行实时 `PCR` / `PTS` / `DTS` 连续重打标与 `continuity_counter` 衔接，解决部分 4K 蓝光原盘将近两小时正片误识别为 5 分钟短片段的问题。\n- **原盘字幕语种识别与小窗快捷字幕调节**：从 `BDMV/PLAYLIST/*.mpls` 的 `STN_table` 与 `BDMV/CLIPINF/*.clpi` 提取音轨和 PGS / TextST 字幕的 ISO-639 语种信息，自动将无名轨道映射为「中文 #1 · PGS 图形」「英语 · PGS 图形」等清晰名称；升级小窗「字幕」面板支持直接切换轨道并实时调节字号、粗细（同步联动 MPV ASS 描边粗细）、颜色底衬与垂直/水平位置。\n\n## 自建与第三方弹幕源兼容性及测速状态细分\n\n- **兼容更多第三方与自建弹幕服务**：新增弹幕匹配第三阶段 `/api/v2/search/anime` + `/api/v2/bangumi/{id}` 回退链路，保留 `/87654321`、`/dmsq` 等自定义令牌子路径并自动剥离误填的 `/api/v2` 后缀，支持跨域名重定向、DoH 解析回退与字幕组方括号片名清洗，大幅提升 `danmu_api` 等自建服务的匹配成功率。\n- **弹幕源测速真实诊断与冷启动兼容**：将弹幕源不可用哨兵值与正常冷启动耗时解耦，消除无服务器节点 10 秒以上冷启动被误判为「超时」并排在失效源之后的问题，并在「弹幕源管理与测速」中准确区分显示 `HTTP 404`、`需认证`、`非JSON`、`域名解析失败` 与真实连接超时。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.4-preview/MarcoMovie-0.8.4-mobile.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T03:39:47Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.5\n\n2026 年 12 月 30 日发布，版本代码 `148`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 播放信息与弹幕设置弹窗横竖屏尺寸及滚动修复\n\n- **修复播放信息弹窗底部内容无法上滑的问题**：改为基于 `MainActivity` 实时窗口尺寸而非缓存 `DisplayMetrics` 判定横竖屏与弹窗宽高，彻底解决自定义显示缩放下横屏全屏打开「播放信息」时弹窗仍按竖屏高度（超出现有横屏高度）撑出屏幕底部、导致第 5 张「设备与屏幕」卡片始终无法滑到底的问题。\n- **横屏播放信息完整 Bento 视图与底部留白保障**：横屏全屏下正确启用双栏 Bento 布局并将实时指标行并入可滚动区域，补充弹窗显示后的 `Window.setLayout` 尺寸锁定与底部安全留白，确保横屏、竖屏短剧模式及分屏小窗下均能顺畅滑到最底部并完整显示全部硬件与屏幕参数。\n- **同步修正弹幕设置横屏标题栏排布判定**：将「弹幕设置」顶栏标签内联判断同步改为读取实时窗口宽高，避免横屏切换后误沿用竖屏尺寸导致顶栏布局错位。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.5-preview/MarcoMovie-0.8.5-mobile.apk",
   "size": 104301302,
-  "sha256": "92db1edeb026aa10bb899a03e7707230361e248a5a7a0d3cbd46971478ce03f4",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.4-mobile.apk",
+  "sha256": "aa60dfa6965d3c5a3b44729c0831ffef2a8ed0568e1d1b4d73272636ab07ddb3",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.5-mobile.apk",
   "packages": {
-    "MarcoMovie-0.8.4-mobile.apk": {
+    "MarcoMovie-0.8.5-mobile.apk": {
       "size": 104301302,
-      "sha256": "92db1edeb026aa10bb899a03e7707230361e248a5a7a0d3cbd46971478ce03f4",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.4-mobile.apk"
+      "sha256": "aa60dfa6965d3c5a3b44729c0831ffef2a8ed0568e1d1b4d73272636ab07ddb3",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.5-mobile.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.4"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.5"
 }

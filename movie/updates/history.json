@@ -2,6 +2,19 @@
   "schema": 1,
   "releases": [
     {
+      "tag": "android-mobile-v0.8.5",
+      "version": "0.8.5",
+      "platforms": [
+        "android-mobile"
+      ],
+      "published_at": "2026-12-30T03:44:21Z",
+      "prerelease": false,
+      "draft": true,
+      "target_commitish": "b3d3b1c6cd20fca5d54c90d752bf27d849c4db01",
+      "notes": "> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T03:39:47Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.5\n\n2026 年 12 月 30 日发布，版本代码 `148`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## 播放信息与弹幕设置弹窗横竖屏尺寸及滚动修复\n\n- **修复播放信息弹窗底部内容无法上滑的问题**：改为基于 `MainActivity` 实时窗口尺寸而非缓存 `DisplayMetrics` 判定横竖屏与弹窗宽高，彻底解决自定义显示缩放下横屏全屏打开「播放信息」时弹窗仍按竖屏高度（超出现有横屏高度）撑出屏幕底部、导致第 5 张「设备与屏幕」卡片始终无法滑到底的问题。\n- **横屏播放信息完整 Bento 视图与底部留白保障**：横屏全屏下正确启用双栏 Bento 布局并将实时指标行并入可滚动区域，补充弹窗显示后的 `Window.setLayout` 尺寸锁定与底部安全留白，确保横屏、竖屏短剧模式及分屏小窗下均能顺畅滑到最底部并完整显示全部硬件与屏幕参数。\n- **同步修正弹幕设置横屏标题栏排布判定**：将「弹幕设置」顶栏标签内联判断同步改为读取实时窗口宽高，避免横屏切换后误沿用竖屏尺寸导致顶栏布局错位。\n",
+      "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.5"
+    },
+    {
       "tag": "android-mobile-v0.8.4",
       "version": "0.8.4",
       "platforms": [
