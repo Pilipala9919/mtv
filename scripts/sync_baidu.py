@@ -5,7 +5,10 @@ link never changes: a new release only uploads the new file into the
 folder and deletes the previous file this script uploaded. iOS follows
 the same rule on normal runs (older versions are pruned once the current
 package is verified in place); only an explicit --keep-old run retains
-existing files.
+existing files. Share links and extraction codes are never written
+to scripts/baidu.json or printed: this repo is public and the site
+no longer lists Baidu links, so each run confirms the folder's
+permanent share through BaiduPCS-Go's share list instead.
 
 Current package per platform comes from the per-platform feeds the
 mirror already publishes (movie/updates/<platform>.json), or from the
@@ -52,7 +55,6 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
-from urllib.parse import urlsplit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -231,8 +233,10 @@ def upload_file(local_path, folder):
 def find_share(folder):
     """Reuse an existing permanent share for this folder, if any.
 
-    Safety net for a lost manifest: creating a second share for the
-    same folder would orphan the link already published on the site.
+    The public manifest records no share link/code, so this lookup
+    is how every run confirms the folder still has its permanent
+    share. Creating a second share for the same folder would orphan
+    the link users already have.
     """
     try:
         out = run_baidu(["share", "list"])
@@ -872,7 +876,7 @@ def ios_manifest_fingerprint(root):
     entry = manifest.get("ios")
     if not isinstance(entry, dict):
         raise BaiduError("Missing existing iOS share manifest")
-    return {key: entry.get(key) for key in ("folder", "share_url", "code", "file", "sha256", "version")}
+    return {key: entry.get(key) for key in ("folder", "file", "sha256", "version")}
 
 
 def capture_ios_publication(root, version):
@@ -1002,16 +1006,17 @@ def prune_stale_files(folder, name):
 def sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run, prune=False):
     name, url, size, digest, version = source
     validate_published_source(key, source)
-    entry = manifest.get(key, {})
-    share = urlsplit(entry.get("share_url") or "")
-    if (folder != MOVIE_FOLDERS[key] or entry.get("folder") != folder
-            or share.scheme != "https" or share.netloc != "pan.baidu.com"
-            or not re.fullmatch(r"/s/[A-Za-z0-9_-]+", share.path)):
-        raise BaiduError("Keep-old mode requires the existing managed folder and permanent share")
+    entry = {k: v for k, v in manifest.get(key, {}).items()
+             if k not in ("share_url", "code")}
+    if folder != MOVIE_FOLDERS[key] or entry.get("folder") != folder:
+        raise BaiduError("Keep-old mode requires the existing managed folder")
     if dry_run:
         print(f"[{key}] verified {version}; would upload"
               + (" and prune older versions" if prune else " without removing any files"))
         return entry
+    if not find_share(folder):
+        raise BaiduError("Keep-old mode requires an existing permanent "
+                         "share for the managed folder")
     local = Path(tmpdir) / name
     download_with_fallback(key, source, local)
     # Validate at the upload boundary too, independently of the downloader.
@@ -1046,24 +1051,29 @@ def sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run, prune=
 def sync_platform(key, folder, source, manifest, tmpdir, dry_run, keep_old=False):
     if keep_old:
         return sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run)
-    if key == "ios" and manifest.get("ios", {}).get("share_url"):
+    ios_entry = manifest.get("ios", {})
+    if (key == "ios" and isinstance(ios_entry, dict)
+            and ios_entry.get("folder") == MOVIE_FOLDERS["ios"]):
         # iOS keeps the preserving upload flow, but prunes older versions
         # once the current package is verified in place (2026-11-11: the
         # folder had accumulated 0.5.17/0.5.18/0.5.19 alongside 0.5.21
         # because the preserving path never deleted anything).
-        # First run (no share yet): fall through to the normal path,
-        # which creates the folder and its permanent share.
+        # First run (no managed entry yet): fall through to the normal
+        # path, which creates the folder and its permanent share. The
+        # manifest records no share link, so the managed folder entry
+        # is the signal that a permanent share already exists.
         return sync_preserving_files(key, folder, source, manifest, tmpdir,
                                      dry_run, prune=True)
     name, url, size, sha256, version = source
     size_mb = f"{size / 1024 / 1024:.1f} MB" if size else "?"
     print(f"[{key}] {name} ({version or '?'}, {size_mb}) -> {folder}")
-    entry = manifest.get(key, {})
+    entry = {k: v for k, v in manifest.get(key, {}).items()
+             if k not in ("share_url", "code")}
     if dry_run:
-        print(f"  dry run: would upload to {folder}, keep share link "
-              f"{entry.get('share_url') or '(new)'}")
-        return entry or {"folder": folder, "share_url": None, "code": None,
-                         "file": name, "version": version, "sha256": sha256}
+        print(f"  dry run: would upload to {folder}; permanent share "
+              "link is not recorded in the public manifest")
+        return entry or {"folder": folder, "file": name,
+                         "version": version, "sha256": sha256}
     ensure_folder(folder)
     names = [n for n, _ in list_folder(folder)]
     remote_size = remote_file_size(folder, name) if name in names else None
@@ -1111,18 +1121,34 @@ def sync_platform(key, folder, source, manifest, tmpdir, dry_run, keep_old=False
             remove_files(folder, stale)
         except BaiduError as exc:
             print(f"  warning: remove stale failed: {exc}")
-    share_url = entry.get("share_url")
-    code = entry.get("code")
-    if not share_url:
-        share_url, code = share_folder(folder, code or new_code())
-        print(f"  new permanent share link: {share_url} (code {code})")
-    result = {"folder": folder, "share_url": share_url, "code": code,
-              "file": name, "version": version, "sha256": sha256}
+    # The public manifest never records the share link or extraction
+    # code (this repo is public and the site no longer lists Baidu
+    # links). share_folder() reuses the folder's existing permanent
+    # share via find_share() and only creates one when none exists;
+    # the link/code themselves are neither printed nor stored.
+    share_folder(folder, new_code())
+    print("  permanent share confirmed (link withheld)")
+    result = {"folder": folder, "file": name,
+              "version": version, "sha256": sha256}
     if entry.get("note_version"):
         # Carry the recorded note version forward; main() updates it
         # only when the note is confirmed current for this version.
         result["note_version"] = entry["note_version"]
     return result
+
+
+def strip_share_links(manifest):
+    """Remove share_url/code from every manifest entry, in place.
+
+    Defense in depth: an old manifest (or a preserving-path return
+    built from one) must never reintroduce Baidu share links or
+    extraction codes into the public scripts/baidu.json.
+    """
+    for entry in manifest.values():
+        if isinstance(entry, dict):
+            entry.pop("share_url", None)
+            entry.pop("code", None)
+    return manifest
 
 
 def main(argv=None):
@@ -1149,6 +1175,7 @@ def main(argv=None):
     sources = (movie_sources(args.platform) if args.movie
                else tv_sources() if args.tv else wallpaper_sources())
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    strip_share_links(manifest)
     errors = []
     with tempfile.TemporaryDirectory(prefix="baidu-sync-") as tmpdir:
         for key, folder in folders.items():
@@ -1185,6 +1212,7 @@ def main(argv=None):
                 if status in ("skipped", "refreshed"):
                     manifest[key]["note_version"] = sources[key][4]
     if not args.dry_run and (not args.keep_old or not errors):
+        strip_share_links(manifest)
         MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         tmp = MANIFEST.with_suffix(".tmp")
         tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",

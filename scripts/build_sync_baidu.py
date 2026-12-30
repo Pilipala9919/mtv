@@ -213,8 +213,10 @@ def upload_file(local_path, folder):
 def find_share(folder):
     """Reuse an existing permanent share for this folder, if any.
 
-    Safety net for a lost manifest: creating a second share for the
-    same folder would orphan the link already published on the site.
+    The public manifest records no share link/code, so this lookup
+    is how every run confirms the folder still has its permanent
+    share. Creating a second share for the same folder would orphan
+    the link users already have.
     """
     try:
         out = run_baidu(["share", "list"])
@@ -339,10 +341,10 @@ text = text.replace(old_platform_dl,
                     "            print(f\"  downloading {url}\")\n"
                     "            download_with_fallback(key, source, local)", 1)
 
-# --- iOS fingerprint: baidu manifest + code --------------------------------
+# --- iOS fingerprint: no share link/code in the public manifest ----------
 text = text.replace(
     '    return {key: entry.get(key) for key in ("folder", "share_url", "file", "sha256", "version")}',
-    '    return {key: entry.get(key) for key in ("folder", "share_url", "code", "file", "sha256", "version")}')
+    '    return {key: entry.get(key) for key in ("folder", "file", "sha256", "version")}')
 
 # --- sync_platform: share carries an extraction code -----------------------
 old_share = '''    share_url = entry.get("share_url")
@@ -356,13 +358,15 @@ old_share = '''    share_url = entry.get("share_url")
         # only when the note is confirmed current for this version.
         result["note_version"] = entry["note_version"]
     return result'''
-new_share = '''    share_url = entry.get("share_url")
-    code = entry.get("code")
-    if not share_url:
-        share_url, code = share_folder(folder, code or new_code())
-        print(f"  new permanent share link: {share_url} (code {code})")
-    result = {"folder": folder, "share_url": share_url, "code": code,
-              "file": name, "version": version, "sha256": sha256}
+new_share = '''    # The public manifest never records the share link or extraction
+    # code (this repo is public and the site no longer lists Baidu
+    # links). share_folder() reuses the folder's existing permanent
+    # share via find_share() and only creates one when none exists;
+    # the link/code themselves are neither printed nor stored.
+    share_folder(folder, new_code())
+    print("  permanent share confirmed (link withheld)")
+    result = {"folder": folder, "file": name,
+              "version": version, "sha256": sha256}
     if entry.get("note_version"):
         # Carry the recorded note version forward; main() updates it
         # only when the note is confirmed current for this version.
@@ -372,8 +376,8 @@ assert old_share in text
 text = text.replace(old_share, new_share)
 old_dry = '''        return entry or {"folder": folder, "share_url": None, "file": name,
                          "version": version, "sha256": sha256}'''
-new_dry = '''        return entry or {"folder": folder, "share_url": None, "code": None,
-                         "file": name, "version": version, "sha256": sha256}'''
+new_dry = '''        return entry or {"folder": folder, "file": name,
+                         "version": version, "sha256": sha256}'''
 assert old_dry in text
 text = text.replace(old_dry, new_dry)
 
@@ -383,19 +387,110 @@ old_ios = '''    if key == "ios":
         # once the current package is verified in place (2026-11-11: the
         # folder had accumulated 0.5.17/0.5.18/0.5.19 alongside 0.5.21
         # because the preserving path never deleted anything).'''
-new_ios = '''    if key == "ios" and manifest.get("ios", {}).get("share_url"):
+new_ios = '''    ios_entry = manifest.get("ios", {})
+    if (key == "ios" and isinstance(ios_entry, dict)
+            and ios_entry.get("folder") == MOVIE_FOLDERS["ios"]):
         # iOS keeps the preserving upload flow, but prunes older versions
         # once the current package is verified in place (2026-11-11: the
         # folder had accumulated 0.5.17/0.5.18/0.5.19 alongside 0.5.21
         # because the preserving path never deleted anything).
-        # First run (no share yet): fall through to the normal path,
-        # which creates the folder and its permanent share.'''
+        # First run (no managed entry yet): fall through to the normal
+        # path, which creates the folder and its permanent share. The
+        # manifest records no share link, so the managed folder entry
+        # is the signal that a permanent share already exists.'''
 assert old_ios in text
 text = text.replace(old_ios, new_ios)
+
+# --- share links/codes stay out of the public manifest and logs ----------
+# scripts/baidu.json is in a public repo and the site no longer lists
+# Baidu links, so the manifest must not carry share_url/code and the
+# sync must not print them. Runtime confirmation goes through
+# find_share() (BaiduPCS-Go share list matched by folder) instead.
+old_guard = '''    entry = manifest.get(key, {})
+    share = urlsplit(entry.get("share_url") or "")
+    if (folder != MOVIE_FOLDERS[key] or entry.get("folder") != folder
+            or share.scheme != "https" or share.netloc != "pan.baidu.com"
+            or not re.fullmatch(r"/s/[A-Za-z0-9_-]+", share.path)):
+        raise BaiduError("Keep-old mode requires the existing managed folder and permanent share")
+    if dry_run:
+        print(f"[{key}] verified {version}; would upload"
+              + (" and prune older versions" if prune else " without removing any files"))
+        return entry'''
+new_guard = '''    entry = {k: v for k, v in manifest.get(key, {}).items()
+             if k not in ("share_url", "code")}
+    if folder != MOVIE_FOLDERS[key] or entry.get("folder") != folder:
+        raise BaiduError("Keep-old mode requires the existing managed folder")
+    if dry_run:
+        print(f"[{key}] verified {version}; would upload"
+              + (" and prune older versions" if prune else " without removing any files"))
+        return entry
+    if not find_share(folder):
+        raise BaiduError("Keep-old mode requires an existing permanent "
+                         "share for the managed folder")'''
+assert old_guard in text
+text = text.replace(old_guard, new_guard)
+
+old_dry_print = '''    entry = manifest.get(key, {})
+    if dry_run:
+        print(f"  dry run: would upload to {folder}, keep share link "
+              f"{entry.get('share_url') or '(new)'}")'''
+new_dry_print = '''    entry = {k: v for k, v in manifest.get(key, {}).items()
+             if k not in ("share_url", "code")}
+    if dry_run:
+        print(f"  dry run: would upload to {folder}; permanent share "
+              "link is not recorded in the public manifest")'''
+assert old_dry_print in text
+text = text.replace(old_dry_print, new_dry_print)
+
+# urlsplit was only used by the old share-host guard.
+assert text.count("urlsplit") == 1
+text = text.replace("from urllib.parse import urlsplit\n", "")
+
+helper = '''def strip_share_links(manifest):
+    """Remove share_url/code from every manifest entry, in place.
+
+    Defense in depth: an old manifest (or a preserving-path return
+    built from one) must never reintroduce Baidu share links or
+    extraction codes into the public scripts/baidu.json.
+    """
+    for entry in manifest.values():
+        if isinstance(entry, dict):
+            entry.pop("share_url", None)
+            entry.pop("code", None)
+    return manifest
+
+
+'''
+assert "def main(argv=None):" in text
+text = text.replace("def main(argv=None):", helper + "def main(argv=None):", 1)
+
+old_load = '''    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}'''
+new_load = old_load + "\n    strip_share_links(manifest)"
+assert old_load in text
+text = text.replace(old_load, new_load)
+
+old_write = '''    if not args.dry_run and (not args.keep_old or not errors):
+        MANIFEST.parent.mkdir(parents=True, exist_ok=True)'''
+new_write = '''    if not args.dry_run and (not args.keep_old or not errors):
+        strip_share_links(manifest)
+        MANIFEST.parent.mkdir(parents=True, exist_ok=True)'''
+assert old_write in text
+text = text.replace(old_write, new_write)
+
+old_doc = "existing files.\n"
+new_doc = ("existing files. Share links and extraction codes are never written\n"
+           "to scripts/baidu.json or printed: this repo is public and the site\n"
+           "no longer lists Baidu links, so each run confirms the folder's\n"
+           "permanent share through BaiduPCS-Go's share list instead.\n")
+assert text.count(old_doc) == 1
+text = text.replace(old_doc, new_doc, 1)
+
 
 # --- sanity -----------------------------------------------------------------
 assert "Quark" not in text and "quark" not in text, "leftover quark reference"
 assert "BaiduError" in text and "pan.baidu.com" in text
 assert "validate_profile_shape" not in text and "safe_cli_failure" not in text
+assert 'entry.get("share_url")' not in text and 'get("code")' not in text
+assert "new permanent share link" not in text
 DST.write_text(text, encoding="utf-8", newline="\n")
 print(f"wrote {DST} ({len(text.splitlines())} lines)")

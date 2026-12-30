@@ -1,18 +1,21 @@
 """Regression tests for scripts/sync_baidu.py.
 
-Covers the 2026-12-05 workflow failure: the iOS platform takes the
-preserving upload path (it keeps its permanent share and prunes older
-versions once the current package is verified in place), and that path
-rejected every real share because its host guard checked
-``pan.baidu.cn`` while Baidu share links live on ``pan.baidu.com``.
-The Baidu step then failed with "Keep-old mode requires the existing
-managed folder and permanent share" even though the share was fine.
+Covers the 2026-12-05 workflow failure on the iOS preserving upload
+path (it keeps its permanent share and prunes older versions once the
+current package is verified in place), plus the share-link hiding
+contract: scripts/baidu.json is in a public repo and the site no
+longer lists Baidu links, so the manifest and the sync log must never
+carry a share_url or extraction code. The preserving guard therefore
+checks the managed folder entry and confirms the permanent share at
+runtime via find_share() instead of reading a recorded link.
 
 All network and BaiduPCS-Go calls are mocked; nothing here touches
 the network or the real Baidu account.
 """
 
+import contextlib
 import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -53,17 +56,19 @@ def fake_published_bytes(url, limit):
 
 
 class IosPreservingPathTests(unittest.TestCase):
-    def _manifest(self, share_url):
-        return {"ios": {"folder": "/MarcoMovie/iOS", "share_url": share_url,
-                        "code": "ic9r", "file": NAME, "version": VERSION,
+    def _manifest(self, folder="/MarcoMovie/iOS"):
+        # No share_url/code: the public manifest never records them.
+        return {"ios": {"folder": folder, "file": NAME, "version": VERSION,
                         "sha256": DIGEST}}
 
-    def test_ios_accepts_real_baidu_share_url(self):
-        """The workflow failure: a real pan.baidu.com share must pass."""
-        manifest = self._manifest(
-            "https://pan.baidu.com/s/1rj7ew3mFNk-JewosYWb4Jw?pwd=ic9r")
+    def test_ios_preserving_confirms_share_via_find_share(self):
+        """Managed folder entry + existing permanent share passes."""
+        manifest = self._manifest()
         with tempfile.TemporaryDirectory() as tmpdir, \
                 patch.object(m, "published_bytes", side_effect=fake_published_bytes), \
+                patch.object(m, "find_share",
+                             return_value=("https://pan.baidu.com/s/EXAMPLE",
+                                           "abcd")) as find_share, \
                 patch.object(m, "download_with_fallback",
                              side_effect=lambda key, source, local: Path(local).write_bytes(CONTENT)), \
                 patch.object(m, "list_folder_entries",
@@ -74,25 +79,51 @@ class IosPreservingPathTests(unittest.TestCase):
             entry = m.sync_platform("ios", "/MarcoMovie/iOS", SOURCE,
                                     manifest, tmpdir, dry_run=False)
         self.assertEqual(entry, manifest["ios"])
+        self.assertNotIn("share_url", entry)
+        self.assertNotIn("code", entry)
+        find_share.assert_called_once_with("/MarcoMovie/iOS")
         checked.assert_called_once_with("/MarcoMovie/iOS", NAME, SIZE)
         prune.assert_called_once_with("/MarcoMovie/iOS", NAME)
         upload.assert_not_called()
 
-    def test_preserving_guard_rejects_wrong_host(self):
-        """Only pan.baidu.com is a Baidu share host; anything else fails."""
-        manifest = self._manifest(
-            "https://pan.baidu.cn/s/1rj7ew3mFNk-JewosYWb4Jw?pwd=ic9r")
+    def test_preserving_guard_rejects_unmanaged_folder(self):
+        """Folder mismatch fails before any share lookup."""
+        manifest = self._manifest(folder="/MarcoMovie/elsewhere")
         with tempfile.TemporaryDirectory() as tmpdir, \
-                patch.object(m, "published_bytes", side_effect=fake_published_bytes):
+                patch.object(m, "published_bytes", side_effect=fake_published_bytes), \
+                patch.object(m, "find_share") as find_share:
+            with self.assertRaises(m.BaiduError):
+                m.sync_preserving_files("ios", "/MarcoMovie/iOS", SOURCE,
+                                        manifest, tmpdir, dry_run=False)
+        find_share.assert_not_called()
+
+    def test_preserving_guard_rejects_missing_permanent_share(self):
+        """Non-dry-run with no existing permanent share fails closed."""
+        manifest = self._manifest()
+        with tempfile.TemporaryDirectory() as tmpdir, \
+                patch.object(m, "published_bytes", side_effect=fake_published_bytes), \
+                patch.object(m, "find_share", return_value=None):
             with self.assertRaises(m.BaiduError):
                 m.sync_preserving_files("ios", "/MarcoMovie/iOS", SOURCE,
                                         manifest, tmpdir, dry_run=False)
 
+    def test_preserving_dry_run_does_not_touch_share_lookup(self):
+        manifest = self._manifest()
+        with tempfile.TemporaryDirectory() as tmpdir, \
+                patch.object(m, "published_bytes", side_effect=fake_published_bytes), \
+                patch.object(m, "find_share") as find_share:
+            entry = m.sync_preserving_files("ios", "/MarcoMovie/iOS", SOURCE,
+                                            manifest, tmpdir, dry_run=True)
+        self.assertEqual(entry, manifest["ios"])
+        find_share.assert_not_called()
+
     def test_no_baidu_cn_host_in_script(self):
-        """Static pin: the .cn host that broke the workflow must not return."""
+        """Static pin: the .cn host that broke the workflow must not return,
+        and no recorded share_url may be read back."""
         text = Path(m.__file__).read_text(encoding="utf-8")
         self.assertNotIn("pan.baidu.cn", text)
-        self.assertIn('share.netloc != "pan.baidu.com"', text)
+        self.assertNotIn('entry.get("share_url")', text)
+        self.assertIn("find_share(folder)", text)
 
 
 class StaleManifestTests(unittest.TestCase):
@@ -114,8 +145,6 @@ class StaleManifestTests(unittest.TestCase):
     def _stale_manifest(self):
         return {"android-mobile": {
             "folder": "/MarcoMovie/手机版",
-            "share_url": "https://pan.baidu.com/s/17ZJU3P6aok-3Rm5vBwsa0Q?pwd=ber2",
-            "code": "ber2",
             "file": "MarcoMovie-0.7.21-android-mobile.apk",
             "version": "0.7.21", "sha256": "0" * 64}}
 
@@ -129,11 +158,20 @@ class StaleManifestTests(unittest.TestCase):
                 patch.object(m, "remote_file_size", return_value=SIZE), \
                 patch.object(m, "download_with_fallback") as download, \
                 patch.object(m, "upload_file") as upload, \
+                patch.object(m, "share_folder",
+                             return_value=("https://pan.baidu.com/s/EXAMPLE",
+                                           "abcd")) as share, \
                 patch.object(m, "remove_files") as remove:
-            entry = m.sync_platform("android-mobile", "/MarcoMovie/手机版",
-                                    self.MOBILE_SOURCE, manifest, tmpdir,
-                                    dry_run=False)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                entry = m.sync_platform("android-mobile", "/MarcoMovie/手机版",
+                                        self.MOBILE_SOURCE, manifest, tmpdir,
+                                        dry_run=False)
         download.assert_not_called()
+        share.assert_called_once()
+        self.assertIn("permanent share confirmed (link withheld)",
+                      out.getvalue())
+        self.assertNotIn("pan.baidu.com/s/", out.getvalue())
         upload.assert_not_called()
         # Only the previous version is pruned; the good file stays.
         remove.assert_called_once_with(
@@ -141,8 +179,8 @@ class StaleManifestTests(unittest.TestCase):
         self.assertEqual(entry["file"], self.MOBILE_NAME)
         self.assertEqual(entry["version"], "0.7.22")
         self.assertEqual(entry["sha256"], DIGEST)
-        self.assertEqual(entry["share_url"],
-                         manifest["android-mobile"]["share_url"])
+        self.assertNotIn("share_url", entry)
+        self.assertNotIn("code", entry)
 
     def test_wrong_size_same_name_file_is_replaced(self):
         manifest = self._stale_manifest()
@@ -156,10 +194,15 @@ class StaleManifestTests(unittest.TestCase):
                              side_effect=lambda key, source, local:
                              Path(local).write_bytes(CONTENT)), \
                 patch.object(m, "upload_file") as upload, \
+                patch.object(m, "share_folder",
+                             return_value=("https://pan.baidu.com/s/EXAMPLE",
+                                           "abcd")), \
                 patch.object(m, "remove_files") as remove:
             entry = m.sync_platform("android-mobile", "/MarcoMovie/手机版",
                                     self.MOBILE_SOURCE, manifest, tmpdir,
                                     dry_run=False)
+        self.assertNotIn("share_url", entry)
+        self.assertNotIn("code", entry)
         remove.assert_called_once_with("/MarcoMovie/手机版",
                                        [self.MOBILE_NAME])
         upload.assert_called_once()
@@ -256,6 +299,92 @@ class ReleaseNoteTests(unittest.TestCase):
             m.prune_stale_files("/MarcoMovie/iOS", NAME)
         self.assertEqual(
             removed, [["MarcoMovie-0.7.0-ios-iphone-ipad-unsigned.ipa"]])
+
+
+
+class ShareLinkHidingTests(unittest.TestCase):
+    """The public manifest/log never carry share_url or code."""
+
+    def test_strip_share_links_clears_every_entry(self):
+        manifest = {"ios": {"folder": "/MarcoMovie/iOS",
+                            "share_url": "https://pan.baidu.com/s/EXAMPLE",
+                            "code": "abcd", "file": NAME},
+                    "tv": {"folder": "/MarcoTV/电视版", "file": "x.apk"}}
+        m.strip_share_links(manifest)
+        self.assertEqual(manifest["ios"],
+                         {"folder": "/MarcoMovie/iOS", "file": NAME})
+        self.assertEqual(manifest["tv"],
+                         {"folder": "/MarcoTV/电视版", "file": "x.apk"})
+
+    def test_dry_run_returns_no_link_and_prints_none(self):
+        manifest = {"android-mobile": {
+            "folder": "/MarcoMovie/手机版",
+            "share_url": "https://pan.baidu.com/s/EXAMPLE", "code": "abcd",
+            "file": "old.apk", "version": "0.7.21", "sha256": "0" * 64}}
+        source = ("MarcoMovie-0.7.22-android-mobile.apk",
+                  "https://example.invalid/pkg.apk", SIZE, DIGEST, "0.7.22")
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmpdir, \
+                contextlib.redirect_stdout(out):
+            entry = m.sync_platform("android-mobile", "/MarcoMovie/手机版",
+                                    source, manifest, tmpdir, dry_run=True)
+        self.assertNotIn("share_url", entry)
+        self.assertNotIn("code", entry)
+        self.assertNotIn("pan.baidu.com/s/", out.getvalue())
+        self.assertNotIn("abcd", out.getvalue())
+
+    def test_ios_manifest_fingerprint_has_no_share_fields(self):
+        with tempfile.TemporaryDirectory() as root:
+            scripts = Path(root) / "scripts"
+            scripts.mkdir()
+            (scripts / "baidu.json").write_text(json.dumps({"ios": {
+                "folder": "/MarcoMovie/iOS",
+                "share_url": "https://pan.baidu.com/s/EXAMPLE",
+                "code": "abcd", "file": NAME, "version": VERSION,
+                "sha256": DIGEST}}), encoding="utf-8")
+            fingerprint = m.ios_manifest_fingerprint(root)
+        self.assertEqual(fingerprint, {"folder": "/MarcoMovie/iOS",
+                                       "file": NAME, "sha256": DIGEST,
+                                       "version": VERSION})
+
+    def test_main_strips_links_on_load_and_write_back(self):
+        """Legacy manifest links and a link-carrying sync result must
+        not survive into the written public manifest."""
+        source = ("MarcoMovie-0.7.22-android-mobile.apk",
+                  "https://example.invalid/pkg.apk", SIZE, DIGEST, "0.7.22")
+        seen = {}
+
+        def fake_sync(key, folder, src, manifest, tmpdir, dry_run,
+                      keep_old=False):
+            seen["loaded"] = json.loads(json.dumps(manifest))
+            return {"folder": folder,
+                    "share_url": "https://pan.baidu.com/s/EXAMPLE",
+                    "code": "abcd", "file": src[0], "version": src[4],
+                    "sha256": src[3]}
+
+        with tempfile.TemporaryDirectory() as root:
+            manifest_path = Path(root) / "baidu.json"
+            manifest_path.write_text(json.dumps({"android-mobile": {
+                "folder": "/MarcoMovie/手机版",
+                "share_url": "https://pan.baidu.com/s/EXAMPLE",
+                "code": "abcd", "file": "old.apk", "version": "0.7.21",
+                "sha256": "0" * 64}}), encoding="utf-8")
+            with patch.object(m, "MANIFEST", manifest_path), \
+                    patch.object(m, "movie_sources",
+                                 return_value={"android-mobile": source}), \
+                    patch.object(m, "sync_platform", side_effect=fake_sync), \
+                    patch.object(m, "sync_release_note",
+                                 return_value="skipped"):
+                rc = m.main(["--movie", "--platform", "android-mobile"])
+            written = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(rc, 0)
+        self.assertNotIn("share_url", seen["loaded"]["android-mobile"])
+        self.assertNotIn("code", seen["loaded"]["android-mobile"])
+        entry = written["android-mobile"]
+        self.assertNotIn("share_url", entry)
+        self.assertNotIn("code", entry)
+        self.assertEqual(entry["version"], "0.7.22")
+        self.assertEqual(entry["note_version"], "0.7.22")
 
 
 
