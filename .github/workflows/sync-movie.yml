@@ -68,7 +68,7 @@ jobs:
       - name: Sync packages to Baidu Netdisk
         if: steps.install_baidu.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 30
         env:
           BAIDU_BDUSS: ${{ secrets.BAIDU_BDUSS }}
           BAIDU_STOKEN: ${{ secrets.BAIDU_STOKEN }}
