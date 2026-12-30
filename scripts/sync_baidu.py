@@ -230,18 +230,31 @@ def upload_file(local_path, folder):
     return Path(local_path).name
 
 
-def find_share(folder):
-    """Reuse an existing permanent share for this folder, if any.
+# Process-wide cache of the account's permanent shares, parsed from
+# one `share list` call: folder -> (link, code). None means "not
+# loaded yet" (or the last load failed); a loaded-but-empty account
+# is {}. Every platform confirms its share each run, and re-listing
+# per platform was slow enough to matter against the step timeout.
+_SHARE_CACHE = None
 
-    The public manifest records no share link/code, so this lookup
-    is how every run confirms the folder still has its permanent
-    share. Creating a second share for the same folder would orphan
-    the link users already have.
+
+def _load_share_cache():
+    """Load and cache all permanent shares; None if listing failed.
+
+    A failed listing is deliberately NOT cached: caching it as an
+    empty table would make every later find_share() return None for
+    the whole run, and share_folder() would then create duplicate
+    shares, orphaning the links users already have. Returning None
+    lets the next platform retry the listing instead.
     """
+    global _SHARE_CACHE
+    if _SHARE_CACHE is not None:
+        return _SHARE_CACHE
     try:
         out = run_baidu(["share", "list"])
     except BaiduError:
         return None
+    cache = {}
     for line in out.splitlines():
         if "pan.baidu.com/s/" not in line or "永久" not in line:
             continue
@@ -257,20 +270,48 @@ def find_share(folder):
             path = " ".join(tokens[li + 3:perm])
         except (ValueError, IndexError):
             continue
-        if path == folder and code != ".":
-            return link.rstrip(), code
-    return None
+        # First match wins, as the uncached lookup behaved.
+        if code != "." and path not in cache:
+            cache[path] = (link.rstrip(), code)
+    _SHARE_CACHE = cache
+    return cache
+
+
+def find_share(folder):
+    """Reuse an existing permanent share for this folder, if any.
+
+    The public manifest records no share link/code, so this lookup
+    is how every run confirms the folder still has its permanent
+    share. Creating a second share for the same folder would orphan
+    the link users already have. Returns None both when the folder
+    has no permanent share and when listing shares failed; callers
+    that would create a share must tell the two apart (share_folder
+    does, via _SHARE_CACHE).
+    """
+    cache = _load_share_cache()
+    if cache is None:
+        return None
+    return cache.get(folder)
 
 
 def share_folder(folder, code):
     existing = find_share(folder)
     if existing:
         return existing
+    if _SHARE_CACHE is None:
+        # Listing failed, so "no share found" proves nothing: creating
+        # one here could duplicate an existing permanent share and
+        # orphan its link. Fail this platform visibly instead; the
+        # next run retries with a fresh listing.
+        raise BaiduError("baidu share list failed; refusing to create "
+                         "a share that might duplicate an existing one")
     out = run_baidu(["share", "set", folder, "-p", code, "--period", "0", "-f"])
     m = re.search(r"链接:\s*(https://pan\.baidu\.com/s/\S+)", out)
     if not m:
         raise BaiduError(f"baidu share set {folder} returned no link")
-    return m.group(1).rstrip(), code
+    link = m.group(1).rstrip()
+    _SHARE_CACHE[folder] = (link, code)
+    return link, code
 
 
 def remove_files(folder, names):
@@ -1152,6 +1193,13 @@ def strip_share_links(manifest):
 
 
 def main(argv=None):
+    # Line-buffered stdout: CI kills the step on timeout, and block
+    # buffering would swallow all progress prints before that, leaving
+    # a log that shows login and then nothing.
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except (AttributeError, ValueError):
+        pass
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--movie", action="store_true", help="sync MarcoMovie platforms")
     ap.add_argument("--tv", action="store_true", help="sync MarcoTV platforms")

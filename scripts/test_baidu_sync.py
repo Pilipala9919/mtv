@@ -388,6 +388,120 @@ class ShareLinkHidingTests(unittest.TestCase):
 
 
 
+class ShareCacheTests(unittest.TestCase):
+    """share list is fetched once per process and cached.
+
+    Every platform confirms its permanent share each run; listing
+    shares per platform was slow against the CI step timeout. The
+    failure case matters most: a failed listing must not be cached
+    as "no shares", or share_folder() would create duplicate shares
+    and orphan the links users already have.
+    """
+
+    LISTING = (
+        "https://pan.baidu.com/s/EXAMPLE1 abcd 2026-01-01 "
+        "/MarcoMovie/iOS 永久\n"
+        "https://pan.baidu.com/s/EXAMPLE2 efgh 2026-01-01 "
+        "/MarcoMovie/手机版 永久\n")
+
+    def setUp(self):
+        self._saved_cache = m._SHARE_CACHE
+        m._SHARE_CACHE = None
+
+    def tearDown(self):
+        m._SHARE_CACHE = self._saved_cache
+
+    def test_repeated_find_share_lists_only_once(self):
+        with patch.object(m, "run_baidu",
+                          return_value=self.LISTING) as run:
+            self.assertEqual(m.find_share("/MarcoMovie/iOS"),
+                             ("https://pan.baidu.com/s/EXAMPLE1", "abcd"))
+            self.assertEqual(m.find_share("/MarcoMovie/手机版"),
+                             ("https://pan.baidu.com/s/EXAMPLE2", "efgh"))
+            self.assertIsNone(m.find_share("/MarcoMovie/不存在"))
+        run.assert_called_once_with(["share", "list"])
+
+    def test_first_matching_share_wins(self):
+        listing = self.LISTING + (
+            "https://pan.baidu.com/s/EXAMPLE3 ijkl 2026-01-02 "
+            "/MarcoMovie/iOS 永久\n")
+        with patch.object(m, "run_baidu", return_value=listing):
+            self.assertEqual(m.find_share("/MarcoMovie/iOS"),
+                             ("https://pan.baidu.com/s/EXAMPLE1", "abcd"))
+
+    def test_created_share_is_cached_without_relisting(self):
+        def fake_run(args, timeout=600):
+            if args == ["share", "list"]:
+                return self.LISTING
+            self.assertEqual(args[:2], ["share", "set"])
+            return "链接: https://pan.baidu.com/s/NEWEXAMPLE"
+
+        with patch.object(m, "run_baidu", side_effect=fake_run) as run:
+            created = m.share_folder("/MarcoMovie/新平台", "mnop")
+            self.assertEqual(created,
+                             ("https://pan.baidu.com/s/NEWEXAMPLE", "mnop"))
+            # Later lookups and share_folder hit the cache: no second
+            # listing, no second creation.
+            self.assertEqual(m.find_share("/MarcoMovie/新平台"), created)
+            self.assertEqual(m.share_folder("/MarcoMovie/新平台", "qrst"),
+                             created)
+        list_calls = [c for c in run.call_args_list
+                      if c.args[0] == ["share", "list"]]
+        set_calls = [c for c in run.call_args_list
+                     if c.args[0][:2] == ["share", "set"]]
+        self.assertEqual(len(list_calls), 1)
+        self.assertEqual(len(set_calls), 1)
+
+    def test_failed_listing_is_not_cached_and_creates_nothing(self):
+        """Listing error: find_share returns None, share_folder refuses
+        to create (it might duplicate an existing share), and the next
+        lookup retries the listing instead of trusting a cached miss."""
+        outcomes = [m.BaiduError("baidu share list failed"),
+                    m.BaiduError("baidu share list failed"),
+                    self.LISTING]
+
+        def fake_run(args, timeout=600):
+            self.assertEqual(args, ["share", "list"],
+                             "share set must not run after a failed list")
+            outcome = outcomes.pop(0)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+        with patch.object(m, "run_baidu", side_effect=fake_run) as run:
+            self.assertIsNone(m.find_share("/MarcoMovie/iOS"))
+            with self.assertRaises(m.BaiduError):
+                m.share_folder("/MarcoMovie/iOS", "abcd")
+            self.assertEqual(m.find_share("/MarcoMovie/iOS"),
+                             ("https://pan.baidu.com/s/EXAMPLE1", "abcd"))
+            # Cached now: no further listing.
+            self.assertEqual(m.find_share("/MarcoMovie/手机版"),
+                             ("https://pan.baidu.com/s/EXAMPLE2", "efgh"))
+        self.assertEqual(run.call_count, 3)
+
+    def test_main_enables_line_buffering(self):
+        source = ("MarcoMovie-0.7.22-android-mobile.apk",
+                  "https://example.invalid/pkg.apk", SIZE, DIGEST, "0.7.22")
+        fake_stdout = unittest.mock.Mock()
+        with tempfile.TemporaryDirectory() as root:
+            manifest_path = Path(root) / "baidu.json"
+            manifest_path.write_text("{}", encoding="utf-8")
+            with patch.object(m, "MANIFEST", manifest_path), \
+                    patch.object(m.sys, "stdout", fake_stdout), \
+                    patch.object(m, "movie_sources",
+                                 return_value={"android-mobile": source}), \
+                    patch.object(m, "sync_platform",
+                                 return_value={"folder": "/MarcoMovie/手机版",
+                                               "file": source[0],
+                                               "version": source[4],
+                                               "sha256": source[3]}), \
+                    patch.object(m, "sync_release_note",
+                                 return_value="skipped"):
+                rc = m.main(["--movie", "--platform", "android-mobile"])
+        self.assertEqual(rc, 0)
+        fake_stdout.reconfigure.assert_called_once_with(line_buffering=True)
+
+
 class StagedDraftSourceTests(unittest.TestCase):
     def draft(self, version="0.8.17", tag=None):
         name = f"MarcoMovie-{version}-ios-iphone-ipad-unsigned.ipa"
