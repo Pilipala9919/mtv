@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/movie/MarcoMovie-*",
+    "/movie/dl/*",
+    "/movie/manual-upgrade/*",
+    "/movie/ota/*",
+    "/tv-ota/*",
+    "/wallpapers/dl/*"
+  ],
+  "exclude": []
+}

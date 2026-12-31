@@ -70,4 +70,22 @@ try {
 } finally {
   globalThis.fetch = originalFetch;
 }
-console.log(`Movie proxy: ${checks} alias, checksum, range and HEAD checks passed.`);
+// _routes.json must invoke Functions only on the real dynamic routes so
+// static pages and update-manifest polling stay on the free static path
+// (2026-12-31 quota reduction). Every functions/ route must stay covered.
+{
+  const routes = JSON.parse(await readFile(new URL('../_routes.json', import.meta.url), 'utf8'));
+  assert.equal(routes.version, 1);
+  assert.deepEqual([...routes.include].sort(), [
+    '/api/*',
+    '/movie/MarcoMovie-*',
+    '/movie/dl/*',
+    '/movie/manual-upgrade/*',
+    '/movie/ota/*',
+    '/tv-ota/*',
+    '/wallpapers/dl/*',
+  ].sort());
+  assert.deepEqual(routes.exclude, []);
+  checks++;
+}
+console.log(`Movie proxy: ${checks} alias, checksum, range, HEAD and routes checks passed.`);
