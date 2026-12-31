@@ -38,10 +38,10 @@
   },
   "tv": {
     "folder": "/MarcoTV/电视版",
-    "file": "MarcoTV-0.26.3.apk",
-    "version": "0.26.3",
-    "sha256": "4e55b8e4caa975ff58b258e84877fcc450fc4f4ce4bd1660a92791ec4e395f13",
-    "note_version": "0.26.3"
+    "file": "MarcoTV-0.26.4.apk",
+    "version": "0.26.4",
+    "sha256": "14488c01ee65862663f19c35afae6a0444ab1f0bf60f8fae4992bf3bf25aea64",
+    "note_version": "0.26.4"
   },
   "tv-lite": {
     "folder": "/MarcoTV/Lite版",
