@@ -1,22 +1,22 @@
 {
   "schema": 1,
   "platform": "android-mobile",
-  "versionName": "0.8.8",
-  "versionCode": 151,
+  "versionName": "0.8.9",
+  "versionCode": 152,
   "minSdk": 23,
   "prerelease": false,
   "manualDownloadOnly": true,
-  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-02T15:21:50Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.8\n\n2026 年 12 月 30 日发布，版本代码 `151`。适用于 Android 6.0 及以上手机、折叠屏和平板，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## Emby / Jellyfin `.strm` 302 直链播放修复、单剧片头片尾 0 秒记忆与后台生命周期稳定性修复\n\n- **修复 Emby / Jellyfin `.strm` 302 直链资源回退 NAS 转码导致服务端 CPU 高占用问题**：将非旧版播放器的 `PlaybackInfo` `MaxStreamingBitrate` 放宽至 `1000000000`，在 `DirectPlayProfiles` 补充 `strm`、主流音视频编码及兜底 Video Profile，并补充 `SubtitleProfiles`（`Embed` / `External`）；解析播放地址时按「外部直链 `DirectStreamUrl` → 客户端可达的 HTTP(S) `Path`（即使服务器未探测而返回 `SupportsDirectPlay: false`，同时过滤回环与单标签容器内网主机）→ 同源 `DirectStreamUrl`（保留反代子路径并剥离 URL 凭据参数）→ `/Videos/{id}/stream?Static=true` → 转码流」顺序直连，且仅对同源媒体服务器携带鉴权请求头，避免跨域 302 鉴权头泄露。\n- **支持单部影片独立关闭自动跳过片头/片尾且不污染全局设置（关联 #364 / PR #405）**：新增 `VideoSkipStore.EXPLICIT_ZERO` 持久化标记，在开启全局片头/片尾时长或 TheIntroDB 自动跳过时，将单部影片设为 `0 秒` 即可在跨集与重启后持续生效并同步屏蔽该剧的 TheIntroDB 自动跳过与无缝切集预跳，不影响其他影片；点击「恢复默认」可随时恢复继承默认跳过策略。\n- **修复 Activity 销毁后延迟触发标题词库学习引发的线程池拒绝异常（修复 #326 / PR #399）**：在 `SourceController.learnTitles` / `learnPendingTitles` 与 `TvCuratedHome` 补齐 `isDestroyed()` / `isFinishing()` / `phoneticWork.isShutdown()` 防护及 `RejectedExecutionException` 兜底，并为 `pendingTitles` 读写与清空补齐同步锁保护。\n",
-  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.8-preview/MarcoMovie-0.8.8-mobile.apk",
-  "size": 104309587,
-  "sha256": "06ffd6c3fb5995c094642c4afb95f9e175b8177fb1eb3c12ad3c96d76fd126ef",
-  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.8-mobile.apk",
+  "notes": "【重要升级提示】本次版本切换全新在线更新通道，暂不支持软件内直接下载。请前往官网 marcotv.wlj9919.top 通过夸克或百度网盘手动下载覆盖安装（本地配置、收藏与观看记录完整保留）；完成本次覆盖安装后，下个版本起恢复软件内与官网网盘同步更新。\n\n> 官网首发下载（夸克 / 百度网盘）：https://marco.pilipala9919.com/movie/ —— GitHub 只放源码与校验，国内下载认准官网，完全免费。\n\n<!-- publish-after: 2027-01-05T11:16:09Z -->\n\n# Marco Movie Android 手机 / 平板 0.8.9\n\n2027 年 1 月 2 日发布，版本代码 `152`。适用于 Android 6.0 及以上手机、折叠屏、平板与横屏掌机设备，支持 `armeabi-v7a` 和 `arm64-v8a`。沿用正式签名，可直接覆盖安装，保留账号、配置、收藏和观看记录。\n\n## MPV 在线播放与 B 站原画直解、杜比与 HDR 画质增强、OpenList 海报墙双模式及 4K 播放体验全面升级\n\n- **修复 MPV 内核在线播放失败自动回退 Media3 问题，并支持 B 站片源使用 MPV 原生播放**：收敛 `MpvPlayer` 的 `demuxer-lavf-o=allowed_extensions=ALL` 仅对 HTTP(S) HLS（`.m3u8`）播放列表注入，消除对常规 MP4 / MKV / fMP4 / 本地代理流传入未消费参数导致 FFmpeg `demux_lavf` 报错退出的问题；新增单文件 `<BaseURL>` DASH 清单原生拆轨解析，支持 B 站 `4K` / `1080P60` / `HDR` 音视频分离流在 MPV 内核下直连合流播放与多档画质切换。\n- **修复杜比视界云转码紫绿偏色、HDR 画面偏暗，并新增 `SDR 转 HDR` 画质增强模式**：自动识别网盘云转码丢失杜比 RPU 元数据的 IPT 色彩流并挂载色彩还原着色器，支持单集手动开关；优化移动端 HDR 色调映射峰值亮度与暗部层次，并新增基于感知逆色调映射与肤色保护广色域扩展的 `SDR 转 HDR` 模式。\n- **修复 4K 资源降级为 `960×518`、倍速卡顿、偶发跳段与 60 帧插帧观感不明显问题**：解除 Media3 点播自适应轨道的视口尺寸上限并默认优选设备最高支持码率；扩展 `1.15x` 以上倍速播放的平滑丢帧与关键帧恢复阈值，收紧 `1.0x` 瞬时抖动容忍度并在分块重连期间抑制看门狗误触发；避免同域名多目录 HLS 分片被误判为广告切段，并对异常中段片头标记增加边界校验；将 MPV 60 帧插帧升级为 `linear` / `catmull_rom` 时域插值算法。\n- **新增 OpenList 挂载网盘自动刮削海报墙与「订阅源模式 / 资源库模式」双板块切换，Emby 加载速度大幅提升**：OpenList 挂载夸克、阿里、百度等网盘目录时自动穿透容器目录、聚合剧集并刮削高清海报与简介生成「海报墙 / 电影 / 剧集」视图；顶栏源面板拆分为「订阅源」与「资源库」双板块，长按底部「设置」按钮气泡菜单即可一键切换「订阅源模式 / 资源库模式」；Emby 客户端启用连接池复用、GZIP 压缩、轻量剧集参数与内存响应缓存，大幅缩短列表与详情加载耗时。\n- **优化详情页选集排序与演员头像、剧集下载自动合并连播、全屏 HUD 独立「片头 / 片尾」按钮及多项交互体验**：自动将网盘与片源乱序剧集按自然集数升序归位并统一剧照角标，修复主演重复出现并将并发高清演员头像解析上限提升至 20 人；离线缓存自动按剧集合并归档并支持按序自动连播；全屏播放页新增独立的「片头」「片尾」一键记录按钮（仅同剧集生效，长按可微调）；全屏直播频道栏重构为虚拟化双栏抽屉实现秒开；修复配置中心网盘弹窗移动端胶囊样式与首触响应、`我的` 页顶部卡片边缘阴影裁切与追剧日历自动补全封面，以及横屏平板与掌机退出全屏时的竖屏闪转问题。\n",
+  "githubUrl": "https://github.com/Pilipala9919/MarcoMovie/releases/download/v0.8.9-preview/MarcoMovie-0.8.9-mobile.apk",
+  "size": 104346527,
+  "sha256": "f08ae27ecdea998084f54678e0f9ebe8a34f67e32bcba5d02688af73920ba723",
+  "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.9-mobile.apk",
   "packages": {
-    "MarcoMovie-0.8.8-mobile.apk": {
-      "size": 104309587,
-      "sha256": "06ffd6c3fb5995c094642c4afb95f9e175b8177fb1eb3c12ad3c96d76fd126ef",
-      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.8-mobile.apk"
+    "MarcoMovie-0.8.9-mobile.apk": {
+      "size": 104346527,
+      "sha256": "f08ae27ecdea998084f54678e0f9ebe8a34f67e32bcba5d02688af73920ba723",
+      "url": "https://marcotv.wlj9919.top/movie/MarcoMovie-0.8.9-mobile.apk"
     }
   },
-  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.8"
+  "release_url": "https://github.com/Pilipala9919/MarcoMovie/releases/tag/android-mobile-v0.8.9"
 }

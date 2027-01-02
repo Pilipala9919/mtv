@@ -59,10 +59,10 @@
   },
   "android-mobile": {
     "folder": "/MarcoMovie/手机版",
-    "file": "MarcoMovie-0.8.8-android-mobile.apk",
-    "version": "0.8.8",
-    "sha256": "06ffd6c3fb5995c094642c4afb95f9e175b8177fb1eb3c12ad3c96d76fd126ef",
-    "note_version": "0.8.8"
+    "file": "MarcoMovie-0.8.9-android-mobile.apk",
+    "version": "0.8.9",
+    "sha256": "f08ae27ecdea998084f54678e0f9ebe8a34f67e32bcba5d02688af73920ba723",
+    "note_version": "0.8.9"
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
