@@ -20,19 +20,19 @@
       "cacheOffline": true
     },
     {
-      "id": "android-mobile-force-upgrade-0.8.10",
+      "id": "android-mobile-force-upgrade-0.8.11",
       "enabled": true,
       "blocking": true,
       "kind": "force_upgrade",
       "platforms": [
         "android-mobile"
       ],
-      "maxAffectedVersion": "0.8.9",
-      "maxAffectedBuild": 152,
-      "minSupportedVersion": "0.8.10",
-      "minSupportedBuild": 153,
-      "title": "发现重要版本更新 v0.8.10",
-      "message": "本版本实现了真 60 帧动态插帧生效，修复了视频画面闪烁扭曲、暂停锁屏解锁后画面变暗、80GB+ 蓝光原盘加载超时、夸克网盘自动掉登录及设置子页顿挫等关键问题，并新增各大影业与流媒体厂牌专题板块。\n\n0.8.9 及以前版本需升级至 0.8.10 后继续使用。沿用正式签名，直接覆盖安装即可完整保留本地配置、收藏与观看记录。",
+      "maxAffectedVersion": "0.8.10",
+      "maxAffectedBuild": 153,
+      "minSupportedVersion": "0.8.11",
+      "minSupportedBuild": 154,
+      "title": "发现重要版本更新 v0.8.11",
+      "message": "本版本修复了 0.8.10 夸克原画播放读取中断回归、片库海报与配置中心卡片图标无法显示、猫源网页配置中心打不开、王二小 UC TV 扫码/手动登录态异常与误报拒绝运行，以及全屏厂牌目录遮挡等问题，并包含 60 帧动态插帧生效、锁屏解锁画面变暗修复与 80GB+ 原盘播放增强。\n\n0.8.10 及以前版本建议立即覆盖升级至 0.8.11。沿用正式签名，直接覆盖安装即可完整保留本地配置、网盘登录、收藏与观看记录。",
       "primaryActionLabel": "立即更新",
       "primaryActionType": "update",
       "secondaryActionLabel": "前往官网下载",
