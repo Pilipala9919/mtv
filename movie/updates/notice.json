@@ -1,5 +1,23 @@
 {
   "schema": 1,
-  "enabled": false,
-  "notices": []
+  "enabled": true,
+  "notices": [
+    {
+      "id": "ios-manual-migration-0.9.6",
+      "enabled": true,
+      "blocking": true,
+      "kind": "force_upgrade",
+      "platforms": [
+        "ios"
+      ],
+      "minSupportedVersion": "0.9.6",
+      "title": "请到官网手动更新",
+      "message": "从 0.9.6 起，Marco Movie 已更换更新方式。当前版本无法在应用内升级，请到官网下载新版 IPA。\n\niOS 15 及以上请选择 iPhone / iPad 主包，iOS 14 请选择兼容包。\n\n请勿卸载原应用。请用原来的签名和安装方式覆盖安装，完成后重新打开。",
+      "primaryActionLabel": "前往官网下载",
+      "primaryActionType": "url",
+      "primaryActionUrl": "https://marcotv.wlj9919.top/movie/",
+      "allowRetryCheck": true,
+      "cacheOffline": true
+    }
+  ]
 }
