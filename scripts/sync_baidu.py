@@ -48,6 +48,7 @@ Usage (run from the repo root, inside the GitHub Actions job):
 import argparse
 import hashlib
 import json
+import ios_update_channels as ios_channels
 import os
 import re
 import secrets
@@ -362,7 +363,7 @@ def feed_asset(feed_path, package_suffix, exclude_substrings=()):
     top level, but the dict is the uniform source. Newer feeds (iOS from
     0.5.6) use a single `package` object plus a `version` field instead.
     """
-    feed = json.loads(feed_path.read_text(encoding="utf-8"))
+    feed = ios_channels.upload_source(feed_path, json.loads(feed_path.read_text(encoding="utf-8")))
     version = feed.get("versionName") or feed.get("version")
     package = feed.get("package")
     if isinstance(package, dict) and package.get("url"):
@@ -1105,7 +1106,7 @@ def sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run, prune=
 
 
 def sync_platform(key, folder, source, manifest, tmpdir, dry_run, keep_old=False):
-    if keep_old:
+    if keep_old or (key in ("ios", "ios14") and ios_channels.uses_channels(source[4])):
         return sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run)
     ios_entry = manifest.get("ios", {})
     if (key == "ios" and isinstance(ios_entry, dict)

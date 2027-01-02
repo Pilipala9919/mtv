@@ -598,6 +598,121 @@ class IosDualOtaChannelTests(unittest.TestCase):
         size = 68200000 if is14 else 65600000
         return f'https://github.com/{m.REPO}/releases/download/ios-v{ver}/{name}', size, digest, None
 
+    def test_ios_096_draft_sync_sources_survive_publication_without_legacy_links(self):
+        import sync_quark
+        updates = self.out / 'updates'
+        with patch.object(m, 'platform_asset', side_effect=self._fake_asset), \
+             patch.object(m, 'fetch_stars', return_value=None):
+            for draft in (True, False):
+                rel = self._ios_release('0.9.6', draft=draft)
+                m.sync(self.out, [rel])
+                for f in ('ios.json', 'ios-ota.json'):
+                    legacy = json.loads((updates / f).read_text(encoding='utf-8'))
+                    self.assertEqual(legacy['packages'], {})
+                    self.assertTrue(legacy['manualDownloadOnly'])
+                for suffix, asset_id in [('ios-iphone-ipad-unsigned.ipa', 9001), ('ios14-unsigned.ipa', 9002)]:
+                    item = sync_quark.feed_asset(updates/'ios-ota.json', suffix)
+                    base = 'https://api.github.com/repos/Pilipala9919/MarcoMovie/releases/assets/'
+                    if draft:
+                        self.assertEqual(item[1], base + str(asset_id))
+                    else:
+                        self.assertIn('/releases/download/ios-v0.9.6/', item[1])
+            # A stale workflow cannot reopen the previous channel.
+            with self.assertRaises(ValueError):
+                m.sync(self.out, [self._ios_release('0.9.4', draft=False)])
+            self.assertEqual(json.loads((updates / 'ios-ota.json').read_text(encoding='utf-8'))['packages'], {})
+
+    def test_ios_096_manual_migration_then_separate_channels(self):
+        import sync_quark
+        import sync_baidu
+        updates = self.out / 'updates'
+        records = self.out.parent / 'scripts'
+        records.mkdir(exist_ok=True)
+        def read(file):
+            return json.loads((updates / file).read_text(encoding='utf-8'))
+        with patch.object(m, 'platform_asset', side_effect=self._fake_asset), \
+             patch.object(m, 'fetch_stars', return_value=None):
+            for version in ('0.9.6', '0.9.7', '0.10.0'):
+                rel = self._ios_release(version, draft=False)
+                m.sync(self.out, [rel])
+                v2 = read('ios-ota-v2.json')
+                self.assertEqual(v2['versionName'], version)
+                self.assertEqual(v2['manualDownloadOnly'], version == '0.9.6')
+                self.assertEqual(len(v2['packages']), 2)
+                quark, sponsors = {}, {}
+                for name, pkg in v2['packages'].items():
+                    self.assertNotIn('url', pkg)
+                    self.assertNotIn('sponsorUrl', pkg)
+                    self.assertNotIn('panShares', pkg)
+                    key = 'ios14' if '-ios14-' in name else 'ios'
+                    short = f'MarcoMovie-{version}-{key}-unsigned.ipa'
+                    quark[key] = dict(version=version, file=name, sha256=pkg['sha256'],
+                                      ota_sha256=pkg['sha256'], ota_zip=short[:-4]+'-ota.zip',
+                                      share_url='https://pan.quark.cn/s/fixture')
+                    sponsors[short] = pkg['sha256']
+                    for uploader in (sync_quark, sync_baidu):
+                        item = uploader.feed_asset(updates/'ios-ota.json', name)
+                        self.assertEqual(item[0], name)
+                        self.assertEqual(item[1], f'https://github.com/{m.REPO}/releases/download/ios-v{version}/{name}')
+                        self.assertEqual(item[3], pkg['sha256'])
+                        files = [dict(name=name+s, state='uploaded', size=item[2],
+                                      browser_download_url=item[1]+s) for s in ('', '.sha256')]
+                        responses = [json.dumps(dict(rel, assets=files)).encode(),
+                                     f'{item[3]}  {name}'.encode()]
+                        with patch.object(uploader, 'published_bytes', side_effect=responses):
+                            uploader.validate_published_source(key, item)
+                (records/'quark.json').write_text(json.dumps(quark))
+                (records/'ios-sponsor.json').write_text(json.dumps(sponsors))
+                m.sync(self.out, [rel])
+                for path in ('ios.json', 'ios-ota.json'):
+                    legacy = read(path)
+                    self.assertEqual(legacy['versionName'], version)
+                    self.assertTrue(legacy['manualDownloadOnly'] and legacy['mandatory'])
+                    self.assertEqual(legacy['packages'], {})
+                    self.assertNotIn('ios14', legacy)
+                    self.assertIn('官网', legacy['notes'])
+                v2 = read('ios-ota-v2.json')
+                for name, pkg in v2['packages'].items():
+                    self.assertNotIn('url', pkg)
+                    if version == '0.9.6':
+                        self.assertNotIn('sponsorUrl', pkg)
+                        self.assertNotIn('panShares', pkg)
+                        continue
+                    short = name.replace('ios-iphone-ipad-', 'ios-')
+                    self.assertEqual(pkg['panShares'][0]['entry'], short)
+                    self.assertEqual(pkg['panShares'][0]['provider'], 'quark')
+                    self.assertTrue(pkg['sponsorUrl'].endswith(f'&version={version}&file={short}'))
+                    if '-ios14-' in name:
+                        self.assertEqual(v2['ios14'], pkg)
+
+    def test_ios_zip_payload_matches_v2_and_rejects_unverified_upload(self):
+        import sync_quark as q
+        import zipfile
+        local = self.out / 'MarcoMovie-0.9.7-ios-iphone-ipad-unsigned.ipa'
+        local.write_bytes(b'IPA fixture')
+        digest = hashlib.sha256(local.read_bytes()).hexdigest()
+        source = (local.name, None, local.stat().st_size, digest, '0.9.7')
+        entry, rows = {}, []
+        def store(path, folder):
+            rows.append(dict(name=path.name, size=path.stat().st_size, type='file'))
+        with patch.object(q, 'list_folder_entries', return_value=rows), \
+             patch.object(q, 'upload_file', side_effect=store) as upload:
+            q.sync_ipa_archive('ios', 'folder', source, entry, self.out)
+            q.sync_ipa_archive('ios', 'folder', source, entry, self.out)
+            upload.assert_called_once()
+            self.assertEqual(entry['ota_sha256'], digest)
+            self.assertEqual(entry['ota_zip'], 'MarcoMovie-0.9.7-ios-unsigned-ota.zip')
+            with zipfile.ZipFile(self.out / entry['ota_zip']) as z:
+                file, = z.infolist()
+                self.assertEqual(file.filename, 'MarcoMovie-0.9.7-ios-unsigned.ipa')
+                self.assertEqual(file.compress_type, zipfile.ZIP_STORED)
+                self.assertEqual(z.read(file), local.read_bytes())
+            with self.assertRaises(q.QuarkError):
+                q.sync_ipa_archive('ios', 'folder', source, {}, self.out)
+            local.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                q.sync_ipa_archive('ios', 'folder', source, entry, self.out)
+
     def test_0818_manual_cutover_then_0819_day0_ota_and_publish_lifecycle(self):
         with patch.object(m, 'platform_asset', side_effect=self._fake_asset), \
              patch.object(m, 'fetch_stars', return_value=None):

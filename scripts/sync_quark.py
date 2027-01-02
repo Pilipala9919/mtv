@@ -45,6 +45,7 @@ Usage (run from the repo root, inside the GitHub Actions job):
 import argparse
 import hashlib
 import json
+import ios_update_channels as ios_channels
 import math
 import os
 import re
@@ -315,7 +316,7 @@ def feed_asset(feed_path, package_suffix, exclude_substrings=()):
     top level, but the dict is the uniform source. Newer feeds (iOS from
     0.5.6) use a single `package` object plus a `version` field instead.
     """
-    feed = json.loads(feed_path.read_text(encoding="utf-8"))
+    feed = ios_channels.upload_source(feed_path, json.loads(feed_path.read_text(encoding="utf-8")))
     version = feed.get("versionName") or feed.get("version")
     package = feed.get("package")
     if isinstance(package, dict) and package.get("url"):
@@ -1005,8 +1006,25 @@ def sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run, prune=
     return {**entry, "folder": folder, "file": name, "version": version, "sha256": digest}
 
 
+def sync_ipa_archive(key, folder, source, entry, tmpdir):
+    """Keep the manually installable IPA, add an independently verified ZIP for v2."""
+    name, _, _, digest, version = source
+    if not ios_channels.uses_channels(version) or version == "0.9.6":
+        return
+    archive = ios_channels.prepare_archive(Path(tmpdir) / name, key, version, digest)
+    size = archive.stat().st_size
+    rows = list_folder_entries(folder)
+    if not any(row["name"] == archive.name for row in rows):
+        upload_file(archive, folder)
+        rows = list_folder_entries(folder)
+    elif entry.get("ota_zip") != archive.name or entry.get("ota_sha256") != digest:
+        raise QuarkError("Refusing an unverified pre-existing OTA ZIP")
+    checked_remote_file(rows, archive.name, size)
+    entry.update(ota_zip=archive.name, ota_sha256=digest)
+
+
 def sync_platform(key, folder, source, manifest, tmpdir, dry_run, keep_old=False):
-    if keep_old:
+    if keep_old or (key in ("ios", "ios14") and ios_channels.uses_channels(source[4])):
         return sync_preserving_files(key, folder, source, manifest, tmpdir, dry_run)
     if key == "ios":
         # iOS keeps the preserving upload flow, but prunes older versions
@@ -1117,7 +1135,9 @@ def main(argv=None):
                 manifest[key] = sync_platform(key, folder, sources[key],
                                               manifest, tmpdir, args.dry_run,
                                               keep_old=args.keep_old)
-            except (QuarkError, OSError) as exc:
+                if key in ("ios", "ios14") and not args.dry_run:
+                    sync_ipa_archive(key, folder, sources[key], manifest[key], tmpdir)
+            except (QuarkError, OSError, ValueError) as exc:
                 print(f"[{key}] FAILED: {exc}")
                 errors.append(key)
                 continue

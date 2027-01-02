@@ -7,6 +7,7 @@ version-specific release notes. CSS and legacy Android update channels stay inta
 import argparse
 import html
 import json
+import ios_update_channels as ios_channels
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -752,6 +753,14 @@ def sync(output, releases=None):
 
             legacy_path = f'updates/{platform}.json'
             ota_path = f'updates/{platform}-ota.json'
+            ios_v2 = platform == 'ios' and ios_channels.uses_channels(version)
+            if ios_v2:
+                # Keep both old generations on the official download page indefinitely.
+                # Only the 0.9.6+ app reads v2, even after future releases.
+                legacy_feed.update(mandatory=True,
+                                   notes=ios_channels.NOTICE + '\n\n' + ota_feed['notes'])
+                ios_channels.publish_channels(ota_feed, quark_manifest, load_manifest('ios-sponsor.json'))
+                ota_path = 'updates/' + ios_channels.V2
             prev_legacy_path = output / legacy_path
             prev_ota_path = output / ota_path
 
@@ -799,6 +808,12 @@ def sync(output, releases=None):
 
             # Legacy feed updates immediately (even while staged) so old clients
             # see the update prompt + manual-download notice without in-app download.
+            if ios_v2 and staged and missing_staged_asset_id:
+                continue
+            if ios_v2:
+                files['updates/ios-ota.json'] = (json.dumps(legacy_feed, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+                legacy_unchanged = legacy_unchanged and prev_legacy == legacy_feed
+                ota_unchanged = ota_unchanged and prev_ota == ota_feed
             if not legacy_unchanged:
                 files[legacy_path] = (json.dumps(legacy_feed, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
@@ -824,7 +839,7 @@ def sync(output, releases=None):
                 or (platform == 'ios' and version_key(version) >= IOS_DAY0_OTA_MIN_VERSION)
             )
             ota_feed_now = (not staged) or (
-                past_cutover and not manual_only_marker and not missing_staged_asset_id
+                past_cutover and (ios_v2 or not manual_only_marker) and not missing_staged_asset_id
             )
             card_version = version
             for suffix, package, q_key in cards_to_patch:
