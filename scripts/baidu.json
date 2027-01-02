@@ -66,10 +66,10 @@
   },
   "ios": {
     "folder": "/MarcoMovie/iOS",
-    "file": "MarcoMovie-0.9.4-ios-iphone-ipad-unsigned.ipa",
-    "version": "0.9.4",
-    "sha256": "eeae37c16e166baea38e713350ca4184462343c95eb2ae24a54c14e4b5db78bb",
-    "note_version": "0.9.4"
+    "file": "MarcoMovie-0.9.6-ios-iphone-ipad-unsigned.ipa",
+    "version": "0.9.6",
+    "sha256": "f5d88e47d0e20c749b71a4db023c674b9b91dfde7dd68be0d2cc21289ee1a3bd",
+    "note_version": "0.9.6"
   },
   "harmonyos": {
     "folder": "/MarcoMovie/鸿蒙版",
