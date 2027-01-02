@@ -18,6 +18,27 @@
       "primaryActionUrl": "https://marcotv.wlj9919.top/movie/",
       "allowRetryCheck": true,
       "cacheOffline": true
+    },
+    {
+      "id": "android-mobile-force-upgrade-0.8.9",
+      "enabled": true,
+      "blocking": true,
+      "kind": "force_upgrade",
+      "platforms": [
+        "android-mobile"
+      ],
+      "maxAffectedVersion": "0.8.8",
+      "maxAffectedBuild": 151,
+      "minSupportedVersion": "0.8.9",
+      "minSupportedBuild": 152,
+      "title": "发现重要版本更新 v0.8.9",
+      "message": "本版本修复了 MPV 内核在线播放与 B 站原画直解、杜比与 HDR 画质、4K 分辨率降级、倍速与播放跳段等关键问题，并新增 OpenList 海报墙与资源库双模式。\n\n0.8.8 及以前版本需升级至 0.8.9 后继续使用。沿用正式签名，直接覆盖安装即可完整保留本地配置、收藏与观看记录。",
+      "primaryActionLabel": "立即更新",
+      "primaryActionType": "update",
+      "secondaryActionLabel": "前往官网下载",
+      "secondaryActionUrl": "https://marcotv.wlj9919.top/movie/",
+      "allowRetryCheck": true,
+      "cacheOffline": true
     }
   ]
 }
