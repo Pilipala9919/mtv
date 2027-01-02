@@ -1,10 +1,10 @@
 {
   "ios14": {
     "folder": "/MarcoMovie/iOS14",
-    "file": "MarcoMovie-0.9.4-ios14-unsigned.ipa",
-    "version": "0.9.4",
-    "sha256": "fe3d59bb51c0b868c5bc7d8f837d76f548e2d55841b521acf6bef381a8a10773",
-    "note_version": "0.9.4"
+    "file": "MarcoMovie-0.9.6-ios14-unsigned.ipa",
+    "version": "0.9.6",
+    "sha256": "0da09646207ff7a9bbde0955ef5bb2a29359a0425c6b7f721da48a771a9ec57e",
+    "note_version": "0.9.6"
   },
   "wp-pet-panda": {
     "folder": "/MarcoTV/壁纸-熊猫",
